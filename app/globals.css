@@ -1,26 +1,99 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Tailwind v3 instead? Replace the three lines above with:
+ *   @tailwind base;
+ *   @tailwind components;
+ *   @tailwind utilities;
+ */
+
+/* Colors are "R G B" channels so `bg-brand/50` etc. work.
+ * Values are estimated from screenshots of the current site:
+ * replace with the exact brand colors from the club's brand guide.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.75rem;
+
+  --background: 246 246 246;
+  --foreground: 17 17 17;
+  --card: 255 255 255;
+  --card-foreground: 17 17 17;
+  --muted: 238 238 238;
+  --muted-foreground: 102 102 102; /* 5.7:1 on white */
+  --border: 224 224 224;
+  --input: 208 208 208;
+  --ring: 200 0 0;
+
+  --brand: 200 0 0;
+  --brand-foreground: 255 255 255;
+  --brand-text: 200 0 0; /* red as text on light backgrounds */
+  --brand-dark: 92 0 0;
+  --brand-deep: 42 0 0;
+
+  --accent: 237 205 0;
+  --accent-foreground: 17 17 17;
+
+  --win: 34 168 90;
+  --draw: 75 75 75;
+  --loss: 229 57 53;
+  --live: 229 57 53;
+
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  --background: 17 17 17;
+  --foreground: 245 245 245;
+  --card: 28 26 26;
+  --card-foreground: 245 245 245;
+  --muted: 38 36 36;
+  --muted-foreground: 168 168 168; /* ~8:1 on the dark background */
+  --border: 58 54 54;
+  --input: 70 66 66;
+  --ring: 237 205 0;
+
+  --brand-text: 255 82 82; /* #c80000 is only ~3:1 on dark, so text uses a lighter red */
+
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Fonts: next/font injects --font-inter and --font-vazirmatn on <html>.
+ * The first family wins per language.
+ */
+:root {
+  --font-sans: var(--font-inter), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+}
+:root:lang(fa) {
+  --font-sans: var(--font-vazirmatn), var(--font-inter), Tahoma, ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
   }
-}
+  :lang(fa) body {
+    line-height: 1.8; /* Persian needs more leading than Latin */
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Visible keyboard focus, never removed */
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+  }
+  /* On the red header the default ring would vanish: add class="on-brand" to it */
+  .on-brand :focus-visible {
+    outline-color: rgb(var(--accent));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
