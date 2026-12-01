@@ -1,0 +1,133 @@
+{
+  "common": {
+    "skipToContent": "رفتن به محتوا",
+    "menu": "منو",
+    "openMenu": "باز کردن منو",
+    "closeMenu": "بستن منو",
+    "language": "زبان",
+    "darkMode": "حالت تاریک",
+    "previous": "قبلی",
+    "next": "بعدی"
+  },
+  "services": {
+    "label": "سرویس‌های باشگاه",
+    "streaming": "پخش زنده",
+    "tmedia": "تی‌مدیا",
+    "ticket": "خرید بلیت",
+    "fanclub": "هواداری",
+    "shop": "فروشگاه"
+  },
+  "nav": {
+    "label": "ناوبری اصلی",
+    "homeAria": "صفحه اصلی باشگاه تراکتور",
+    "home": "صفحه اصلی",
+    "news": "اخبار",
+    "photos": "گالری تصاویر",
+    "team": "بازیکنان تیم",
+    "matches": "بازی‌ها",
+    "academy": "آکادمی",
+    "about": "درباره ما",
+    "search": "جستجو",
+    "profile": "پروفایل"
+  },
+  "social": { "instagram": "اینستاگرام", "telegram": "تلگرام", "youtube": "یوتیوب", "x": "ایکس" },
+  "auth": { "login": "ورود", "loginRegister": "ورود | ثبت‌نام", "profile": "پروفایل" },
+  "ticker": { "label": "آخرین اخبار" },
+  "widget": { "label": "بازی بعدی", "close": "بستن", "buyTicket": "خرید بلیت", "liveStream": "پخش زنده" },
+  "countdown": {
+    "label": "زمان باقی‌مانده تا شروع بازی",
+    "days": "روز",
+    "hours": "ساعت",
+    "minutes": "دقیقه",
+    "seconds": "ثانیه"
+  },
+  "match": {
+    "club": "تراکتور",
+    "vs": "برابر",
+    "nextMatch": "بازی بعدی",
+    "buyTicket": "خرید بلیت",
+    "highlights": "خلاصه بازی",
+    "comingSoon": "به‌زودی",
+    "watchLive": "پخش زنده",
+    "empty": "بازی‌ای برای نمایش وجود ندارد.",
+    "scoreLabel": "نتیجه: تراکتور {club}، حریف {opponent}"
+  },
+  "form": {
+    "label": "نتایج اخیر",
+    "short": { "W": "ب", "D": "م", "L": "ش" },
+    "long": { "W": "برد", "D": "مساوی", "L": "باخت" }
+  },
+  "table": {
+    "caption": "جدول رده‌بندی",
+    "rank": "رتبه",
+    "team": "تیم",
+    "played": "بازی",
+    "won": "برد",
+    "drawn": "مساوی",
+    "lost": "باخت",
+    "goals": "گل زده/خورده",
+    "gd": "تفاضل",
+    "points": "امتیاز",
+    "latest": "نتایج اخیر",
+    "matchInfo": "سوابق",
+    "up": "صعود",
+    "down": "سقوط",
+    "league": "لیگ",
+    "season": "فصل",
+    "h2h": { "played": "بازی", "won": "برد", "drawn": "مساوی", "lost": "باخت" }
+  },
+  "news": { "views": "بازدید" },
+  "category": { "adults": "بزرگسالان", "club": "باشگاه", "academy": "آکادمی", "women": "تیم بانوان" },
+  "gallery": { "photos": "{count, plural, other {# عکس}}" },
+  "positions": {
+    "squad": "تیم",
+    "age": "{count, number} سال",
+    "single": {
+      "goalkeeper": "دروازه‌بان",
+      "defender": "مدافع",
+      "midfielder": "هافبک",
+      "striker": "مهاجم",
+      "manager": "مربی"
+    },
+    "plural": {
+      "goalkeeper": "دروازه‌بانان",
+      "defender": "مدافعان",
+      "midfielder": "هافبک‌ها",
+      "striker": "مهاجمان",
+      "manager": "کادر فنی"
+    }
+  },
+  "home": {
+    "slogan": "پرچمت هرگز سرنگون نمی‌شود",
+    "featuredNews": "اخبار تراکتور",
+    "matchesAndTables": "مسابقات",
+    "viewAll": "مشاهده همه",
+    "viewTable": "مشاهده جدول",
+    "players": "بازیکنان",
+    "trophies": "جام‌ها",
+    "gallery": "گالری تصاویر",
+    "sponsors": "حامیان"
+  },
+  "academy": {
+    "title": "آکادمی تراکتور",
+    "description": "ساختن آینده‌ای روشن با آکادمی فوتبال تراکتور؛ از امروز مسیر قهرمانی خود را شروع کنید.",
+    "cta": "ثبت‌نام آکادمی",
+    "features": {
+      "facilities": { "title": "امکانات استاندارد", "description": "زمین تمرین، بدنسازی و…" },
+      "coaches": { "title": "مربیان حرفه‌ای", "description": "پشتیبانی کادر فنی باشگاه تراکتور" },
+      "ageGroups": { "title": "رده‌های سنی", "description": "کودکان، نوجوانان، بزرگسالان" }
+    }
+  },
+  "footer": {
+    "heading": { "links": "لینک‌های تراکتور", "news": "اخبار", "videos": "گالری ویدیو", "photos": "گالری تصاویر" },
+    "link": {
+      "contact": "ارتباط با ما",
+      "about": "درباره ما",
+      "playlists": "پلی‌لیست",
+      "exclusive": "برنامه‌های اختصاصی",
+      "highlights": "خلاصه بازی",
+      "fullMatches": "بازی کامل"
+    },
+    "copyright": "کلیه حقوق مادی و معنوی این وب‌سایت متعلق به باشگاه تراکتور است."
+  }
+}

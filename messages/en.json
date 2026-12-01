@@ -1,0 +1,133 @@
+{
+  "common": {
+    "skipToContent": "Skip to content",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "darkMode": "Dark mode",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "services": {
+    "label": "Club services",
+    "streaming": "Streaming",
+    "tmedia": "T-Media",
+    "ticket": "Tickets",
+    "fanclub": "Fanclub",
+    "shop": "Shop"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "homeAria": "Tractor FC home",
+    "home": "Home",
+    "news": "News",
+    "photos": "Photos",
+    "team": "Team",
+    "matches": "Matches",
+    "academy": "Academy",
+    "about": "About us",
+    "search": "Search",
+    "profile": "profile"
+  },
+  "social": { "instagram": "Instagram", "telegram": "Telegram", "youtube": "YouTube", "x": "X" },
+  "auth": { "login": "Login", "loginRegister": "Login | Register", "profile": "Profile" },
+  "ticker": { "label": "Latest news" },
+  "widget": { "label": "Next match", "close": "Close", "buyTicket": "Buy ticket", "liveStream": "Live stream" },
+  "countdown": {
+    "label": "Time until kick-off",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Min",
+    "seconds": "Sec"
+  },
+  "match": {
+    "club": "Tractor",
+    "vs": "vs",
+    "nextMatch": "Next match",
+    "buyTicket": "Buy ticket",
+    "highlights": "Match highlights",
+    "comingSoon": "Coming soon",
+    "watchLive": "Watch live",
+    "empty": "No matches to show.",
+    "scoreLabel": "Score: Tractor {club}, {opponent} for the opponent"
+  },
+  "form": {
+    "label": "Recent results",
+    "short": { "W": "W", "D": "D", "L": "L" },
+    "long": { "W": "Win", "D": "Draw", "L": "Loss" }
+  },
+  "table": {
+    "caption": "League table",
+    "rank": "Rank",
+    "team": "Team",
+    "played": "MP",
+    "won": "W",
+    "drawn": "D",
+    "lost": "L",
+    "goals": "GF/GA",
+    "gd": "GD",
+    "points": "Pts",
+    "latest": "Latest matches",
+    "matchInfo": "Match info",
+    "up": "Moved up",
+    "down": "Moved down",
+    "league": "League",
+    "season": "Season",
+    "h2h": { "played": "Played", "won": "Won", "drawn": "Drawn", "lost": "Lost" }
+  },
+  "news": { "views": "views" },
+  "category": { "adults": "Adults", "club": "Club", "academy": "Academy", "women": "Women's team" },
+  "gallery": { "photos": "{count, plural, one {# photo} other {# photos}}" },
+  "positions": {
+    "squad": "Squad",
+    "age": "{count, number} years",
+    "single": {
+      "goalkeeper": "Goalkeeper",
+      "defender": "Defender",
+      "midfielder": "Midfielder",
+      "striker": "Striker",
+      "manager": "Manager"
+    },
+    "plural": {
+      "goalkeeper": "Goalkeepers",
+      "defender": "Defenders",
+      "midfielder": "Midfielders",
+      "striker": "Strikers",
+      "manager": "Managers"
+    }
+  },
+  "home": {
+    "slogan": "Your flag will never fall",
+    "featuredNews": "Featured News",
+    "matchesAndTables": "Matches & Tables",
+    "viewAll": "View all",
+    "viewTable": "View table",
+    "players": "Tractor Players",
+    "trophies": "Trophies & Honors",
+    "gallery": "Photo Gallery",
+    "sponsors": "Sponsors"
+  },
+  "academy": {
+    "title": "Tractor Academy",
+    "description": "Build a bright future at Tractor's football academy. Start your path to the top today.",
+    "cta": "Register for the academy",
+    "features": {
+      "facilities": { "title": "Standard facilities", "description": "Training pitches, gym and more" },
+      "coaches": { "title": "Professional coaches", "description": "Backed by Tractor's technical staff" },
+      "ageGroups": { "title": "Age groups", "description": "Kids, juniors and adults" }
+    }
+  },
+  "footer": {
+    "heading": { "links": "Tractor links", "news": "News", "videos": "Video gallery", "photos": "Photo gallery" },
+    "link": {
+      "contact": "Contact us",
+      "about": "About us",
+      "playlists": "Playlists",
+      "exclusive": "Exclusive videos",
+      "highlights": "Match highlights",
+      "fullMatches": "Full matches"
+    },
+    "copyright": "Tractor Club. All content rights reserved."
+  }
+}
