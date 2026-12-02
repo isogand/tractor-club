@@ -2,17 +2,25 @@ export type Locale = "fa" | "en";
 export type Category = "adults" | "club" | "academy" | "women";
 export type Position = "goalkeeper" | "defender" | "midfielder" | "striker" | "manager";
 export type FormResult = "W" | "D" | "L";
-
+export interface LocalizedText {
+  fa: string;
+  en: string;
+}
 export interface News {
   id: string;
   slug: string;
-  title: string;
+  title: LocalizedText;
+  excerpt: LocalizedText;
   image: string;
   category: Category;
-  publishedAt: string; // ISO
+  publishedAt: string;
   views: number;
 }
 
+export type NewsItem = Omit<News, "title" | "excerpt"> & {
+  title: string;
+  excerpt: string;
+};
 export interface Gallery {
   id: string;
   slug: string;

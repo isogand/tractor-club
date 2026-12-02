@@ -39,18 +39,13 @@ export function SiteHeader() {
     href === "/" ? pathname === "/" : pathname.startsWith(match ?? href);
 
   return (
-    <header
-      className={cn(
-        "group/header sticky top-0 z-header",
-        transparent ? "bg-transparent" : "bg-brand",
-      )}
-    >
+    <header className="group/header sticky top-0 z-header">
       <TopBar transparent={transparent} />
 
       <div
         className={cn(
           "on-brand overflow-hidden pt-safe-t text-white",
-          "transition-colors duration-300 desktop:overflow-visible",
+          "transition-colors duration-700 ease-in-out desktop:overflow-visible",
           transparent
             ? "bg-transparent group-hover/header:bg-brand"
             : "bg-brand",
@@ -58,12 +53,12 @@ export function SiteHeader() {
       >
         <div className=" relative flex h-18 items-center justify-between desktop:h-header">
           {/* Navigation */}
-          <div>
+          <div className="h-full">
             <MobileMenu className="desktop:hidden" />
 
             <nav
               aria-label={t("label")}
-              className="hidden items-center gap-9 ps-8 desktop:flex"
+              className="hidden h-full items-center gap-9 ps-8 desktop:flex"
             >
               {mainNav.map((item) => {
                 const active = isActive(item.href, item.match);
@@ -78,9 +73,9 @@ export function SiteHeader() {
                       "cursor-pointer whitespace-nowrap text-center",
                       "text-[15px] font-bold transition-colors duration-300",
                       active ? "text-accent" : "text-white",
-                      "after:absolute after:inset-x-0 after:bottom-0",
-                      "after:h-[3px] after:origin-center after:scale-x-0",
-                      "after:bg-white after:transition-transform after:duration-300",
+                      "after:absolute after:inset-x-0 after:-bottom-px",
+                      "after:h-0.5 after:origin-center after:scale-x-0",
+                      "after:bg-white after:transition-transform after:duration-700 after:ease-out",
                       "hover:after:scale-x-100",
                     )}
                   >
@@ -90,10 +85,10 @@ export function SiteHeader() {
                       <Star
                         aria-hidden
                         className={cn(
-                          "absolute -top-0.5 inset-e-0 size-4",
+                          "absolute top-2.5 -inset-e-0.5 size-3.5",
                           "fill-accent text-accent",
                           "transition-transform duration-700",
-                          "group-hover/nav:rotate-[360deg]",
+                          "group-hover/nav:rotate-180",
                         )}
                       />
                     )}

@@ -10,8 +10,11 @@ export function TopBar({ transparent = false }: { transparent?: boolean }) {
   return (
     <div
       className={cn(
-        "group/topbar px-6 hidden h-9 w-full items-center justify-between text-white transition-colors duration-300 desktop:flex desktop:px-6",
-        transparent ? "bg-black/60 hover:bg-black" : "bg-black",
+        "hidden h-9 w-full items-center justify-between px-6 text-white transition-colors duration-700 ease-in-out desktop:flex",
+        // Glass black over the hero, solid black after scrolling or when the header is hovered
+        transparent
+          ? "bg-black/60 backdrop-blur-md group-hover/header:bg-black"
+          : "bg-black",
       )}
     >
       <nav aria-label={t("label")} className="flex items-center">
@@ -35,7 +38,7 @@ export function TopBar({ transparent = false }: { transparent?: boolean }) {
         ))}
       </nav>
 
-      <div className="desktop:gap-8 desktop:flex hidden items-center gap-4">
+      <div className="flex items-center gap-8">
         <ThemeToggle className="border-white/40 bg-transparent" />
         <LocaleSwitcher />
       </div>

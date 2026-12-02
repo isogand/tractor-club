@@ -1,6 +1,42 @@
-export default function Home() {
-  return 
-  <div className="flex flex-wrap items-center gap-4 p-8">
+import { HeroImage } from "@/components/home/HeroImage";
+import { NewsTicker } from "@/components/layout/news-ticker";
+import { AcademyTeaser } from "@/components/home/academy-teaser";
+import { FeaturedNews } from "@/components/home/featured-news";
+import { mockNews } from "@/mocks/news";
+import { tickerItems } from "@/mocks/tickerItem";
+import { setRequestLocale } from "next-intl/server";
 
-  </div>;
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  setRequestLocale(locale);
+
+  return (
+    <>
+      <div
+        style={{ marginTop: "calc(-1 * var(--header-h))" }}
+        className="desktop:h-[85vh] relative h-[70vh] w-full overflow-hidden"
+      >
+        <HeroImage
+          src="/images/home/norm.webp"
+          slogan={"Your flag will\nnever fall"}
+          outlined
+        >
+          <NewsTicker items={tickerItems} />
+        </HeroImage>
+      </div>
+      <AcademyTeaser
+        images={[
+          "/images/home/norm.webp",
+          "/images/home/norm.webp",
+          "/images/home/norm.webp",
+        ]}
+      />
+      <FeaturedNews news={mockNews} />
+    </>
+  );
 }

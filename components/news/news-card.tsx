@@ -5,19 +5,15 @@ import { RelativeTime } from "@/components/shared/relative-time";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
 import { formatNumber } from "@/lib/format";
-import { cn } from "@/lib/utils";
-import type { News } from "@/types";
+import type { NewsItem } from "@/types";
+import { Button } from "@/components/ui/button";
 
-/**
- * The whole card is clickable through the title link (after:absolute stretches it),
- * so screen readers get one link per card with a real name.
- */
 export function NewsCard({
   news,
   variant = "default",
   priority = false,
 }: {
-  news: News;
+  news: NewsItem;
   variant?: "default" | "featured";
   priority?: boolean;
 }) {
@@ -27,43 +23,60 @@ export function NewsCard({
   const featured = variant === "featured";
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground shadow-md">
-      <div className="relative aspect-[16/10] overflow-hidden">
+    <Link
+      href={`/news/${news.slug}`}
+      className="group relative col-span-1 flex h-full w-full flex-col overflow-hidden rounded-md"
+    >
+      {/* Image */}
+      <div className="relative aspect-[1.77] w-full overflow-hidden rounded-md">
         <ImageWithFallback
           src={news.image}
-          alt=""
+          alt={news.title}
           fill
           priority={priority}
-          sizes={featured ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
-          className="object-cover object-[50%_25%] transition-transform duration-500 group-hover:scale-105"
+          sizes={
+            featured
+              ? "(max-width: 1024px) 100vw, 50vw"
+              : "(max-width: 1024px) 100vw, 25vw"
+          }
+          className="object-cover transition-transform duration-1500 ease-out group-hover:scale-110"
         />
       </div>
 
-      {/* badge straddles the image edge */}
-      <div className="relative z-10 -mt-4 flex justify-center">
-        <Badge>{tc(news.category)}</Badge>
-      </div>
+      {/* Content */}
 
-      <div className="flex flex-1 flex-col p-5 pt-3">
-        <h3 className={cn("text-center font-bold leading-snug", featured ? "text-xl tablet:text-2xl" : "text-lg")}>
-          <Link href={`/news/${news.slug}`} className="line-clamp-2 after:absolute after:inset-0 after:content-['']">
-            {news.title}
-          </Link>
+      <div className="relative mx-5 -mt-5 flex flex-col gap-3 rounded-md border border-neutral-100 bg-white px-4 pt-8 pb-3 dark:border-neutral-800/30 dark:bg-neutral-900">
+        {/* Category */}
+        <Button
+          type="button"
+          size="sm"
+          className="absolute -top-4 left-1/2 min-h-9 -translate-x-1/2 rounded-lg bg-brand px-5 py-0.5 text-body2 font-semibold text-brand-foreground hover:bg-brand"
+        >
+          {tc(news.category)}
+        </Button>
+
+        {/* Title */}
+        <h3 className="font-content line-clamp-2 text-center font-bold tablet:h-13 small-desktop:h-14 tablet:ltr:h-11 small-desktop:ltr:h-13">
+          {news.title}
         </h3>
 
-        <div className="mt-auto flex items-center justify-center gap-4 border-t border-border pt-4 text-sm text-muted-foreground">
-          <span className="flex items-center gap-1.5">
-            <Clock className="size-4" aria-hidden />
+        {/* Divider */}
+        <hr className="border-neutral-100/50 dark:border-neutral-800/40" />
+
+        {/* Date and Views */}
+        <div className="font-content text-caption flex items-center justify-center gap-4 divide-x divide-neutral-100 font-medium text-neutral-600 dark:divide-neutral-800 dark:text-neutral-300">
+          <div className="flex items-center gap-1 pe-4">
+            <Clock className="size-4 text-neutral-300 dark:text-neutral-600" />
             <RelativeTime date={news.publishedAt} />
-          </span>
-          <span aria-hidden className="h-4 w-px bg-border" />
-          <span className="flex items-center gap-1.5">
-            <Eye className="size-4" aria-hidden />
-            {formatNumber(news.views, locale, true)}
-            <span className="sr-only">{t("views")}</span>
-          </span>
+          </div>
+
+          <div className="flex items-center gap-1">
+            <Eye className="size-5 text-neutral-300 dark:text-neutral-600" />
+            <span dir="ltr">{formatNumber(news.views, locale, true)}</span>
+            <span>{t("views")}</span>
+          </div>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

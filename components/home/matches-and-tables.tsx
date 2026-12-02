@@ -6,7 +6,7 @@ import { LeagueTable } from "@/components/match/league-table";
 import { MatchCard } from "@/components/match/match-card";
 import { ImageWithFallback } from "@/components/shared/image-with-fallback";
 import { SectionTitle } from "@/components/ui/section-title";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+//import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Match, Standing } from "@/types";
 
 interface LeagueTab {
@@ -39,11 +39,21 @@ export function MatchesAndTables({
       data-theme="dark"
       className="relative isolate overflow-hidden py-16 text-white"
     >
-      <Image src={backgroundImage} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+      <Image
+        src={backgroundImage}
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
       <div className="absolute inset-0 -z-10 bg-black/60" />
 
       <div className="page-container">
-        <SectionTitle id="matches-tables" href="/match-center/tables" actionLabel={t("viewTable")}>
+        <SectionTitle
+          id="matches-tables"
+          href="/match-center/tables"
+          actionLabel={t("viewTable")}
+        >
           {t("matchesAndTables")}
         </SectionTitle>
 
@@ -51,7 +61,7 @@ export function MatchesAndTables({
           {lastMatch && <MatchCard match={lastMatch} variant="result" />}
           {nextMatch && <MatchCard match={nextMatch} variant="next" />}
 
-          {leagues.length > 0 && (
+          {/* {leagues.length > 0 && (
             <Tabs defaultValue={leagues[0].slug} className="overflow-hidden rounded-xl bg-black/60 backdrop-blur-md">
               <TabsList className="flex h-auto w-full rounded-none bg-white/10 p-0">
                 {leagues.map((league) => (
@@ -71,7 +81,7 @@ export function MatchesAndTables({
                 </TabsContent>
               ))}
             </Tabs>
-          )}
+          )} */}
         </div>
       </div>
     </section>

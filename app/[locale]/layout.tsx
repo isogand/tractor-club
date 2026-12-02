@@ -52,48 +52,40 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const t = await getTranslations("common");
 
-  // TODO: const nextMatch = await getNextMatch();
   const nextMatch = null;
 
   return (
     <html
       lang={locale}
       dir={locale === "fa" ? "rtl" : "ltr"}
+      data-theme="dark"
       className={`${inter.variable} ${vazirmatn.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col bg-background text-foreground">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Providers>
             <a
               href="#main"
-              className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-toast focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-brand-foreground"
+              className="sr-only focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-toast focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-brand-foreground"
             >
               {t("skipToContent")}
             </a>
 
-            {/* Header */}
             <Suspense fallback={null}>
               <SiteHeader />
             </Suspense>
 
-            {/* Main content and Footer */}
             <div className="flex flex-1 flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] desktop:pb-0">
               <main id="main" className="flex-1">
                 {children}
               </main>
 
-              {/* Sponsors - shared across all pages */}
               <SponsorsBar />
-
-              {/* Footer */}
               <Footer />
             </div>
 
-            {/* Mobile navigation */}
             <BottomNav />
-
-            {/* Floating match widget */}
             <FloatingMatchWidget match={nextMatch} />
           </Providers>
         </NextIntlClientProvider>

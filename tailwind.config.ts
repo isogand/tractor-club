@@ -163,10 +163,10 @@ const config = {
           width: "100%",
           maxWidth: theme("maxWidth.content"),
           marginInline: "auto",
-          paddingInline: "1rem",
-          [`@media (min-width: ${theme("screens.tablet")})`]: {
-            paddingInline: "2rem",
-          },
+          // paddingInline: "1rem",
+          // [`@media (min-width: ${theme("screens.tablet")})`]: {
+          //   paddingInline: "2rem",
+          // },
         },
       });
     }),

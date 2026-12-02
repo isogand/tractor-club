@@ -4,8 +4,17 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  output: "export",
+  basePath: "/tractor-club",
+  trailingSlash: true,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "**.tractor-club.com" }],
+    unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "**.tractor-club.com",
+      },
+    ],
   },
 };
 

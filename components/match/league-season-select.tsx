@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+// import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { League } from "@/types";
 
@@ -28,7 +28,7 @@ export function LeagueSeasonSelect({
 
   return (
     <div className="flex flex-wrap gap-3">
-      <Select value={league} onValueChange={(v) => update("league", v)}>
+      {/* <Select value={league} onValueChange={(v) => update("league", v)}>
         <SelectTrigger aria-label={t("league")} className="h-11 w-56">
           <SelectValue />
         </SelectTrigger>
@@ -52,7 +52,7 @@ export function LeagueSeasonSelect({
             </SelectItem>
           ))}
         </SelectContent>
-      </Select>
+      </Select> */}
     </div>
   );
 }

@@ -14,10 +14,19 @@ export function NewsTicker({ items }: { items: TickerItem[] }) {
   if (items.length === 0) return null;
 
   const list = (hidden: boolean) => (
-    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-6 pe-6">
+    <ul
+      aria-hidden={hidden || undefined}
+      className="flex shrink-0 items-center gap-6 pe-6"
+    >
       {items.map((item) => (
-        <li key={item.id} className="flex items-center gap-3 whitespace-nowrap text-sm">
-          <RelativeTime date={item.publishedAt} className="font-semibold text-brand-text" />
+        <li
+          key={item.id}
+          className="flex items-center gap-3 whitespace-nowrap text-sm"
+        >
+          <RelativeTime
+            date={item.publishedAt}
+            className="font-semibold text-brand-text"
+          />
           <span className="text-muted-foreground">{item.source}</span>
           <Link
             href={item.href}
@@ -38,8 +47,8 @@ export function NewsTicker({ items }: { items: TickerItem[] }) {
       aria-label={t("label")}
       className="flex items-center gap-3 rounded-full bg-card p-2 text-card-foreground shadow-lg"
     >
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-brand-foreground">
-        <Megaphone className="size-5" aria-hidden />
+      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand text-brand-foreground">
+        <Megaphone className="size-6" aria-hidden />
       </span>
       <div className="group min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
         <div className="flex w-max animate-marquee group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] rtl:animate-marquee-rtl">
