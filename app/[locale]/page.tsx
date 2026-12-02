@@ -5,6 +5,7 @@ import { FeaturedNews } from "@/components/home/featured-news";
 import { mockNews } from "@/mocks/news";
 import { tickerItems } from "@/mocks/tickerItem";
 import { setRequestLocale } from "next-intl/server";
+import { asset } from "@/lib/asset";
 
 export default async function Home({
   params,
@@ -22,7 +23,7 @@ export default async function Home({
         className="desktop:h-[85vh] relative h-[70vh] w-full overflow-hidden"
       >
         <HeroImage
-          src="/images/home/norm.webp"
+          src={asset("/images/home/norm.webp")}
           slogan={"Your flag will\nnever fall"}
           outlined
         >
@@ -31,9 +32,9 @@ export default async function Home({
       </div>
       <AcademyTeaser
         images={[
-          "/images/home/norm.webp",
-          "/images/home/norm.webp",
-          "/images/home/norm.webp",
+          asset("/images/home/norm.webp"),
+          asset("/images/home/norm.webp"),
+          asset("/images/home/norm.webp"),
         ]}
       />
       <FeaturedNews news={mockNews} />

@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import type { News } from "@/types";
 
 export const mockNews: News[] = [
@@ -12,7 +13,7 @@ export const mockNews: News[] = [
       fa: "تراکتور با نمایشی درخشان موفق شد سه امتیاز مهم این مسابقه را کسب کند.",
       en: "Tractor delivered an impressive performance to secure three important points.",
     },
-    image: "/images/home/norm.webp",
+    image: asset("/images/home/norm.webp"),
     publishedAt: "2026-12-02T10:30:00.000Z",
     category: "adults",
     views: 1250,
@@ -28,7 +29,7 @@ export const mockNews: News[] = [
       fa: "سرخ‌پوشان تبریزی تمرینات خود را برای دیدار پیش رو ادامه می‌دهند.",
       en: "The Tractor players continue their training sessions ahead of the upcoming match.",
     },
-    image: "/images/home/norm.webp",
+    image: asset("/images/home/norm.webp"),
     publishedAt: "2026-12-01T14:00:00.000Z",
     category: "adults",
     views: 980,
@@ -44,7 +45,7 @@ export const mockNews: News[] = [
       fa: "آخرین اخبار، تصمیمات و رویدادهای باشگاه تراکتور را دنبال کنید.",
       en: "Follow the latest news, decisions, and events from Tractor Club.",
     },
-    image: "/images/home/norm.webp",
+    image: asset("/images/home/norm.webp"),
     publishedAt: "2026-11-30T09:15:00.000Z",
     category: "club",
     views: 1570,
@@ -60,7 +61,7 @@ export const mockNews: News[] = [
       fa: "استعدادهای جوان آکادمی تراکتور در مسابقات اخیر عملکرد درخشانی داشتند.",
       en: "Young talents from Tractor Academy delivered impressive performances in recent matches.",
     },
-    image: "/images/home/norm.webp",
+    image: asset("/images/home/norm.webp"),
     publishedAt: "2026-11-29T12:00:00.000Z",
     category: "academy",
     views: 760,
@@ -76,7 +77,7 @@ export const mockNews: News[] = [
       fa: "گزارشی از آخرین فعالیت‌ها و مسابقات تیم بانوان باشگاه تراکتور.",
       en: "An update on the latest activities and matches of the club's women's team.",
     },
-    image: "/images/home/norm.webp",
+    image: asset("/images/home/norm.webp"),
     publishedAt: "2026-11-28T16:45:00.000Z",
     category: "women",
     views: 640,

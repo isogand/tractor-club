@@ -8,6 +8,7 @@ import { ImageWithFallback } from "@/components/shared/image-with-fallback";
 import { SectionTitle } from "@/components/ui/section-title";
 //import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Match, Standing } from "@/types";
+import { asset } from "@/lib/asset";
 
 interface LeagueTab {
   slug: string;
@@ -24,7 +25,7 @@ export function MatchesAndTables({
   lastMatch,
   nextMatch,
   leagues,
-  backgroundImage = "/images/stadium-crowd.jpg",
+  backgroundImage = asset("/images/stadium-crowd.jpg"),
 }: {
   lastMatch: Match | null;
   nextMatch: Match | null;

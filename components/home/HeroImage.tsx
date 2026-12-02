@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 interface HeroImageProps {
   src: string;
@@ -39,7 +40,7 @@ export function HeroImage({
         {slogan && (
           <div className="absolute inset-0 grid place-items-center px-4 pt-(--header-h)">
             <Image
-              src="/images/home/hero-image.svg"
+              src={asset("/images/home/hero-image.svg")}
               alt={slogan}
               width={819}
               height={115}

@@ -7,11 +7,12 @@ import { formatDate, formatTime } from "@/lib/format";
 import type { Match } from "@/types";
 import { Countdown } from "./countdown";
 import { TeamBlock } from "./team-block";
+import { asset } from "@/lib/asset";
 
 /** Top of the Match Center: stadium photo with the next fixture and a live countdown. */
 export function NextMatchHero({
   match,
-  image = "/images/stadium.jpg",
+  image = asset("/images/stadium-crowd.jpg"),
 }: {
   match: Match | null;
   image?: string;

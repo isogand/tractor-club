@@ -1,3 +1,4 @@
+
 import { ClipboardList, Dumbbell, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { ImageWithFallback } from "@/components/shared/image-with-fallback";
@@ -18,24 +19,24 @@ export function AcademyTeaser({ images }: { images: string[] }) {
   return (
     <section
       aria-labelledby="academy"
-      className="bg-background py-16 desktop:py-20"
+      className="bg-background py-10 tablet:py-14 desktop:py-20"
     >
       <div
         dir={isRTL ? "ltr" : "rtl"}
-        className="page-container grid items-center gap-10 desktop:grid-cols-2 desktop:gap-16"
+        className="page-container grid items-center gap-8 tablet:gap-10 desktop:grid-cols-2 desktop:gap-16"
       >
         {/* Images */}
-        <div className="grid grid-cols-[0.5fr_0.5fr_1fr] gap-3">
+        <div className="grid grid-cols-[0.7fr_0.7fr_1fr] gap-2 tablet:gap-3">
           {images.slice(0, 3).map((src, i) => (
             <div
               key={`${src}-${i}`}
-              className="relative h-[clamp(280px,35vw,500px)] overflow-hidden rounded-2xl"
+              className="relative h-[clamp(150px,35vw,260px)] overflow-hidden rounded-xl tablet:h-[clamp(220px,30vw,360px)] desktop:h-[clamp(280px,35vw,500px)]"
             >
               <ImageWithFallback
                 src={src}
                 alt=""
                 fill
-                sizes="(min-width: 1200px) 20vw, 30vw"
+                sizes="(min-width: 1200px) 20vw, (min-width: 768px) 30vw, 30vw"
                 className="object-cover"
               />
             </div>
@@ -43,27 +44,29 @@ export function AcademyTeaser({ images }: { images: string[] }) {
         </div>
 
         {/* Content */}
-        <div className="text-start">
+        <div className="min-w-0 text-start">
           <h2 id="academy" className="text-title font-extrabold">
             {t("title")}
           </h2>
 
-          <p className="mt-4 max-w-prose text-muted-foreground">
+          <p className="mt-3 max-w-prose text-sm leading-7 text-muted-foreground tablet:mt-4 tablet:text-base">
             {t("description")}
           </p>
 
           {/* Features */}
-          <ul className="mt-9 grid grid-cols-1 gap-6 tablet:grid-cols-3 tablet:gap-4">
+          <ul className="mt-6 grid grid-cols-1 gap-4 tablet:mt-8 tablet:grid-cols-3 tablet:gap-4">
             {features.map(({ key, icon: Icon }) => (
-              <li key={key} className="flex items-center gap-3">
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand-text">
-                  <Icon className="size-6" aria-hidden />
+              <li key={key} className="flex items-start gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand-text tablet:size-12">
+                  <Icon className="size-5 tablet:size-6" aria-hidden />
                 </span>
 
                 <div className="min-w-0">
-                  <h3 className="font-bold">{t(`features.${key}.title`)}</h3>
+                  <h3 className="text-sm font-bold tablet:text-base">
+                    {t(`features.${key}.title`)}
+                  </h3>
 
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  <p className="mt-1 text-xs leading-6 text-muted-foreground tablet:text-sm">
                     {t(`features.${key}.description`)}
                   </p>
                 </div>
@@ -72,8 +75,8 @@ export function AcademyTeaser({ images }: { images: string[] }) {
           </ul>
 
           {/* CTA */}
-          <div className="mt-8 flex justify-start">
-            <Button asChild size="lg" className="h-12 w-full max-w-66">
+          <div className="mt-6 flex justify-start tablet:mt-8">
+            <Button asChild size="lg" className="h-11 w-full max-w-66 tablet:h-12">
               <Link href="/academy">{t("cta")}</Link>
             </Button>
           </div>

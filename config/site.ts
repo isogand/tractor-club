@@ -1,6 +1,8 @@
+import { asset } from "@/lib/asset";
+
 export const siteConfig = {
   name: "Tractor FC",
-  logo: "/images/tractor-logo.svg",
+  logo: asset("/images/tractor-logo.svg"),
   timeZone: "Asia/Tehran",
   urls: {
     ticket: "https://ticket.tractor-club.com",
