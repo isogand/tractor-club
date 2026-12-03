@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 import defaultTheme from "tailwindcss/defaultTheme";
-import plugin from "tailwindcss/plugin";
+
 
 /**
  * Colors come from CSS variables (see src/styles/globals.css) stored as
@@ -90,9 +90,9 @@ const config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      maxWidth: {
-        content: "1296px", // main content width on the original site
-      },
+      // maxWidth: {
+      //   content: "1296px", // main content width on the original site
+      // },
       spacing: {
         topbar: "2.25rem", // black strip with Ticket / Shop / Fanclub …
         header: "3.5rem", // red main nav
@@ -155,22 +155,7 @@ const config = {
     },
   },
 
-  plugins: [
-    // Shared page wrapper: <div className="page-container">
-    plugin(({ addComponents, theme }) => {
-      addComponents({
-        ".page-container": {
-          width: "100%",
-          maxWidth: theme("maxWidth.content"),
-          marginInline: "auto",
-          // paddingInline: "1rem",
-          // [`@media (min-width: ${theme("screens.tablet")})`]: {
-          //   paddingInline: "2rem",
-          // },
-        },
-      });
-    }),
-  ],
+  plugins: [],
 } satisfies Config;
 
 export default config;

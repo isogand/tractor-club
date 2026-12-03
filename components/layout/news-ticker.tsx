@@ -45,7 +45,7 @@ export function NewsTicker({ items }: { items: TickerItem[] }) {
     <div
       role="region"
       aria-label={t("label")}
-      className="flex items-center gap-3 rounded-full bg-card p-2 text-card-foreground shadow-lg"
+      className="flex items-center gap-3 rounded-full bg-card p-2 text-card-foreground desktop:shadow-lg"
     >
       <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand text-brand-foreground">
         <Megaphone className="size-6" aria-hidden />

@@ -53,7 +53,7 @@ export function SiteHeader() {
       >
         <div className=" relative flex h-18 items-center justify-between desktop:h-header">
           {/* Navigation */}
-          <div className="h-full">
+          <div className="h-full items-center flex">
             <MobileMenu className="desktop:hidden" />
 
             <nav

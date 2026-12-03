@@ -1,14 +1,14 @@
+import { ArrowLeft } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { NewsCard } from "@/components/news/news-card";
 import { SectionTitle } from "@/components/ui/section-title";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import type { News, NewsItem, Locale } from "@/types";
-
 
 export function FeaturedNews({ news }: { news: News[] }) {
   const t = useTranslations("home");
   const locale = useLocale() as Locale;
-
-  const [first, second, ...rest] = news;
 
   const getLocalizedNews = (item: News): NewsItem => ({
     ...item,
@@ -17,7 +17,7 @@ export function FeaturedNews({ news }: { news: News[] }) {
   });
 
   return (
-    <section aria-labelledby="featured-news" className="py-16">
+    <section id="home_news" className="relative py-10 tablet:py-16 desktop:py-26">
       <div className="page-container">
         <SectionTitle
           id="featured-news"
@@ -27,31 +27,40 @@ export function FeaturedNews({ news }: { news: News[] }) {
           {t("featuredNews")}
         </SectionTitle>
 
-        <div className="grid gap-6 tablet:grid-cols-2">
-          {first && (
-            <NewsCard
-              news={getLocalizedNews(first)}
-              variant="featured"
-              priority
-            />
-          )}
-
-          {second && (
-            <NewsCard
-              news={getLocalizedNews(second)}
-              variant="featured"
-              priority
-            />
-          )}
+        <div className="grid grid-cols-1 gap-4 gap-y-5 tablet:grid-cols-6 tablet:gap-y-8">
+          {news.slice(0, 5).map((item, index) => (
+            <div
+              key={item.id}
+              className={
+                index === 0
+                  ? "col-span-1 tablet:col-span-6 desktop:col-span-3"
+                  : index === 1
+                    ? "col-span-1 tablet:col-span-3 desktop:col-span-3"
+                    : "col-span-1 tablet:col-span-3 desktop:col-span-2"
+              }
+            >
+              <NewsCard
+                news={getLocalizedNews(item)}
+                variant={index < 2 ? "featured" : undefined}
+                priority={index < 2}
+              />
+            </div>
+          ))}
         </div>
 
-        {rest.length > 0 && (
-          <div className="mt-6 grid gap-6 tablet:grid-cols-3">
-            {rest.slice(0, 3).map((item) => (
-              <NewsCard key={item.id} news={getLocalizedNews(item)} />
-            ))}
-          </div>
-        )}
+        {/* Mobile View All */}
+        <Link
+          href="/news"
+          className="mt-6 flex w-full grow justify-center tablet:hidden"
+        >
+          <Button
+            variant="outline"
+            className="h-12 w-full max-w-[400px] rounded-lg border-black bg-white px-5 text-body2 text-black hover:bg-neutral-100/50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800"
+            endIcon={<ArrowLeft className="size-5" />}
+          >
+            {t("viewAll")}
+          </Button>
+        </Link>
       </div>
     </section>
   );

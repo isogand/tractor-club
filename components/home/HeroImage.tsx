@@ -24,7 +24,7 @@ export function HeroImage({
   return (
     // No overflow-hidden here: the ticker must be allowed to hang below the photo
     <section className="relative -mt-(--header-h) text-white w-full h-full py-10">
-      <div className="relative isolate flex min-h-svh items-center justify-center overflow-hidden desktop:min-h-[85svh]">
+      <div className="relative isolate flex min-h-[70svh] items-center justify-center overflow-hidden desktop:min-h-[85svh]">
         <Image
           src={src}
           alt=""
@@ -53,10 +53,8 @@ export function HeroImage({
 
       {children && (
         // Normal flow, full width. -mt-7 pulls the 56px-tall ticker half over the photo.
-        <div className="relative z-10 -mt-7 mb-8">
-          <div className="mx-auto w-full max-w-324 px-4 tablet:px-8">
-            {children}
-          </div>
+        <div className="relative z-10 -mt-7 mb-8 px-4 tablet:px-8">
+          <div className="mx-auto w-full max-w-324">{children}</div>
         </div>
       )}
     </section>

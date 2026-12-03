@@ -112,3 +112,33 @@ html {
     }
   }
 }
+
+
+@layer components {
+  /* 1440px max, 72px side padding => 1296px of content, like the live site */
+  .page-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .page-container {
+      padding-inline: 32px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .page-container {
+      padding-inline: 72px;
+    }
+  }
+}
+@font-face {
+  font-family: "Ario";
+  src: url("/fonts/Ario/Ario.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}

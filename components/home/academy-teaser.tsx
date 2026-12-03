@@ -1,4 +1,3 @@
-
 import { ClipboardList, Dumbbell, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { ImageWithFallback } from "@/components/shared/image-with-fallback";
@@ -23,50 +22,60 @@ export function AcademyTeaser({ images }: { images: string[] }) {
     >
       <div
         dir={isRTL ? "ltr" : "rtl"}
-        className="page-container grid items-center gap-8 tablet:gap-10 desktop:grid-cols-2 desktop:gap-16"
+        className="page-container flex w-full flex-col items-stretch gap-6 tablet:gap-8 desktop:flex-row-reverse desktop:items-center desktop:gap-16"
       >
         {/* Images */}
-        <div className="grid grid-cols-[0.7fr_0.7fr_1fr] gap-2 tablet:gap-3">
+        <div className="flex h-[210px] w-full shrink-0 gap-2 overflow-hidden xs:h-[250px] tablet:h-[360px] desktop:h-[500px] desktop:w-[40%]">
           {images.slice(0, 3).map((src, i) => (
             <div
               key={`${src}-${i}`}
-              className="relative h-[clamp(150px,35vw,260px)] overflow-hidden rounded-xl tablet:h-[clamp(220px,30vw,360px)] desktop:h-[clamp(280px,35vw,500px)]"
+              className={`relative min-w-0 overflow-hidden rounded-xl ${
+                i === 0 ? "flex-[2]" : "flex-1"
+              }`}
             >
               <ImageWithFallback
                 src={src}
                 alt=""
                 fill
-                sizes="(min-width: 1200px) 20vw, (min-width: 768px) 30vw, 30vw"
-                className="object-cover"
+                sizes="(min-width: 1200px) 40vw, 100vw"
+                className="object-cover object-center"
               />
             </div>
           ))}
         </div>
 
         {/* Content */}
-        <div className="min-w-0 text-start">
-          <h2 id="academy" className="text-title font-extrabold">
-            {t("title")}
-          </h2>
+        <div
+          dir={isRTL ? "rtl" : "ltr"}
+          className="flex min-w-0 flex-1 flex-col gap-6"
+        >
+          <div className="flex flex-col gap-3 tablet:items-center desktop:items-start">
+            <h2 id="academy" className="text-title font-extrabold">
+              {t("title")}
+            </h2>
 
-          <p className="mt-3 max-w-prose text-sm leading-7 text-muted-foreground tablet:mt-4 tablet:text-base">
-            {t("description")}
-          </p>
+            <p className="max-w-prose text-sm leading-7 text-muted-foreground tablet:text-base tablet:text-center desktop:text-start">
+              {t("description")}
+            </p>
+          </div>
 
           {/* Features */}
-          <ul className="mt-6 grid grid-cols-1 gap-4 tablet:mt-8 tablet:grid-cols-3 tablet:gap-4">
-            {features.map(({ key, icon: Icon }) => (
-              <li key={key} className="flex items-start gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand-text tablet:size-12">
-                  <Icon className="size-5 tablet:size-6" aria-hidden />
+          <ul className="flex flex-col gap-3 tablet:flex-row tablet:items-stretch tablet:gap-0">
+            {features.map(({ key, icon: Icon }, index) => (
+              <li
+                key={key}
+                className="flex min-w-0 flex-1 items-center gap-3 rounded-xl bg-card p-3 shadow-sm tablet:justify-center tablet:bg-transparent tablet:px-4 tablet:py-0 tablet:shadow-none"
+              >
+                <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-brand/10 text-brand-text">
+                  <Icon className="size-6" aria-hidden />
                 </span>
 
-                <div className="min-w-0">
+                <div className="flex min-w-0 flex-col gap-0.5">
                   <h3 className="text-sm font-bold tablet:text-base">
                     {t(`features.${key}.title`)}
                   </h3>
 
-                  <p className="mt-1 text-xs leading-6 text-muted-foreground tablet:text-sm">
+                  <p className="text-xs leading-6 text-muted-foreground tablet:text-sm">
                     {t(`features.${key}.description`)}
                   </p>
                 </div>
@@ -75,8 +84,12 @@ export function AcademyTeaser({ images }: { images: string[] }) {
           </ul>
 
           {/* CTA */}
-          <div className="mt-6 flex justify-start tablet:mt-8">
-            <Button asChild size="lg" className="h-11 w-full max-w-66 tablet:h-12">
+          <div className="flex w-full justify-start">
+            <Button
+              asChild
+              size="lg"
+              className="h-12 w-full rounded-lg tablet:w-auto tablet:min-w-66"
+            >
               <Link href="/academy">{t("cta")}</Link>
             </Button>
           </div>
