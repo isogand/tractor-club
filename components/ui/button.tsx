@@ -36,13 +36,26 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { className, variant = "primary", size = "md", asChild = false, startIcon, endIcon, children, ...props },
+    {
+      className,
+      variant = "primary",
+      size = "md",
+      asChild = false,
+      startIcon,
+      endIcon,
+      children,
+      ...props
+    },
     ref,
   ) => {
     const Comp = asChild ? Slot : "button";
 
     return (
-      <Comp ref={ref} className={cn(base, variants[variant], sizes[size], className)} {...props}>
+      <Comp
+        ref={ref}
+        className={cn(base, variants[variant], sizes[size], className)}
+        {...props}
+      >
         {startIcon}
         {/* Slottable marks the real child when asChild is used, so the icons end up inside it */}
         <Slottable>{children}</Slottable>

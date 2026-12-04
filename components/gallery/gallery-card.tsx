@@ -20,7 +20,12 @@ export function GalleryCard({
   const tc = useTranslations("category");
 
   return (
-    <article className={cn("group relative isolate aspect-[4/5] overflow-hidden rounded-2xl text-white", className)}>
+    <article
+      className={cn(
+        "group relative isolate aspect-4/5 overflow-hidden rounded-2xl text-white",
+        className,
+      )}
+    >
       <ImageWithFallback
         src={gallery.cover}
         alt=""
@@ -34,7 +39,10 @@ export function GalleryCard({
       <div className="flex h-full flex-col justify-end gap-3 p-5">
         <Badge className="self-start">{tc(gallery.category)}</Badge>
         <h3 className="text-lg font-bold leading-snug">
-          <Link href={`/gallery/${gallery.slug}`} className="line-clamp-3 after:absolute after:inset-0 after:content-['']">
+          <Link
+            href={`/gallery/${gallery.slug}`}
+            className="line-clamp-3 after:absolute after:inset-0 after:content-['']"
+          >
             {gallery.title}
           </Link>
         </h3>

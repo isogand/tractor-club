@@ -17,7 +17,10 @@ export function FeaturedNews({ news }: { news: News[] }) {
   });
 
   return (
-    <section id="home_news" className="relative py-10 tablet:py-16 desktop:py-26">
+    <section
+      id="home_news"
+      className="relative pb-10 tablet:pb-16 desktop:pb-26"
+    >
       <div className="page-container">
         <SectionTitle
           id="featured-news"

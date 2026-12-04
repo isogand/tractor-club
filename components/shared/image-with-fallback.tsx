@@ -1,15 +1,38 @@
+
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-/** next/image that swaps to a placeholder when the source fails (e.g. a broken team logo). */
+interface ImageWithFallbackProps extends ImageProps {
+  fallbackSrc?: string;
+}
+
 export function ImageWithFallback({
   src,
   alt,
   fallbackSrc = "/images/placeholder.svg",
+  onError,
   ...props
-}: ImageProps & { fallbackSrc?: string }) {
+}: ImageWithFallbackProps) {
   const [failed, setFailed] = useState(false);
-  return <Image {...props} src={failed ? fallbackSrc : src} alt={alt} onError={() => setFailed(true)} />;
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  return (
+    <Image
+      {...props}
+      src={failed ? fallbackSrc : src}
+      alt={alt}
+      onError={(event) => {
+        if (!failed) {
+          setFailed(true);
+        }
+
+        onError?.(event);
+      }}
+    />
+  );
 }

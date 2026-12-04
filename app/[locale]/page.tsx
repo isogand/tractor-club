@@ -10,6 +10,18 @@ import { mockNews } from "@/mocks/news";
 import { tickerItems } from "@/mocks/tickerItem";
 import { asset } from "@/lib/asset";
 import { routing } from "@/i18n/routing";
+import { ClubTimeline } from "@/components/home/clubTimeline";
+import { MatchesAndTables } from "@/components/home/matches-and-tables";
+import { PlayersCarousel } from "@/components/home/players-carousel";
+import { GalleryCarousel } from "@/components/home/gallery-carousel";
+import { TrophiesGrid } from "@/components/home/trophies-grid";
+import { SponsorsStrip } from "@/components/home/sponsors-strip";
+import { mockLastMatch, mockNextMatch } from "@/mocks/matches";
+import { mockPlayers } from "@/mocks/players";
+import { mockGalleries } from "@/mocks/galleries";
+import { mockTrophies } from "@/mocks/trophies";
+import { mockSponsors } from "@/mocks/sponsors";
+import { mockLeagues } from "@/mocks/leagues";
 
 export default async function Home({
   params,
@@ -26,18 +38,27 @@ export default async function Home({
 
   return (
     <>
-      <div
-        style={{ marginTop: "calc(-1 * var(--header-h))" }}
-        className="desktop:h-[85vh] relative h-[70vh] w-full overflow-hidden"
+      <HeroImage
+        src={asset("/images/home/norm.webp")}
+        slogan={"Your flag will\nnever fall"}
+        outlined
       >
-        <HeroImage
-          src={asset("/images/home/norm.webp")}
-          slogan={"Your flag will\nnever fall"}
-          outlined
-        >
-          <NewsTicker items={tickerItems} />
-        </HeroImage>
-      </div>
+        <NewsTicker items={tickerItems} />
+      </HeroImage>
+
+      <FeaturedNews news={mockNews} />
+
+      <MatchesAndTables
+        lastMatch={mockLastMatch}
+        nextMatch={mockNextMatch}
+        leagues={mockLeagues}
+        backgroundImage={asset("/images/home/norm.webp")}
+      />
+      <PlayersCarousel players={mockPlayers} />
+      <GalleryCarousel galleries={mockGalleries} />
+      <TrophiesGrid trophies={mockTrophies} />
+
+      <ClubTimeline />
 
       <AcademyTeaser
         images={[
@@ -46,8 +67,6 @@ export default async function Home({
           asset("/images/home/norm.webp"),
         ]}
       />
-
-      <FeaturedNews news={mockNews} />
     </>
   );
 }

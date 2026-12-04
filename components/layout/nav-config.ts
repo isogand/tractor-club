@@ -13,7 +13,7 @@ export const mainNav: NavItem[] = [
   { key: "home", href: "/" },
   { key: "news", href: "/news" },
   { key: "photos", href: "/gallery" },
-  { key: "team", href: "/team/senior-team", match: "/team" },
+  { key: "team", href: "/team-players", match: "/team" },
   { key: "matches", href: "/match-center/upcoming", match: "/match-center" },
   { key: "academy", href: "/academy", highlight: true },
 ];

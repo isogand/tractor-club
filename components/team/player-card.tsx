@@ -1,62 +1,229 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { ImageWithFallback } from "@/components/shared/image-with-fallback";
 import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Player } from "@/types";
+import { mockPhoto } from "@/mocks/assets";
 
-/**
- * The cut-out photo rises above the card, a big outlined shirt number sits behind the name.
- * Put it inside a `data-theme="dark"` section (the club shows players on black).
- * The `mt-14` margin is the space the photo overflows into: keep it when placing the card in a carousel.
- */
-export function PlayerCard({ player, className }: { player: Player; className?: string }) {
+export function PlayerCard({
+  player,
+  className,
+}: {
+  player: Player;
+  className?: string;
+}) {
   const t = useTranslations("positions");
   const locale = useLocale();
 
+  const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
+
+  const flagSrc = mockPhoto;
+
   return (
     <article
+      tabIndex={0}
+      aria-label={`${player.firstName} ${player.lastName}`}
       className={cn(
-        "relative mt-14 h-[22rem] w-[17rem] shrink-0 rounded-2xl border border-border bg-card text-card-foreground",
+        "player-card relative z-[2] mt-[72px] h-[360px] w-[270px] shrink-0 cursor-pointer",
+        "rounded-lg border-2 border-neutral-800 bg-[#151111]/80",
+        "overflow-visible",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
+        mobileDetailsOpen && "mobile-open",
         className,
       )}
     >
-      <div className="absolute inset-x-3 -top-14 bottom-24">
-        <ImageWithFallback
+      {/* Normal image wrapper */}
+      <div
+        className={cn(
+          "player-normal-image pointer-events-none absolute -top-[72px] left-0 z-[2]",
+          "h-[376px] w-[266px] overflow-hidden rounded-lg",
+          "transition-opacity duration-300",
+        )}
+      >
+        <Image
           src={player.photo}
           alt=""
           fill
-          sizes="272px"
-          className="object-contain object-bottom"
+          sizes="270px"
+          priority={false}
+          className="-translate-x-1.25 scale-[1.45] object-contain"
         />
       </div>
 
-      <span
-        aria-hidden
-        className="absolute inset-x-0 bottom-20 z-10 text-center text-8xl font-black leading-none text-transparent [-webkit-text-stroke:2px_rgb(var(--foreground)/0.9)]"
-      >
-        {formatNumber(player.number, locale)}
-      </span>
-
-      {/* fade so the number and the name never fight */}
-      <div className="absolute inset-x-0 bottom-0 z-20 h-40 rounded-b-2xl bg-gradient-to-t from-card via-card/90 to-transparent" />
-
-      <div className="absolute inset-x-0 bottom-0 z-30 px-4 pb-5 text-center">
-        <h3 className="text-lg">
-          <span className="font-bold">{player.firstName}</span>{" "}
-          <span className="font-normal opacity-80">{player.lastName}</span>
-        </h3>
-        <p className="font-semibold text-accent">{t(`single.${player.position}`)}</p>
-        <p className="mt-2 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-          <ImageWithFallback
-            src={`/flags/${player.countryCode}.svg`}
+      {/* Hover image wrapper */}
+      {player.hoverPhoto && (
+        <div
+          className={cn(
+            "player-hover-image pointer-events-none absolute -top-[72px] left-0 z-[2]",
+            "h-[376px] w-[266px] overflow-hidden rounded-lg",
+            "transition-opacity duration-300",
+          )}
+        >
+          <Image
+            src={player.hoverPhoto}
             alt=""
-            width={24}
-            height={16}
-            className="h-4 w-6 rounded-[2px] object-cover"
+            fill
+            sizes="270px"
+            priority={false}
+            className="-translate-x-1.25 scale-[1.45] object-contain"
           />
-          {t("age", { count: player.age })}
-        </p>
+        </div>
+      )}
+
+      {/* Bottom gradient and blur */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-0 z-[3] rounded-lg",
+          "bg-black/40 backdrop-blur-lg",
+          "mask-[linear-gradient(to_bottom,transparent_0%,transparent_65%,black_75%,black_100%)]",
+          "[-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,transparent_65%,black_75%,black_100%)]",
+        )}
+      />
+
+      {/* Player information */}
+      <div className="pointer-events-none absolute top-36 z-[4] flex w-full flex-col items-center text-white">
+        {/* Shirt number - always visible */}
+        <div className="glass-text mb-2 w-fit font-sans text-[90px] leading-none font-bold">
+          {formatNumber(player.number, locale)}
+        </div>
+
+        {/* Shared information area */}
+        <div className="player-info-area relative flex w-full items-center justify-center">
+          {/* Normal information */}
+          <div className="player-normal-info absolute inset-x-0 flex flex-col items-center gap-2">
+            <div
+              dir="rtl"
+              className="player-name z-[2] flex translate-y-[10px] gap-2 whitespace-nowrap"
+            >
+              <span className="text-[24px] font-extrabold text-white">
+                {player.firstName}
+              </span>
+
+              <span className="pt-0.5 text-[20px] font-medium text-neutral-200">
+                {player.lastName}
+              </span>
+            </div>
+
+            <span className="player-position text-accent text-[20px] font-(--dynamic-font-family)">
+              {t(`single.${player.position}`)}
+            </span>
+          </div>
+
+          {/* Hover information */}
+          <div className="w-full px-5">
+            <div className="player-extra-info absolute inset-x-0 flex w-full justify-center gap-8 px-5">
+              <Image
+                src={flagSrc}
+                alt=""
+                width={32}
+                height={32}
+                className="h-8 w-8 rounded-sm object-cover"
+              />
+
+              <div className="flex items-center gap-1 text-white">
+                {/* <h6 className="font-bold">{formatNumber(player.age, locale)}</h6> */}
+                <h6 className="text-neutral-300 font-bold">
+                  {t("age", { count: player.age })}
+                </h6>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Mobile interaction */}
+      <button
+        type="button"
+        aria-label={`${player.firstName} ${player.lastName} - ${
+          mobileDetailsOpen ? "نمایش اطلاعات اصلی" : "نمایش سن و ملیت"
+        }`}
+        aria-pressed={mobileDetailsOpen}
+        onClick={() => setMobileDetailsOpen((value) => !value)}
+        className="absolute inset-0 z-6 cursor-pointer rounded-lg md:hidden"
+      />
+
+      <style jsx>{`
+        .player-normal-image {
+          opacity: 1;
+        }
+
+        .player-hover-image {
+          opacity: 0;
+        }
+
+        .player-normal-info {
+          opacity: 1;
+          transform: translateY(10px);
+          transition:
+            opacity 300ms ease,
+            transform 300ms ease;
+        }
+
+        .player-extra-info {
+          opacity: 0;
+          transform: translateY(10px);
+          transition:
+            opacity 300ms ease,
+            transform 300ms ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+          .player-card:hover .player-normal-image,
+          .player-card:focus-visible .player-normal-image {
+            opacity: 0;
+          }
+
+          .player-card:hover .player-hover-image,
+          .player-card:focus-visible .player-hover-image {
+            opacity: 1;
+          }
+
+          .player-card:hover .player-normal-info,
+          .player-card:focus-visible .player-normal-info {
+            opacity: 0;
+            transform: translateY(5px);
+          }
+
+          .player-card:hover .player-extra-info,
+          .player-card:focus-visible .player-extra-info {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @media (hover: none) {
+          .player-card.mobile-open .player-normal-image {
+            opacity: 0;
+          }
+
+          .player-card.mobile-open .player-hover-image {
+            opacity: 1;
+          }
+
+          .player-card.mobile-open .player-normal-info {
+            opacity: 0;
+            transform: translateY(5px);
+          }
+
+          .player-card.mobile-open .player-extra-info {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .player-normal-image,
+          .player-hover-image,
+          .player-normal-info,
+          .player-extra-info {
+            transition: none;
+          }
+        }
+      `}</style>
     </article>
   );
 }

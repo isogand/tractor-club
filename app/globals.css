@@ -67,8 +67,8 @@
 
 /* Header height, used by the hero (-mt), sticky tabs and anchor scrolling */
 :root {
-  --header-h: 4.5rem;
-  --topbar-h: 2.25rem;
+  --header-h: 7rem;
+  --topbar-h: 4.5rem;
   --main-header-h: 3.5rem;
 }
 @media (min-width: 1200px) {
@@ -141,4 +141,230 @@ html {
   font-style: normal;
   font-weight: 400;
   font-display: swap;
+}
+
+
+@keyframes football-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.timeline-football {
+  display: inline-block;
+  animation: football-rotate 3s linear infinite;
+}
+
+
+
+.league-table-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  overscroll-behavior: contain;
+}
+
+.league-table-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 5px;
+}
+
+.league-table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.league-table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+}
+
+.league-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.league-table-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+
+/* ........... */
+
+.player-normal-image {
+  opacity: 1;
+}
+
+.player-hover-image {
+  opacity: 0;
+}
+
+/* Desktop */
+@media (hover: hover) and (pointer: fine) {
+  .player-card:hover .player-normal-image,
+  .player-card:focus-visible .player-normal-image {
+    opacity: 0;
+  }
+
+  .player-card:hover .player-hover-image,
+  .player-card:focus-visible .player-hover-image {
+    opacity: 1;
+  }
+}
+
+/* Mobile */
+@media (hover: none) {
+  .player-card.mobile-open .player-normal-image {
+    opacity: 0;
+  }
+
+  .player-card.mobile-open .player-hover-image {
+    opacity: 1;
+  }
+}
+
+.player-info-area {
+  min-height: 66px;
+}
+
+.player-normal-info,
+.player-extra-info {
+  transition:
+    opacity 350ms ease,
+    transform 350ms ease;
+}
+
+.player-normal-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.player-extra-info {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .player-card:hover .player-normal-info,
+  .player-card:focus-visible .player-normal-info {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  .player-card:hover .player-extra-info,
+  .player-card:focus-visible .player-extra-info {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: none) {
+  .player-card.mobile-open .player-normal-info {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  .player-card.mobile-open .player-extra-info {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-normal-info,
+  .player-extra-info {
+    transition: none;
+  }
+}
+
+.glass-text {
+  -webkit-text-stroke: 3px #c7c7c7;
+  -webkit-text-fill-color: transparent;
+  background: #000000b3;
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-size: 90px;
+  font-weight: 800;
+}
+
+
+.player-name,
+.player-position {
+  opacity: 1;
+  transition:
+    opacity 350ms ease,
+    transform 350ms ease;
+}
+
+.player-extra-info {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 350ms ease,
+    transform 350ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .player-card:hover .player-name,
+  .player-card:focus-visible .player-name {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  .player-card:hover .player-position,
+  .player-card:focus-visible .player-position {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  .player-card:hover .player-extra-info,
+  .player-card:focus-visible .player-extra-info {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: none) {
+  .player-card.mobile-open .player-name,
+  .player-card.mobile-open .player-position {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  .player-card.mobile-open .player-extra-info {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.player-position {
+  transition:
+    opacity 350ms ease,
+    transform 350ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .player-card:hover .player-position,
+  .player-card:focus-visible .player-position {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+
+.font-black {
+    --tw-font-weight: 900;
+    font-weight: 900;
+}
+@media (min-width: 1280px) {
+  .section-title-font {
+    font-size: 2.5rem;
+    line-height: var(--lh-h3);
+  }
+}
+.font-semibold {
+    --tw-font-weight: 600;
+    font-weight: 600;
 }

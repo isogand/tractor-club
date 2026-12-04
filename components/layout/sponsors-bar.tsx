@@ -1,4 +1,3 @@
-
 const sponsors = [
   {
     name: "Sponsor 1",
@@ -24,11 +23,8 @@ const sponsors = [
 
 export function SponsorsBar() {
   return (
-    <section
-      aria-label="Sponsors"
-      className="w-full bg-[#080808]"
-    >
-      <div className="mx-auto flex min-h-[164px] items-center justify-center gap-20 px-6 py-8 max-tablet:gap-8">
+    <section aria-label="Sponsors" className="w-full bg-[#080808]">
+      <div className="mx-auto flex min-h-[164px] items-center justify-center gap-20 px-6 py-8 max-tablet:gap-8 overflow-hidden">
         {sponsors.map((sponsor) => (
           <div
             key={sponsor.name}
