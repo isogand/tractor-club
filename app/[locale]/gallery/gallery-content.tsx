@@ -77,8 +77,8 @@ export function GalleryContent({
 
   return (
     <>
-      <div className="border-b border-border">
-        <div className="page-container flex items-center justify-between gap-4">
+      <div className="sticky top-(--topbar-h) desktop:top-22 z-30 border-b border-border bg-background/95 backdrop-blur">
+        <div className="page-container flex desktop:flex-row tablet:flex-row flex-col items-center justify-between gap-4">
           <CategoryTabs
             ariaLabel={labels.filterLabel}
             allLabel={labels.allLabel}
@@ -90,7 +90,7 @@ export function GalleryContent({
             label={labels.sortLabel}
             defaultValue="newest"
             options={sortOptions}
-            className="shrink-0"
+            className="mb-4 w-full shrink-0 tablet:w-auto tablet:mb-0"
           />
         </div>
       </div>

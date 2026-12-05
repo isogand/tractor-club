@@ -36,7 +36,7 @@ export function PositionTabs({
   };
 
   return (
-    <div className="sticky top-(--topbar-h) desktop:top-[5.5rem] z-30 border-b border-border bg-background/95 backdrop-blur">
+    <div className="sticky top-(--topbar-h) desktop:top-22 z-30 border-b border-border bg-background/95 backdrop-blur">
       <div className="page-container flex items-center justify-between gap-4">
         {/* Desktop tabs */}
         <nav aria-label={ariaLabel} className="-mb-px hidden gap-6 tablet:flex">
