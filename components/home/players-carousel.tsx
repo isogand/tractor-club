@@ -11,10 +11,7 @@ export function PlayersCarousel({ players }: { players: Player[] }) {
   const t = useTranslations("home");
 
   return (
-    <section
-      aria-labelledby="players"
-      className="players-section relative overflow-hidden py-10 tablet:py-16 desktop:py-26 text-black"
-    >
+    <section aria-labelledby="gallery" className="py-16">
       <div className="page-container">
         <SectionTitle
           id="players"
@@ -24,7 +21,7 @@ export function PlayersCarousel({ players }: { players: Player[] }) {
           {t("players")}
         </SectionTitle>
       </div>
-      <div className="mt-7 desktop:mr-36">
+      <div className="mt-7 mr-5 desktop:mr-36">
         <Carousel label={t("players")} className="players-carousel">
           {players.map((player) => (
             <PlayerCard key={player.id} player={player} />

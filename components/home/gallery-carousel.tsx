@@ -6,6 +6,7 @@ import type { Gallery } from "@/types";
 
 export function GalleryCarousel({ galleries }: { galleries: Gallery[] }) {
   const t = useTranslations("home");
+
   return (
     <section aria-labelledby="gallery" className="py-16">
       <div className="page-container">
@@ -16,7 +17,7 @@ export function GalleryCarousel({ galleries }: { galleries: Gallery[] }) {
           {galleries.map((gallery) => (
             <div
               key={gallery.id}
-              className="min-w-0 flex-[0_0_calc((100%_-_3.75rem)/4)]"
+              className="min-w-0 flex-[0_0_100%] tablet:flex-[0_0_calc((100%_-_2rem)/2)] desktop:flex-[0_0_calc((100%_-_3.75rem)/4)]"
             >
               <GalleryCard
                 gallery={gallery}
