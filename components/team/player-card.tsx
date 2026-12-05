@@ -27,7 +27,7 @@ export function PlayerCard({
       tabIndex={0}
       aria-label={`${player.firstName} ${player.lastName}`}
       className={cn(
-        "player-card relative z-[2] mt-[72px] h-[360px] w-[270px] shrink-0 cursor-pointer",
+        "player-card relative z-2 mt-18 h-[360px] w-[270px] shrink-0 cursor-pointer",
         "rounded-lg border-2 border-neutral-800 bg-[#151111]/80",
         "overflow-visible",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
@@ -38,8 +38,8 @@ export function PlayerCard({
       {/* Normal image wrapper */}
       <div
         className={cn(
-          "player-normal-image pointer-events-none absolute -top-[72px] left-0 z-[2]",
-          "h-[376px] w-[266px] overflow-hidden rounded-lg",
+          "player-normal-image pointer-events-none absolute -top-18 left-0 z-2",
+          "h-94 w-66.5 overflow-hidden rounded-lg",
           "transition-opacity duration-300",
         )}
       >

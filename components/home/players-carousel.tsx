@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Plus } from "lucide-react";
 import { PlayerCard } from "@/components/team/player-card";
 import { Carousel } from "@/components/shared/carousel";
 import type { Player } from "@/types";
