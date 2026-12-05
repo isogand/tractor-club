@@ -186,5 +186,14 @@
       "fullMatches": "Full matches"
     },
     "copyright": "Tractor Club. All content rights reserved."
+  },
+  "team": {
+    "title": "Players List",
+    "subtitle": "Meet tractor FC Players and Staff teams.",
+    "squads": {
+      "senior-team": "Senior Team",
+      "academy": "Academy",
+      "women-team": "Women's Team"
+    }
   }
 }
