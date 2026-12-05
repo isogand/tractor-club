@@ -24,7 +24,7 @@ export function PlayersCarousel({ players }: { players: Player[] }) {
           {t("players")}
         </SectionTitle>
       </div>
-      <div className="mt-7 mr-36">
+      <div className="mt-7 desktop:mr-36">
         <Carousel label={t("players")} className="players-carousel">
           {players.map((player) => (
             <PlayerCard key={player.id} player={player} />

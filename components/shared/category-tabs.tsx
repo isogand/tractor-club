@@ -10,10 +10,17 @@ interface CategoryTabsProps {
   /** Query-string key; the filter lives in the URL so it is shareable. */
   param?: string;
   ariaLabel: string;
+  className?: string;
 }
 
 /** URL-driven tabs ("All / Adults / Club …"). Wrap the page section in <Suspense> because of useSearchParams. */
-export function CategoryTabs({ options, allLabel, param = "category", ariaLabel }: CategoryTabsProps) {
+export function CategoryTabs({
+  options,
+  allLabel,
+  param = "category",
+  ariaLabel,
+  className,
+}: CategoryTabsProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -31,7 +38,14 @@ export function CategoryTabs({ options, allLabel, param = "category", ariaLabel 
   const items = [{ value: "all", label: allLabel }, ...options];
 
   return (
-    <div role="tablist" aria-label={ariaLabel} className="flex gap-6 overflow-x-auto border-b border-border">
+    <div
+      role="tablist"
+      aria-label={ariaLabel}
+      className={cn(
+        "flex gap-6 overflow-x-auto border-b border-border",
+        className,
+      )}
+    >
       {items.map((item) => {
         const active = current === item.value;
         return (

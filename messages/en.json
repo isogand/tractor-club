@@ -78,7 +78,18 @@
   },
   "news": { "views": "views" },
   "category": { "adults": "Adults", "club": "Club", "academy": "Academy", "women": "Women's team" },
-  "gallery": { "photos": "{count, plural, one {# photo} other {# photos}}" },
+  "gallery": {
+  "title": "Photo Gallery",
+  "subtitle": "Tractor FC photo galleries",
+  "photos": "{count, plural, one {# photo} other {# photos}}",
+  "views": "views",
+  "filterLabel": "Gallery categories",
+  "all": "All",
+  "sortLabel": "Sort",
+  "sort": { "newest": "Newest", "oldest": "Oldest", "views": "Most viewed" },
+  "showMore": "Show more",
+  "empty": "No galleries found."
+},
   "positions": {
     "squad": "Squad",
     "age": "{count, number} years",

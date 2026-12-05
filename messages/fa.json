@@ -78,7 +78,18 @@
   },
   "news": { "views": "بازدید" },
   "category": { "adults": "بزرگسالان", "club": "باشگاه", "academy": "آکادمی", "women": "تیم بانوان" },
-  "gallery": { "photos": "{count, plural, other {# عکس}}" },
+  "gallery": {
+  "title": "گالری تصاویر",
+  "subtitle": "گالری تصاویر باشگاه تراکتور",
+  "photos": "{count, plural, other {# عکس}}",
+  "views": "بازدید",
+  "filterLabel": "دسته‌بندی گالری",
+  "all": "همه",
+  "sortLabel": "مرتب‌سازی",
+  "sort": { "newest": "جدیدترین", "oldest": "قدیمی‌ترین", "views": "پربازدیدترین" },
+  "showMore": "نمایش بیشتر",
+  "empty": "گزارش تصویری‌ای پیدا نشد."
+},
   "positions": {
     "squad": "تیم",
     "age": "{count, number} سال",

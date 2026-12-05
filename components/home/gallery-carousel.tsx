@@ -14,11 +14,15 @@ export function GalleryCarousel({ galleries }: { galleries: Gallery[] }) {
         </SectionTitle>
         <Carousel label={t("gallery")}>
           {galleries.map((gallery) => (
-            <GalleryCard
+            <div
               key={gallery.id}
-              gallery={gallery}
-              className="w-77.5! h-116! aspect-3/4"
-            />
+              className="min-w-0 flex-[0_0_calc((100%_-_3.75rem)/4)]"
+            >
+              <GalleryCard
+                gallery={gallery}
+                className="h-116! w-full! aspect-3/4"
+              />
+            </div>
           ))}
         </Carousel>
       </div>
