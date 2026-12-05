@@ -30,10 +30,26 @@
     "search": "جستجو",
     "profile": "پروفایل"
   },
-  "social": { "instagram": "اینستاگرام", "telegram": "تلگرام", "youtube": "یوتیوب", "x": "ایکس" },
-  "auth": { "login": "ورود", "loginRegister": "ورود | ثبت‌نام", "profile": "پروفایل" },
-  "ticker": { "label": "آخرین اخبار" },
-  "widget": { "label": "بازی بعدی", "close": "بستن", "buyTicket": "خرید بلیت", "liveStream": "پخش زنده" },
+  "social": {
+    "instagram": "اینستاگرام",
+    "telegram": "تلگرام",
+    "youtube": "یوتیوب",
+    "x": "ایکس"
+  },
+  "auth": {
+    "login": "ورود",
+    "loginRegister": "ورود | ثبت‌نام",
+    "profile": "پروفایل"
+  },
+  "ticker": {
+    "label": "آخرین اخبار"
+  },
+  "widget": {
+    "label": "بازی بعدی",
+    "close": "بستن",
+    "buyTicket": "خرید بلیت",
+    "liveStream": "پخش زنده"
+  },
   "countdown": {
     "label": "زمان باقی‌مانده تا شروع بازی",
     "days": "روز",
@@ -54,8 +70,16 @@
   },
   "form": {
     "label": "نتایج اخیر",
-    "short": { "W": "ب", "D": "م", "L": "ش" },
-    "long": { "W": "برد", "D": "مساوی", "L": "باخت" }
+    "short": {
+      "W": "ب",
+      "D": "م",
+      "L": "ش"
+    },
+    "long": {
+      "W": "برد",
+      "D": "مساوی",
+      "L": "باخت"
+    }
   },
   "table": {
     "caption": "جدول رده‌بندی",
@@ -74,22 +98,42 @@
     "down": "سقوط",
     "league": "لیگ",
     "season": "فصل",
-    "h2h": { "played": "بازی", "won": "برد", "drawn": "مساوی", "lost": "باخت" }
+    "h2h": {
+      "played": "بازی",
+      "won": "برد",
+      "drawn": "مساوی",
+      "lost": "باخت"
+    }
   },
-  "news": { "views": "بازدید" },
-  "category": { "adults": "بزرگسالان", "club": "باشگاه", "academy": "آکادمی", "women": "تیم بانوان" },
+  "news": {
+    "views": "بازدید"
+  },
+  "category": {
+    "adults": "بزرگسالان",
+    "club": "باشگاه",
+    "academy": "آکادمی",
+    "women": "تیم بانوان"
+  },
   "gallery": {
-  "title": "گالری تصاویر",
-  "subtitle": "گالری تصاویر باشگاه تراکتور",
-  "photos": "{count, plural, other {# عکس}}",
-  "views": "بازدید",
-  "filterLabel": "دسته‌بندی گالری",
-  "all": "همه",
-  "sortLabel": "مرتب‌سازی",
-  "sort": { "newest": "جدیدترین", "oldest": "قدیمی‌ترین", "views": "پربازدیدترین" },
-  "showMore": "نمایش بیشتر",
-  "empty": "گزارش تصویری‌ای پیدا نشد."
-},
+    "title": "گالری تصاویر",
+    "subtitle": "گالری تصاویر باشگاه تراکتور",
+    "photos": "{count, plural, other {# عکس}}",
+    "views": "بازدید",
+    "filterLabel": "دسته‌بندی گالری",
+    "all": "همه",
+    "sortLabel": "مرتب‌سازی",
+    "sort": {
+      "newest": "جدیدترین",
+      "oldest": "قدیمی‌ترین",
+      "views": "پربازدیدترین"
+    },
+    "showMore": "نمایش بیشتر",
+    "empty": "گزارش تصویری‌ای پیدا نشد.",
+    "back": "بازگشت",
+    "viewer": {
+      "open": "مشاهده تصویر شماره {n}"
+    }
+  },
   "positions": {
     "squad": "تیم",
     "age": "{count, number} سال",
@@ -124,13 +168,27 @@
     "description": "ساختن آینده‌ای روشن با آکادمی فوتبال تراکتور؛ از امروز مسیر قهرمانی خود را شروع کنید.",
     "cta": "ثبت‌نام آکادمی",
     "features": {
-      "facilities": { "title": "امکانات استاندارد", "description": "زمین تمرین، بدنسازی و…" },
-      "coaches": { "title": "مربیان حرفه‌ای", "description": "پشتیبانی کادر فنی باشگاه تراکتور" },
-      "ageGroups": { "title": "رده‌های سنی", "description": "کودکان، نوجوانان، بزرگسالان" }
+      "facilities": {
+        "title": "امکانات استاندارد",
+        "description": "زمین تمرین، بدنسازی و…"
+      },
+      "coaches": {
+        "title": "مربیان حرفه‌ای",
+        "description": "پشتیبانی کادر فنی باشگاه تراکتور"
+      },
+      "ageGroups": {
+        "title": "رده‌های سنی",
+        "description": "کودکان، نوجوانان، بزرگسالان"
+      }
     }
   },
   "footer": {
-    "heading": { "links": "لینک‌های تراکتور", "news": "اخبار", "videos": "گالری ویدیو", "photos": "گالری تصاویر" },
+    "heading": {
+      "links": "لینک‌های تراکتور",
+      "news": "اخبار",
+      "videos": "گالری ویدیو",
+      "photos": "گالری تصاویر"
+    },
     "link": {
       "contact": "ارتباط با ما",
       "about": "درباره ما",

@@ -34,6 +34,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify export
+        run: |
+          echo "Checking exported files..."
+          ls -lah
+          test -d out || (echo "ERROR: out directory was not generated" && exit 1)
+          ls -lah out
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -75,7 +75,7 @@ export function TrophiesGrid({ trophies }: { trophies: Trophy[] }) {
                   ></path>
                   <path
                     stroke="currentColor"
-                    stroke-miterlimit="10"
+                    strokeMiterlimit="10"
                     d="M9.592 52.071c.081-.192.076-.257.038-.154a.6.6 0 0 0-.038.154Z"
                   ></path>
                 </svg>

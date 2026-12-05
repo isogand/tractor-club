@@ -30,10 +30,24 @@
     "search": "Search",
     "profile": "profile"
   },
-  "social": { "instagram": "Instagram", "telegram": "Telegram", "youtube": "YouTube", "x": "X" },
-  "auth": { "login": "Login", "loginRegister": "Login | Register", "profile": "Profile" },
+  "social": {
+    "instagram": "Instagram",
+    "telegram": "Telegram",
+    "youtube": "YouTube",
+    "x": "X"
+  },
+  "auth": {
+    "login": "Login",
+    "loginRegister": "Login | Register",
+    "profile": "Profile"
+  },
   "ticker": { "label": "Latest news" },
-  "widget": { "label": "Next match", "close": "Close", "buyTicket": "Buy ticket", "liveStream": "Live stream" },
+  "widget": {
+    "label": "Next match",
+    "close": "Close",
+    "buyTicket": "Buy ticket",
+    "liveStream": "Live stream"
+  },
   "countdown": {
     "label": "Time until kick-off",
     "days": "Days",
@@ -74,22 +88,40 @@
     "down": "Moved down",
     "league": "League",
     "season": "Season",
-    "h2h": { "played": "Played", "won": "Won", "drawn": "Drawn", "lost": "Lost" }
+    "h2h": {
+      "played": "Played",
+      "won": "Won",
+      "drawn": "Drawn",
+      "lost": "Lost"
+    }
   },
   "news": { "views": "views" },
-  "category": { "adults": "Adults", "club": "Club", "academy": "Academy", "women": "Women's team" },
+  "category": {
+    "adults": "Adults",
+    "club": "Club",
+    "academy": "Academy",
+    "women": "Women's team"
+  },
   "gallery": {
-  "title": "Photo Gallery",
-  "subtitle": "Tractor FC photo galleries",
-  "photos": "{count, plural, one {# photo} other {# photos}}",
-  "views": "views",
-  "filterLabel": "Gallery categories",
-  "all": "All",
-  "sortLabel": "Sort",
-  "sort": { "newest": "Newest", "oldest": "Oldest", "views": "Most viewed" },
-  "showMore": "Show more",
-  "empty": "No galleries found."
-},
+    "title": "Photo Gallery",
+    "subtitle": "Tractor Club Photo Gallery",
+    "photos": "{count, plural, one {# photo} other {# photos}}",
+    "views": "Views",
+    "filterLabel": "Gallery category",
+    "all": "All",
+    "sortLabel": "Sort by",
+    "sort": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "views": "Most viewed"
+    },
+    "showMore": "Show more",
+    "empty": "No photo reports found.",
+    "back": "Back",
+    "viewer": {
+      "open": "View image number {n}"
+    }
+  },
   "positions": {
     "squad": "Squad",
     "age": "{count, number} years",
@@ -124,13 +156,27 @@
     "description": "Build a bright future at Tractor's football academy. Start your path to the top today.",
     "cta": "Register for the academy",
     "features": {
-      "facilities": { "title": "Standard facilities", "description": "Training pitches, gym and more" },
-      "coaches": { "title": "Professional coaches", "description": "Backed by Tractor's technical staff" },
-      "ageGroups": { "title": "Age groups", "description": "Kids, juniors and adults" }
+      "facilities": {
+        "title": "Standard facilities",
+        "description": "Training pitches, gym and more"
+      },
+      "coaches": {
+        "title": "Professional coaches",
+        "description": "Backed by Tractor's technical staff"
+      },
+      "ageGroups": {
+        "title": "Age groups",
+        "description": "Kids, juniors and adults"
+      }
     }
   },
   "footer": {
-    "heading": { "links": "Tractor links", "news": "News", "videos": "Video gallery", "photos": "Photo gallery" },
+    "heading": {
+      "links": "Tractor links",
+      "news": "News",
+      "videos": "Video gallery",
+      "photos": "Photo gallery"
+    },
     "link": {
       "contact": "Contact us",
       "about": "About us",
