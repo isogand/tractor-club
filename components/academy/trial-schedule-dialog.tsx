@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate, formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { RegistrationSlot, RegistrationStatus } from "@/types";
+import type { RegistrationSlot, RegistrationStatus } from "@/types/academy";
 
 interface TrialScheduleDialogProps {
   open: boolean;
@@ -25,7 +25,11 @@ const statusDot: Record<RegistrationStatus, string> = {
  * Modal with the registration windows per age group.
  * Native <dialog>: the browser gives the focus trap, Escape and the backdrop.
  */
-export function TrialScheduleDialog({ open, onClose, slots }: TrialScheduleDialogProps) {
+export function TrialScheduleDialog({
+  open,
+  onClose,
+  slots,
+}: TrialScheduleDialogProps) {
   const t = useTranslations("academyPage");
   const locale = useLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -46,7 +50,8 @@ export function TrialScheduleDialog({ open, onClose, slots }: TrialScheduleDialo
     };
   }, [open]);
 
-  const day = (iso: string) => formatDate(iso, locale, { day: "numeric", month: "long" });
+  const day = (iso: string) =>
+    formatDate(iso, locale, { day: "numeric", month: "long" });
 
   return (
     <dialog
@@ -73,15 +78,23 @@ export function TrialScheduleDialog({ open, onClose, slots }: TrialScheduleDialo
           <Megaphone className="size-12" aria-hidden />
         </div>
 
-        <h2 id="schedule-title" className="mt-8 text-center text-2xl font-black">
+        <h2
+          id="schedule-title"
+          className="mt-8 text-center text-2xl font-black"
+        >
           {t("scheduleTitle")}
         </h2>
-        <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground">{t("scheduleDescription")}</p>
+        <p className="mt-3 text-center text-sm leading-relaxed text-muted-foreground">
+          {t("scheduleDescription")}
+        </p>
 
         <ul className="mt-8 space-y-3">
           {slots === null &&
             Array.from({ length: 3 }, (_, index) => (
-              <li key={index} className="flex items-center gap-4 rounded-xl border border-border p-4">
+              <li
+                key={index}
+                className="flex items-center gap-4 rounded-xl border border-border p-4"
+              >
                 <Skeleton className="size-14 shrink-0 rounded-full" />
                 <div className="flex-1 space-y-2">
                   <Skeleton className="h-4 w-1/2" />
@@ -94,7 +107,11 @@ export function TrialScheduleDialog({ open, onClose, slots }: TrialScheduleDialo
               </li>
             ))}
 
-          {slots?.length === 0 && <li className="py-8 text-center text-muted-foreground">{t("scheduleEmpty")}</li>}
+          {slots?.length === 0 && (
+            <li className="py-8 text-center text-muted-foreground">
+              {t("scheduleEmpty")}
+            </li>
+          )}
 
           {slots?.map((slot) => (
             <li
@@ -110,13 +127,26 @@ export function TrialScheduleDialog({ open, onClose, slots }: TrialScheduleDialo
               <div className="min-w-0 flex-1">
                 <p className="font-bold">{slot.ageGroup}</p>
                 <p className="text-sm text-muted-foreground">
-                  {t("slotRange", { from: day(slot.opensAt), to: day(slot.closesAt) })}
+                  {t("slotRange", {
+                    from: day(slot.opensAt),
+                    to: day(slot.closesAt),
+                  })}
                 </p>
               </div>
               <div className="shrink-0 space-y-1 text-end text-sm">
-                <p className="text-muted-foreground">{t("slotCapacity", { count: formatNumber(slot.capacity, locale) })}</p>
+                <p className="text-muted-foreground">
+                  {t("slotCapacity", {
+                    count: formatNumber(slot.capacity, locale),
+                  })}
+                </p>
                 <p className="inline-flex items-center gap-1.5 font-medium">
-                  <span aria-hidden className={cn("size-2 rounded-full", statusDot[slot.status])} />
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "size-2 rounded-full",
+                      statusDot[slot.status],
+                    )}
+                  />
                   {t(`status.${slot.status}`)}
                 </p>
               </div>
