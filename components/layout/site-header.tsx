@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
-import { mainNav } from "./nav-config";
+import { academyNav, mainNav } from "./nav-config";
 import { TopBar } from "./top-bar";
 
 export function SiteHeader() {
@@ -38,6 +38,8 @@ export function SiteHeader() {
   const isActive = (href: string, match?: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(match ?? href);
 
+  const items = pathname.startsWith("/academy") ? academyNav : mainNav;
+
   return (
     <header className="group/header sticky top-0 z-header">
       <TopBar transparent={transparent} />
@@ -60,7 +62,7 @@ export function SiteHeader() {
               aria-label={t("label")}
               className="hidden h-full items-center gap-9 ps-8 desktop:flex"
             >
-              {mainNav.map((item) => {
+              {items.map((item) => {
                 const active = isActive(item.href, item.match);
 
                 return (

@@ -144,6 +144,10 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "ring-spin": {
+          from: { transform: "rotateY(0deg)" },
+          to: { transform: "rotateY(-360deg)" },
+        },
       },
       animation: {
         marquee: "marquee 45s linear infinite",
@@ -151,6 +155,7 @@ const config = {
         "pulse-live": "pulse-live 1.4s ease-in-out infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "ring-spin": "ring-spin 140s linear infinite",
       },
     },
   },

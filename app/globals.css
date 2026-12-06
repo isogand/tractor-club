@@ -70,6 +70,7 @@
   --header-h: 7rem;
   --topbar-h: 4.5rem;
   --main-header-h: 3.5rem;
+  --desktop-header-h: 6rem;
 }
 @media (min-width: 1200px) {
   :root {
@@ -368,3 +369,4 @@ html {
     --tw-font-weight: 600;
     font-weight: 600;
 }
+

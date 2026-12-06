@@ -61,11 +61,9 @@ export default async function Home({
       <ClubTimeline />
 
       <AcademyTeaser
-        images={[
+        images={Array.from({ length: 40 }, () =>
           asset("/images/home/norm.webp"),
-          asset("/images/home/norm.webp"),
-          asset("/images/home/norm.webp"),
-        ]}
+        )}
       />
     </>
   );

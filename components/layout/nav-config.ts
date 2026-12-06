@@ -1,4 +1,11 @@
-import { Clapperboard, ShoppingBag, Ticket, Trophy, Video, type LucideIcon } from "lucide-react";
+import {
+  Clapperboard,
+  ShoppingBag,
+  Ticket,
+  Trophy,
+  Video,
+  type LucideIcon,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export interface NavItem {
@@ -37,3 +44,5 @@ export const serviceNav: ServiceItem[] = [
   { key: "fanclub", href: siteConfig.urls.fanclub, icon: Trophy },
   { key: "shop", href: siteConfig.urls.shop, icon: ShoppingBag },
 ];
+
+export const academyNav: NavItem[] = [{ key: "mainSite", href: "/" }];

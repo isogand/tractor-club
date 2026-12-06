@@ -28,7 +28,8 @@
     "academy": "Academy",
     "about": "About us",
     "search": "Search",
-    "profile": "profile"
+    "profile": "profile",
+    "mainSite": "Main Website"
   },
   "social": {
     "instagram": "Instagram",
@@ -151,23 +152,23 @@
     "gallery": "Photo Gallery",
     "sponsors": "Sponsors"
   },
-  "academy": {
-    "title": "Tractor Academy",
-    "description": "Build a bright future at Tractor's football academy. Start your path to the top today.",
-    "cta": "Register for the academy",
-    "features": {
-      "facilities": {
-        "title": "Standard facilities",
-        "description": "Training pitches, gym and more"
-      },
-      "coaches": {
-        "title": "Professional coaches",
-        "description": "Backed by Tractor's technical staff"
-      },
-      "ageGroups": {
-        "title": "Age groups",
-        "description": "Kids, juniors and adults"
-      }
+  "academyPage": {
+    "metaTitle": "Tractor Academy",
+    "lineOne": "The future of football",
+    "lineTwo": "starts here",
+    "subtitle": "Tractor FC's academy trials are a chance for real talent in every age group",
+    "register": "Register for the trials",
+    "schedule": "Registration schedule",
+    "close": "Close",
+    "scheduleTitle": "Registration schedule",
+    "scheduleDescription": "Tractor FC's academy recruits top talent across several age groups. See the registration dates and intake of each group below.",
+    "scheduleEmpty": "No registration windows yet.",
+    "slotRange": "{from} to {to}",
+    "slotCapacity": "Capacity: {count}",
+    "status": {
+      "open": "Registration open",
+      "upcoming": "Coming soon",
+      "closed": "Closed"
     }
   },
   "footer": {
