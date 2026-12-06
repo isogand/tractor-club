@@ -1,4 +1,4 @@
-import { asset } from "@/lib/asset";
+import { asset } from "@/src/lib/asset";
 
 export const siteConfig = {
   name: "Tractor FC",
