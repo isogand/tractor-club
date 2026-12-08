@@ -64,20 +64,24 @@ export default async function GalleryPage({
     <>
       <PageBanner title={t("title")} subtitle={t("subtitle")} />
 
-      <Suspense fallback={null}>
-        <GalleryContent
-          galleries={items}
-          categoryOptions={categoryOptions}
-          sortOptions={sortOptions}
-          labels={{
-            filterLabel: t("filterLabel"),
-            allLabel: t("all"),
-            sortLabel: t("sortLabel"),
-            showMore: t("showMore"),
-            empty: t("empty"),
-          }}
-        />
-      </Suspense>
+      <div className="border-b border-border">
+        <div className="page-container flex items-center justify-between gap-4">
+          <Suspense fallback={null}>
+            <GalleryContent
+              galleries={items}
+              categoryOptions={categoryOptions}
+              sortOptions={sortOptions}
+              labels={{
+                filterLabel: t("filterLabel"),
+                allLabel: t("all"),
+                sortLabel: t("sortLabel"),
+                showMore: t("showMore"),
+                empty: t("empty"),
+              }}
+            />
+          </Suspense>
+        </div>
+      </div>
     </>
   );
 }

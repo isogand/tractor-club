@@ -370,3 +370,60 @@ html {
     font-weight: 600;
 }
 
+.rmdp-wrapper {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 12%);
+}
+
+.rmdp-calendar {
+  background: transparent;
+}
+
+.rmdp-header-values {
+  color: var(--foreground);
+}
+
+.rmdp-day:not(.rmdp-disabled):not(.rmdp-day-hidden) span:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.rmdp-day.rmdp-selected span {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.rmdp-arrow {
+  border-color: var(--foreground);
+}
+
+.rmdp-week-day {
+  color: var(--muted-foreground);
+}
+
+/* Selected date range */
+.rmdp-wrapper .rmdp-range {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  box-shadow: none !important;
+}
+
+/* Hover preview while selecting the range */
+.rmdp-wrapper .rmdp-range-hover {
+  background-color: color-mix(
+    in srgb,
+    var(--primary) 20%,
+    transparent
+  ) !important;
+  color: var(--foreground) !important;
+}
+
+/* Range boundaries */
+.rmdp-wrapper .rmdp-range.start,
+.rmdp-wrapper .rmdp-range.end {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}

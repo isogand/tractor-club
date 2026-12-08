@@ -7,6 +7,8 @@ import { CategoryTabs } from "@/src/components/shared/category-tabs";
 import { SortSelect } from "@/src/components/ui/sort-select";
 import { Link } from "@/src/i18n/navigation";
 import type { Gallery } from "@/src/types";
+import { FilterBar } from "@/src/components/shared/filter-bar";
+import { Suspense } from "react";
 
 const PAGE_SIZE = 9;
 const MAX_LIMIT = 90;
@@ -76,7 +78,7 @@ export function GalleryContent({
   more.set("limit", String(limit + PAGE_SIZE));
 
   return (
-    <>
+    <div>
       <div className="sticky top-(--topbar-h) desktop:top-22 z-30 border-b border-border bg-background/95 backdrop-blur">
         <div className="page-container flex desktop:flex-row tablet:flex-row flex-col items-center justify-between gap-4">
           <CategoryTabs
@@ -126,6 +128,6 @@ export function GalleryContent({
           </div>
         )}
       </section>
-    </>
+    </div>
   );
 }

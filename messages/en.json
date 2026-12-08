@@ -96,7 +96,29 @@
       "lost": "Lost"
     }
   },
-  "news": { "views": "views" },
+  "news": {
+    "views": "views",
+    "search": "Search",
+    "searchPlaceholder": "Search",
+    "dateFilter": {
+      "label": "Filter by date",
+      "from": "From",
+      "to": "To",
+      "apply": "Search",
+      "clear": "Clear filter",
+      "invalidRange": "Start date cannot be after end date"
+    }
+  },
+  "newsPage": {
+    "title": "News list",
+    "subtitle": "All Tractor FC news",
+    "filterLabel": "News categories",
+    "all": "All",
+    "sortLabel": "Sort",
+    "sort": { "newest": "Newest", "oldest": "Oldest", "views": "Most viewed" },
+    "showMore": "Show more",
+    "empty": "No news found."
+  },
   "category": {
     "adults": "Adults",
     "club": "Club",
@@ -195,6 +217,56 @@
       "senior-team": "Senior Team",
       "academy": "Academy",
       "women-team": "Women's Team"
+    }
+  },
+ "matchCenter": {
+    "title": "Match Center",
+    "metaTitle": "Match Center | Tractor Club",
+    "nextMatch": "Next match",
+    "live": "Live",
+    "watchLive": "Watch live",
+    "buyTicket": "Buy ticket",
+    "tabsLabel": "Match center sections",
+    "tabs": {
+      "upcoming": "Upcoming",
+      "results": "Results",
+      "tables": "Tables"
+    },
+    "comingSoon": "Coming soon…",
+    "canceled": "Canceled",
+    "postponed": "Postponed",
+    "highlights": "Highlights",
+    "versus": "versus",
+    "scoreLabel": "{home} {homeScore} - {awayScore} {away}",
+    "toggleMonth": "Show or hide matches for {month}",
+    "noUpcoming": "No upcoming matches.",
+    "noResults": "No results yet.",
+    "noTable": "The table for this season is not available yet.",
+    "table": {
+      "caption": "{league} standings, season {season}",
+      "season": "Season",
+      "league": "League",
+      "hint": "Select a team to see its head-to-head matches with Tractor",
+      "rank": "Rank",
+      "team": "Team",
+      "played": "P",
+      "won": "W",
+      "drawn": "D",
+      "lost": "L",
+      "goals": "GF/GA",
+      "goalDiff": "GD",
+      "points": "Pts",
+      "form": "Recent form",
+      "matchInfo": "Match info",
+      "firstLeg": "First leg",
+      "secondLeg": "Second leg",
+      "unknownTime": "Time not set",
+      "trendUp": "Moved up",
+      "trendDown": "Moved down",
+      "trendSame": "No change",
+      "resultWin": "Win",
+      "resultDraw": "Draw",
+      "resultLoss": "Loss"
     }
   }
 }

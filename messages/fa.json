@@ -24,7 +24,7 @@
     "news": "اخبار",
     "photos": "گالری تصاویر",
     "team": "بازیکنان تیم",
-    "matches": "بازی‌ها",
+    "matches": "گزارش بازی",
     "academy": "آکادمی",
     "about": "درباره ما",
     "search": "جستجو",
@@ -107,7 +107,31 @@
     }
   },
   "news": {
-    "views": "بازدید"
+    "views": "بازدید",
+    "search": "جستجو",
+    "searchPlaceholder": "جستجو",
+    "dateFilter": {
+      "label": "فیلتر بر اساس تاریخ",
+      "from": "از تاریخ",
+      "to": "تا تاریخ",
+      "apply": "جستجو",
+      "clear": "حذف فیلتر",
+      "invalidRange": "تاریخ شروع نمی‌تواند بعد از تاریخ پایان باشد"
+    }
+  },
+  "newsPage": {
+    "title": "لیست اخبار",
+    "subtitle": "تمام اخبار باشگاه تراکتور",
+    "filterLabel": "دسته‌بندی اخبار",
+    "all": "همه",
+    "sortLabel": "مرتب‌سازی",
+    "sort": {
+      "newest": "جدیدترین",
+      "oldest": "قدیمی‌ترین",
+      "views": "پربازدیدترین"
+    },
+    "showMore": "نمایش بیشتر",
+    "empty": "خبری پیدا نشد."
   },
   "category": {
     "adults": "بزرگسالان",
@@ -207,6 +231,56 @@
       "senior-team": "تیم بزرگسالان",
       "academy": "آکادمی",
       "women-team": "تیم بانوان"
+    }
+  },
+  "matchCenter": {
+    "title": "گزارش بازی",
+    "metaTitle": "گزارش بازی | باشگاه تراکتور",
+    "nextMatch": "بازی آینده",
+    "live": "زنده",
+    "watchLive": "پخش زنده",
+    "buyTicket": "خرید بلیت",
+    "tabsLabel": "بخش‌های گزارش بازی",
+    "tabs": {
+      "upcoming": "مسابقات آینده",
+      "results": "نتایج مسابقات",
+      "tables": "جدول لیگ"
+    },
+    "comingSoon": "به‌زودی",
+    "canceled": "لغو شده",
+    "postponed": "به تعویق افتاد",
+    "highlights": "خلاصه بازی",
+    "versus": "در مقابل",
+    "scoreLabel": "{home} {homeScore} - {awayScore} {away}",
+    "toggleMonth": "نمایش یا پنهان کردن بازی‌های {month}",
+    "noUpcoming": "بازی پیش‌رویی ثبت نشده است.",
+    "noResults": "نتیجه‌ای ثبت نشده است.",
+    "noTable": "جدول این فصل هنوز منتشر نشده است.",
+    "table": {
+      "caption": "جدول رده‌بندی {league} فصل {season}",
+      "season": "فصل",
+      "league": "لیگ",
+      "hint": "برای مشاهده سوابق رودررو با تراکتور، روی تیم مورد نظر بزنید",
+      "rank": "رتبه",
+      "team": "تیم",
+      "played": "بازی",
+      "won": "برد",
+      "drawn": "مساوی",
+      "lost": "باخت",
+      "goals": "گل زده/خورده",
+      "goalDiff": "تفاضل",
+      "points": "امتیاز",
+      "form": "بازی‌های اخیر",
+      "matchInfo": "سوابق",
+      "firstLeg": "بازی رفت",
+      "secondLeg": "بازی برگشت",
+      "unknownTime": "زمان نامشخص",
+      "trendUp": "صعود",
+      "trendDown": "سقوط",
+      "trendSame": "بدون تغییر",
+      "resultWin": "برد",
+      "resultDraw": "مساوی",
+      "resultLoss": "باخت"
     }
   }
 }
