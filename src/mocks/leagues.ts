@@ -1,8 +1,13 @@
 import type {
+  Competition,
   FormResult,
   HeadToHead,
+  HeadToHeadLeg,
   LeagueStandings,
+  Match,
+  MatchScore,
   Standing,
+  Team,
 } from "@/src/types";
 import { mockLogo } from "./assets";
 import { mockTeams } from "./teams";
@@ -15,7 +20,47 @@ const row = (r: Row): Standing => ({
   goalDiff: r.goalDiff ?? r.goalsFor - r.goalsAgainst,
 });
 
-const clubForm: FormResult[] = ["W", "L", "D", "W", "W"];
+const persianLeague: Competition = {
+  id: "pgpl",
+  name: "لیگ برتر خلیج فارس",
+  logo: mockLogo,
+};
+const naftAbadan: Team = {
+  id: "naft-abadan",
+  name: "صنعت نفت آبادان",
+  logo: mockLogo,
+};
+
+const daysAgo = (n: number) =>
+  new Date(Date.now() - n * 86_400_000).toISOString();
+
+const played = (
+  id: string,
+  opponent: Team,
+  isHome: boolean,
+  club: number,
+  against: number,
+  ago: number,
+): Match => ({
+  id,
+  competition: persianLeague,
+  kickoff: daysAgo(ago),
+  venue: "",
+  opponent,
+  isHome,
+  status: "finished",
+  score: { club, opponent: against },
+});
+
+/** Oldest → newest (the newest badge gets the gold ring) */
+const clubForm: FormResult[] = ["D", "W", "W", "L", "D"];
+const clubFormMatches: Match[] = [
+  played("f1", mockTeams.persepolis, false, 1, 1, 35),
+  played("f2", mockTeams.kheybar, true, 2, 0, 28),
+  played("f3", mockTeams.zobAhan, true, 1, 0, 21),
+  played("f4", naftAbadan, false, 0, 3, 14),
+  played("f5", mockTeams.esteghlal, true, 1, 1, 7),
+];
 
 export const mockPersianLeagueTable: Standing[] = [
   row({
@@ -65,6 +110,7 @@ export const mockPersianLeagueTable: Standing[] = [
     points: 23,
     isClub: true,
     form: clubForm,
+    formMatches: clubFormMatches,
   }),
   row({
     rank: 5,
@@ -125,6 +171,7 @@ export const mockAfcEliteTable: Standing[] = [
     points: 7,
     isClub: true,
     form: clubForm,
+    formMatches: clubFormMatches,
   }),
 ];
 
@@ -144,10 +191,62 @@ export const mockLeagues: LeagueStandings[] = [
   },
 ];
 
-/** Head-to-head vs the club, keyed by team id (for LeagueTable's "Match info" row) */
+const leg = (
+  kickoff?: string,
+  score?: MatchScore,
+  highlightsUrl?: string,
+): HeadToHeadLeg => ({ kickoff, score, highlightsUrl });
+
+const h2h = (
+  played: number,
+  won: number,
+  drawn: number,
+  lost: number,
+  firstLeg?: HeadToHeadLeg,
+  secondLeg?: HeadToHeadLeg,
+): HeadToHead => ({ played, won, drawn, lost, firstLeg, secondLeg });
+
+/** Head-to-head vs the club, keyed by team id (the "Match info" row of the league table) */
 export const mockHeadToHead: Record<string, HeadToHead> = {
-  [mockTeams.sepahan.id]: { played: 20, won: 6, drawn: 7, lost: 7 },
-  [mockTeams.persepolis.id]: { played: 22, won: 5, drawn: 8, lost: 9 },
-  [mockTeams.foolad.id]: { played: 18, won: 8, drawn: 5, lost: 5 },
-  [mockTeams.esteghlal.id]: { played: 24, won: 7, drawn: 9, lost: 8 },
+  [mockTeams.sepahan.id]: h2h(
+    20, 6, 7, 7,
+    leg("2026-08-18T20:00:00+03:30", { club: 2, opponent: 0 }, "#"),
+    leg(),
+  ),
+  [mockTeams.persepolis.id]: h2h(
+    22, 5, 8, 9,
+    leg("2026-09-02T19:00:00+03:30", { club: 1, opponent: 1 }, "#"),
+    leg(),
+  ),
+  [mockTeams.foolad.id]: h2h(
+    18, 8, 5, 5,
+    leg("2026-10-24T17:00:00+03:30", { club: 1, opponent: 1 }, "#"),
+    leg(),
+  ),
+  [mockTeams.esteghlal.id]: h2h(
+    24, 7, 9, 8,
+    leg("2026-09-20T18:30:00+03:30", { club: 0, opponent: 1 }),
+    leg(),
+  ),
+  [mockTeams.aluminium.id]: h2h(
+    10, 5, 3, 2,
+    leg("2026-09-10T16:00:00+03:30", { club: 3, opponent: 1 }, "#"),
+    leg(),
+  ),
+  [mockTeams.fajr.id]: h2h(
+    8, 4, 3, 1,
+    leg("2026-10-03T15:30:00+03:30", { club: 2, opponent: 2 }),
+    leg(),
+  ),
+  [mockTeams.kheybar.id]: h2h(
+    6, 3, 2, 1,
+    leg("2026-11-07T15:30:00+03:30", { club: 2, opponent: 0 }, "#"),
+    leg(),
+  ),
+  [mockTeams.zobAhan.id]: h2h(12, 5, 4, 3, leg(), leg()),
+  [mockTeams.alWasl.id]: h2h(
+    2, 0, 0, 2,
+    leg("2026-11-23T19:30:00+03:30", { club: 1, opponent: 5 }),
+    leg(),
+  ),
 };

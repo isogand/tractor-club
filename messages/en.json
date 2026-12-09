@@ -94,7 +94,9 @@
       "won": "Won",
       "drawn": "Drawn",
       "lost": "Lost"
-    }
+    },
+    "rankUp": "Moved up",
+    "rankDown": "Moved down"
   },
   "news": {
     "views": "views",
@@ -219,54 +221,24 @@
       "women-team": "Women's Team"
     }
   },
- "matchCenter": {
-    "title": "Match Center",
-    "metaTitle": "Match Center | Tractor Club",
-    "nextMatch": "Next match",
-    "live": "Live",
-    "watchLive": "Watch live",
-    "buyTicket": "Buy ticket",
-    "tabsLabel": "Match center sections",
+  "matchCenter": {
+    "label": "Match Center",
     "tabs": {
-      "upcoming": "Upcoming",
+      "upcoming": "Upcoming matches",
       "results": "Results",
-      "tables": "Tables"
+      "tables": "League table"
     },
-    "comingSoon": "Coming soon…",
-    "canceled": "Canceled",
-    "postponed": "Postponed",
-    "highlights": "Highlights",
-    "versus": "versus",
-    "scoreLabel": "{home} {homeScore} - {awayScore} {away}",
-    "toggleMonth": "Show or hide matches for {month}",
-    "noUpcoming": "No upcoming matches.",
-    "noResults": "No results yet.",
-    "noTable": "The table for this season is not available yet.",
-    "table": {
-      "caption": "{league} standings, season {season}",
-      "season": "Season",
-      "league": "League",
-      "hint": "Select a team to see its head-to-head matches with Tractor",
-      "rank": "Rank",
-      "team": "Team",
-      "played": "P",
-      "won": "W",
-      "drawn": "D",
-      "lost": "L",
-      "goals": "GF/GA",
-      "goalDiff": "GD",
-      "points": "Pts",
-      "form": "Recent form",
-      "matchInfo": "Match info",
-      "firstLeg": "First leg",
-      "secondLeg": "Second leg",
-      "unknownTime": "Time not set",
-      "trendUp": "Moved up",
-      "trendDown": "Moved down",
-      "trendSame": "No change",
-      "resultWin": "Win",
-      "resultDraw": "Draw",
-      "resultLoss": "Loss"
+    "tableHint": "To see the head-to-head matches against Tractor, select a team",
+    "matchInfo": "Match info",
+    "firstLeg": "First leg",
+    "secondLeg": "Second leg",
+    "dateTbd": "Date to be announced",
+    "emptyTable": "No table to show",
+    "columns": {
+      "goals": "Goals for/against",
+      "goalsShort": "GF/GA",
+      "gdShort": "+/-",
+      "latest": "Recent matches"
     }
   }
 }

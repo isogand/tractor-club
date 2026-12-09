@@ -1,17 +1,54 @@
 "use client";
 
+import { ChevronUp } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo } from "react";
-// import {
-//   Accordion,
-//   AccordionContent,
-//   AccordionItem,
-//   AccordionTrigger,
-// } from "@/components/ui/accordion";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import { TitleMarker } from "@/src/components/ui/section-title";
 import { formatMonthYear } from "@/src/lib/format";
+import { cn } from "@/src/lib/utils";
 import type { Match } from "@/src/types";
 import { MatchRow } from "./match-row";
+
+function MonthGroup({
+  month,
+  defaultOpen,
+  children,
+}: {
+  month: string;
+  defaultOpen: boolean;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  const panelId = useId();
+
+  return (
+    <section className="border-b border-border last:border-b-0">
+      <h2>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={open ? panelId : undefined}
+          onClick={() => setOpen((value) => !value)}
+          className="flex w-full items-center justify-between gap-4 py-6 text-start"
+        >
+          <span className="flex items-center gap-3 text-3xl font-black tablet:text-4xl">
+            <TitleMarker />
+            {month}
+          </span>
+          <ChevronUp
+            aria-hidden
+            className={cn(
+              "size-7 shrink-0 transition-transform duration-200",
+              !open && "rotate-180",
+            )}
+          />
+        </button>
+      </h2>
+
+      {open && <div id={panelId}>{children}</div>}
+    </section>
+  );
+}
 
 /** Matches grouped by month (input must already be sorted). The first month starts open. */
 export function MatchList({ matches }: { matches: Match[] }) {
@@ -36,27 +73,18 @@ export function MatchList({ matches }: { matches: Match[] }) {
   }
 
   return (
-    <div></div>
-    // <Accordion type="multiple" defaultValue={[groups[0][0]]}>
-    //   {groups.map(([month, items]) => (
-    //     <AccordionItem key={month} value={month} className="border-b border-border">
-    //       <AccordionTrigger className="py-6 text-title hover:no-underline">
-    //         <span className="flex items-center gap-3">
-    //           <TitleMarker />
-    //           {month}
-    //         </span>
-    //       </AccordionTrigger>
-    //       <AccordionContent>
-    //         <ul className="space-y-4 pb-6">
-    //           {items.map((match) => (
-    //             <li key={match.id}>
-    //               <MatchRow match={match} />
-    //             </li>
-    //           ))}
-    //         </ul>
-    //       </AccordionContent>
-    //     </AccordionItem>
-    //   ))}
-    // </Accordion>
+    <div>
+      {groups.map(([month, items], index) => (
+        <MonthGroup key={month} month={month} defaultOpen={index === 0}>
+          <ul className="space-y-4 pb-8">
+            {items.map((match) => (
+              <li key={match.id}>
+                <MatchRow match={match} />
+              </li>
+            ))}
+          </ul>
+        </MonthGroup>
+      ))}
+    </div>
   );
 }

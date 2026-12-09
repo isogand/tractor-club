@@ -4,18 +4,25 @@ import { cn } from "@/src/lib/utils";
 import type { Match } from "@/src/types";
 
 /**
- * Score as three flex items (not one "1 - 5" string), so in RTL the club's score
- * stays next to the club's logo instead of being reordered by the bidi algorithm.
+ * Score as three flex items (not one "1 - 5" string), so in RTL it is not reordered by the bidi algorithm.
+ * The first number belongs to the first (home) team of the row, so for away matches the order is flipped.
  */
 export function MatchScore({
   score,
+  isHome = true,
   className,
 }: {
   score: NonNullable<Match["score"]>;
+  /** Is the club the home team? The home team is always shown first. */
+  isHome?: boolean;
   className?: string;
 }) {
   const t = useTranslations("match");
   const locale = useLocale();
+  const [first, second] = isHome
+    ? [score.club, score.opponent]
+    : [score.opponent, score.club];
+
   return (
     <div
       role="img"
@@ -28,9 +35,9 @@ export function MatchScore({
         className,
       )}
     >
-      <span aria-hidden>{formatNumber(score.club, locale)}</span>
+      <span aria-hidden>{formatNumber(first, locale)}</span>
       <span aria-hidden>–</span>
-      <span aria-hidden>{formatNumber(score.opponent, locale)}</span>
+      <span aria-hidden>{formatNumber(second, locale)}</span>
     </div>
   );
 }

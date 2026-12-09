@@ -1,5 +1,6 @@
 import { Ticket, Video } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { ImageWithFallback } from "@/src/components/shared/image-with-fallback";
 import { siteConfig } from "@/config/site";
 import { formatDate, formatTime } from "@/src/lib/format";
@@ -10,12 +11,20 @@ import { TeamBlock } from "./team-block";
 const actionBase =
   "flex items-center justify-center gap-2 p-5 text-center font-semibold transition-colors";
 
-/** One fixture/result in the Match Center. Stacks on mobile, 3 columns from tablet up. */
+/**
+ * One fixture/result in the Match Center. Stacks on mobile, 3 columns from tablet up:
+ * time + venue | home team, score, away team | action. The home team comes first (right in RTL).
+ */
 export function MatchRow({ match }: { match: Match }) {
   const t = useTranslations("match");
   const locale = useLocale();
 
-  let action: React.ReactNode;
+  const club = { name: t("club"), logo: siteConfig.logo };
+  const [home, away] = match.isHome
+    ? [club, match.opponent]
+    : [match.opponent, club];
+
+  let action: ReactNode = <span />;
   if (match.status === "live") {
     action = (
       <a
@@ -45,8 +54,8 @@ export function MatchRow({ match }: { match: Match }) {
         href={match.highlightsUrl}
         className={`${actionBase} text-brand-text hover:bg-muted`}
       >
-        <Video className="size-4" aria-hidden />
         {t("highlights")}
+        <Video className="size-4" aria-hidden />
       </a>
     );
   } else if (match.status === "finished") {
@@ -59,6 +68,7 @@ export function MatchRow({ match }: { match: Match }) {
 
   return (
     <article className="grid overflow-hidden rounded-xl border border-border bg-card text-card-foreground tablet:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_11rem]">
+      {/* Time, date, venue */}
       <div className="flex items-center gap-4 p-5">
         <ImageWithFallback
           src={match.competition.logo}
@@ -67,21 +77,33 @@ export function MatchRow({ match }: { match: Match }) {
           height={48}
           className="size-12 shrink-0 object-contain"
         />
-        <div>
+        <div className="min-w-0">
           <p className="text-2xl font-bold tabular-nums">
             {formatTime(match.kickoff, locale)}
           </p>
-          <p className="text-sm text-muted-foreground">
-            {formatDate(match.kickoff, locale)}
+          <p className="text-sm tabular-nums text-muted-foreground">
+            {formatDate(match.kickoff, locale, {
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit",
+            })}
           </p>
           <p className="text-sm text-muted-foreground">{match.venue}</p>
         </div>
       </div>
 
-      <div className="flex items-center justify-center gap-6 border-y border-border p-5 tablet:border-x tablet:border-y-0">
-        <TeamBlock name={t("club")} logo={siteConfig.logo} size={56} />
+      {/* Teams and score */}
+      <div className="flex items-center justify-center gap-4 border-y border-border p-5 tablet:gap-6 tablet:border-x tablet:border-y-0">
+        <div className="flex w-24 justify-center tablet:w-36">
+          <TeamBlock name={home.name} logo={home.logo} size={56} />
+        </div>
+
         {match.score ? (
-          <MatchScore score={match.score} />
+          <MatchScore
+            score={match.score}
+            isHome={match.isHome}
+            className="min-w-22 justify-center bg-black px-5 py-2 text-white dark:bg-white/15"
+          />
         ) : (
           <span
             aria-label={t("vs")}
@@ -90,14 +112,13 @@ export function MatchRow({ match }: { match: Match }) {
             {t("vs")}
           </span>
         )}
-        <TeamBlock
-          name={match.opponent.name}
-          logo={match.opponent.logo}
-          size={56}
-        />
+
+        <div className="flex w-24 justify-center tablet:w-36">
+          <TeamBlock name={away.name} logo={away.logo} size={56} />
+        </div>
       </div>
 
-      {action ?? <span />}
+      {action}
     </article>
   );
 }

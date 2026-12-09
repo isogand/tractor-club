@@ -1,4 +1,3 @@
-
 import { TeamLogo } from "./team-logo";
 
 export function TeamBlock({
@@ -11,11 +10,13 @@ export function TeamBlock({
   size?: number;
 }) {
   return (
-    <div className="
-      flex min-w-0 flex-col
-      items-center gap-2
-      text-center
-    ">
+    <div
+      className="
+        flex min-w-0 flex-col
+        items-center gap-2
+        text-center
+      "
+    >
       <TeamLogo
         src={logo}
         name={name}
@@ -24,11 +25,14 @@ export function TeamBlock({
         className="object-contain"
       />
 
-      <span className="
-        max-w-full truncate
-        text-sm font-bold
-        leading-6 text-white
-      ">
+      {/* no fixed text color: it inherits from the parent (white on hero/cards, foreground on rows) */}
+      <span
+        className="
+          max-w-full truncate
+          text-sm font-bold
+          leading-6
+        "
+      >
         {name}
       </span>
     </div>
