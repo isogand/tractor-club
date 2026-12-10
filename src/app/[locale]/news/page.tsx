@@ -20,9 +20,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function NewsPage({
-  params,
-}: {
+export default async function NewsPage({params}: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;

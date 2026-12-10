@@ -7,7 +7,7 @@ const isProduction = process.env.NODE_ENV === "production";
 
 const nextConfig: NextConfig = {
   output: "export",
-  
+
   ...(isProduction && {
     basePath: "/tractor-club",
   }),
@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
         hostname: "**.tractor-club.com",
       },
     ],
+    qualities: [75, 90],
   },
 
   async rewrites() {

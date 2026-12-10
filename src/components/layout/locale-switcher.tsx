@@ -15,6 +15,7 @@ import { cn } from "@/src/lib/utils";
 const labels = { fa: "فارسی", en: "English" } as const;
 type AppLocale = keyof typeof labels;
 
+
 /** Tiny inline flags (no extra dependency, same on every OS). */
 function Flag({ locale }: { locale: AppLocale }) {
   const cls = "h-3.5 w-5 shrink-0 rounded-[2px]";
@@ -79,7 +80,7 @@ export function LocaleSwitcher({
         {locale.toUpperCase()}
         <span
           aria-hidden
-          className="border-x-[4px] border-t-[5px] border-x-transparent border-t-current"
+          className="border-x-4 border-t-[5px] border-x-transparent border-t-current"
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

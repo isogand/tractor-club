@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/src/i18n/navigation";
 import { cn } from "@/src/lib/utils";
+import { mockLogo, tractor_main_logo } from "@/src/mocks/assets";
 
 /**
  * Size it with classes (e.g. `size-14`).
@@ -31,7 +32,7 @@ export function Logo({
         />
       )}
       <Image
-        src={siteConfig.logo}
+        src={tractor_main_logo}
         alt=""
         width={96}
         height={96}
