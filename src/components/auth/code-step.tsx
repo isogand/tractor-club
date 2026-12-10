@@ -79,8 +79,12 @@ export function CodeStep({
     <>
       <AuthHeading
         title={t("codeTitle")}
-        subtitle={t("codeSent", {
-          phone: <bdi dir="ltr">{phoneLabel}</bdi>,
+        subtitle={t.rich("codeSent", {
+          phone: (chunks) => (
+            <bdi dir="ltr" className="font-semibold">
+              {chunks}
+            </bdi>
+          ),
         })}
       />
 
