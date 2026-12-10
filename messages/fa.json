@@ -286,7 +286,9 @@
       "senior-team": "تیم بزرگسالان",
       "academy": "آکادمی",
       "women-team": "تیم بانوان"
-    }
+    },
+    "squadLabel": "تیم",
+    "positionsLabel": "موقعیت بازیکن"
   },
   "matchCenter": {
     "label": "مرکز مسابقات",

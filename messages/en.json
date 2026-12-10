@@ -272,7 +272,9 @@
       "senior-team": "Senior Team",
       "academy": "Academy",
       "women-team": "Women's Team"
-    }
+    },
+    "squadLabel": "Squad",
+    "positionsLabel": "Player positions"
   },
   "matchCenter": {
     "label": "Match Center",
