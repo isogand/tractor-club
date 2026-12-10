@@ -52,7 +52,7 @@
     "sloganCode2": "you are part of Tractor's history",
     "sloganCodeHighlight": "Complete your registration",
     "codeTitle": "Enter the verification code",
-    "codeSent": "A 5-digit code was sent to {phone}.",
+    "codeSent": "A verification code was sent to <phoneNumber>{phone}</phoneNumber>",
     "codeIncomplete": "Enter the full code",
     "otpDigit": "Digit {n} of the verification code",
     "changeNumber": "Change number",
@@ -88,7 +88,12 @@
     "chatEmoji": "Emoji",
     "chatVoice": "Voice message",
     "chatReply": "We received your message. Our team will reply soon.",
-    "chatDemoNote": "Demo: messages are not sent to a support agent yet."
+    "chatDemoNote": "Demo: messages are not sent to a support agent yet.",
+    "logout": "Log out",
+    "loginRegister": "loginRegister",
+    "sending": "sending ...",
+    "signingOut": "Signing out...",
+    "profileLink": "Profile"
   },
   "ticker": { "label": "Latest news" },
   "widget": {
@@ -288,5 +293,116 @@
       "gdShort": "+/-",
       "latest": "Recent matches"
     }
+  },
+  "completeProfile": {
+    "title": "Complete your details",
+    "subtitle": "Please complete your details to finish the registration",
+    "switchAccount": "Log in with another account",
+    "countrySearch": "Search...",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "gender": "Gender",
+    "female": "Female",
+    "male": "Male",
+    "birthDate": "Date of birth (Persian calendar)",
+    "birthPlaceholder": "YYYY/MM/DD",
+    "nationalCode": "National code",
+    "referralCode": "Referral code (optional)",
+    "submit": "Save details",
+    "errors": {
+      "required": "This field is required",
+      "invalid": "This value is not valid",
+      "nationalCodeTaken": "This national code is already registered",
+      "referralInvalid": "The referral code is not valid",
+      "generic": "Something went wrong. Please try again."
+    },
+    "noCountriesFound": "No country found"
+  },
+  "registered": {
+    "sloganTitle": "Registration complete,",
+    "sloganHighlight": "from today, your place beside Tractor is stronger than ever",
+    "confirmed": "Your registration as an official fan is confirmed.",
+    "fanNumber": "Fan number",
+    "backToSite": "Back to the site ({seconds})",
+    "viewProfile": "View profile"
+  },
+  "profile": {
+    "badge": "Fan member",
+    "fanNumber": "Fan number",
+    "welcome": "Welcome to the great Tractor family. You are one of the team's passionate and valued fans.",
+    "memberSince": "Member since",
+    "download": "Download card",
+    "cardType": "Card type",
+    "cardTypeValue": "Digital fan card",
+    "status": "Membership status",
+    "statusActive": "Active",
+    "joinDate": "Join date",
+    "publicTitle": "Public profile link",
+    "publicDesc": "Share this link so others can see your points, medals and achievements.",
+    "inviteTitle": "Invite friends",
+    "inviteDesc": "Share your personal invite link with your friends and invite them to the great Tractor family.",
+    "inviteLink": "Invite link",
+    "invitedOk": "Successful invites",
+    "wasMember": "Already a member",
+    "lottery": "Lottery chances",
+    "rule1": "You get 5 lottery chances for every successful invite.",
+    "rule2": "If the invited person was already a club member, you get 1 lottery chance. (maximum 5 chances)",
+    "notifTitle": "Notification settings",
+    "notifDesc": "Manage the notifications you want to receive from Tractor Club.",
+    "notif": {
+      "news": {
+        "title": "New news",
+        "desc": "Stay up to date with the club's latest news."
+      },
+      "video": {
+        "title": "New video",
+        "desc": "Stay up to date with the club's latest videos."
+      },
+      "gallery": {
+        "title": "New gallery",
+        "desc": "Stay up to date with the club's latest galleries."
+      },
+      "live": {
+        "title": "Live stream",
+        "desc": "Get notified when live matches and shows start."
+      }
+    },
+    "saveNotif": "Save notification settings",
+    "saved": "Settings saved",
+    "saveFailed": "Something went wrong. Please try again.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy",
+    "close": "Close",
+    "supportTitle": "Support",
+    "supportDesc": "If you have any question or problem, the club's support team is ready to help.",
+    "support": "Support",
+    "tvTitle": "Connect to a smart TV",
+    "tvDesc": "To log in with the code shown on your smart TV, press the button.",
+    "tvButton": "Connect to TV",
+    "tvDialogTitle": "Connect to a smart TV",
+    "tvCodeLabel": "The code shown on the TV",
+    "tvConnect": "Connect",
+    "tvDone": "Code saved",
+    "tvInvalid": "The code is not valid. Please check it.",
+    "logoutDesc": "To log out of your account, press the button.",
+    "logout": "Log out",
+    "card": {
+      "title": "Fan card",
+      "club": "Tractor Club",
+      "fanNumber": "Fan number:",
+      "issuedAt": "Issue date:"
+    }
+  },
+  "datePicker": {
+    "dialog": "Choose your date of birth",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "previous": "Previous month",
+    "next": "Next month",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "weekdays": ["Sa", "Su", "Mo", "Tu", "We", "Th", "Fr"]
   }
 }

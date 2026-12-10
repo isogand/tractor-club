@@ -1,9 +1,8 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
-import { ImageWithFallback } from "@/src/components/shared/image-with-fallback";
+import { useTranslations } from "next-intl";
+import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/src/components/ui/button";
 import {
   DropdownMenu,
@@ -11,8 +10,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/src/components/ui/dropdown-menu";
-import { asset } from "@/src/lib/asset";
-
 import { cn } from "@/src/lib/utils";
 import { AuthHeading } from "./auth-shell";
 import {
@@ -22,6 +19,7 @@ import {
   type Country,
 } from "@/src/lib/api/phone";
 import { TermsDialog } from "./terms-dialog";
+import { SubmitButton } from "./submit-button";
 
 function Flag({ code }: { code: string }) {
   const cls = "h-3.5 w-5 shrink-0 rounded-[2px]";
@@ -78,16 +76,36 @@ export function PhoneStep({
   const [loading, setLoading] = useState(false);
   const [termsOpen, setTermsOpen] = useState(false);
 
-  async function submit(event: FormEvent) {
+  // Google sent the user back with ?error=...: show the message and clean the address
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error")) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setError(t("errors.google"));
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (loading) return;
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!isValidPhone(country, local)) {
+
+    if (loading) return;
+
+    const normalizedNumber = normalizeLocalNumber(local);
+
+    if (!isValidPhone(country, normalizedNumber)) {
       setError(t("errors.invalidPhone"));
       return;
     }
+
     setLoading(true);
     setError(null);
+
     try {
-      await onSubmit(country, local);
+      await onSubmit(country, normalizedNumber);
     } catch {
       setError(t("errors.generic"));
     } finally {
@@ -160,22 +178,15 @@ export function PhoneStep({
             />
           </div>
         </div>
-
         {error && (
           <p role="alert" className="mt-2 text-xs text-brand">
             {error}
           </p>
         )}
 
-        <Button
-          type="submit"
-          size="lg"
-          disabled={loading}
-          className="mt-6 w-full rounded-sm"
-        >
+        <SubmitButton loading={loading} className="mt-6">
           {t("requestCode")}
-        </Button>
-
+        </SubmitButton>
         <button
           type="button"
           onClick={google}
@@ -184,7 +195,6 @@ export function PhoneStep({
           <GoogleIcon />
           {t("google")}
         </button>
-
         <p className="mt-4 text-center text-sm">
           {t.rich("agreement", {
             terms: (chunks) => (

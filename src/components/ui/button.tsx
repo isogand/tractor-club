@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Slot, Slottable } from "@radix-ui/react-slot";
+import { LoaderCircle } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 
 const variants = {
@@ -13,7 +14,6 @@ const sizes = {
   sm: "h-9 px-3 text-sm",
   md: "h-11 px-5 text-sm",
   lg: "h-12 px-6 text-base",
-  // Square, icon-only button (44px touch target). Do not combine with text.
   icon: "size-11",
 } satisfies Record<string, string>;
 
@@ -26,11 +26,9 @@ const base =
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Render the child element (e.g. <a> or <Link>) instead of a <button>. */
   asChild?: boolean;
-  /** Rendered before the label. Mirrors automatically in RTL. */
+  loading?: boolean;
   startIcon?: React.ReactNode;
-  /** Rendered after the label. Mirrors automatically in RTL. */
   endIcon?: React.ReactNode;
 }
 
@@ -41,27 +39,38 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant = "primary",
       size = "md",
       asChild = false,
+      loading = false,
       startIcon,
       endIcon,
+      disabled,
       children,
       ...props
     },
     ref,
   ) => {
     const Comp = asChild ? Slot : "button";
+    const isDisabled = disabled || loading;
 
     return (
       <Comp
         ref={ref}
         className={cn(base, variants[variant], sizes[size], className)}
+        disabled={asChild ? undefined : isDisabled}
+        aria-busy={loading}
         {...props}
       >
-        {startIcon}
-        {/* Slottable marks the real child when asChild is used, so the icons end up inside it */}
+        {loading ? (
+          <LoaderCircle className="animate-spin" aria-hidden="true" />
+        ) : (
+          startIcon
+        )}
+
         <Slottable>{children}</Slottable>
-        {endIcon}
+
+        {!loading && endIcon}
       </Comp>
     );
   },
 );
+
 Button.displayName = "Button";

@@ -3,39 +3,20 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-const isProduction = process.env.NODE_ENV === "production";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
 
 const nextConfig: NextConfig = {
-  output: "export",
-
-  ...(isProduction && {
-    basePath: "/tractor-club",
-  }),
-
-  trailingSlash: true,
+  output: "standalone",
+  basePath,
 
   images: {
-    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
         hostname: "**.tractor-club.com",
       },
     ],
-    qualities: [75, 90],
-  },
-
-  async rewrites() {
-    if (!isProduction) {
-      return [
-        {
-          source: "/",
-          destination: "/fa",
-        },
-      ];
-    }
-
-    return [];
+    qualities: [75, 85, 90],
   },
 };
 

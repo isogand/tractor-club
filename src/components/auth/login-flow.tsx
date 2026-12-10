@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "@/src/i18n/navigation";
 import { requestOtp, startGoogleSignIn, verifyOtp } from "@/src/lib/api/auth";
 import { AuthShell } from "./auth-shell";
@@ -18,6 +18,11 @@ export function LoginFlow() {
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [country, setCountry] = useState<Country>(countries[0]);
   const [local, setLocal] = useState("");
+
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get("ref_code");
+    if (ref) localStorage.setItem("tc_ref", ref.toUpperCase());
+  }, []);
 
   const phone = `+${country.dial}${local}`;
   const phoneLabel =
@@ -48,7 +53,7 @@ export function LoginFlow() {
         phoneLabel={phoneLabel}
         onVerify={async (code) => {
           const ok = await verifyOtp(phone, code);
-          if (ok) router.replace("/");
+          if (ok) router.replace("/complete-profile");
           return ok;
         }}
         onResend={() => requestOtp(phone)}

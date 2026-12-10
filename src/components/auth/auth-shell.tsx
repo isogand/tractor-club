@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { AuthLocaleSwitcher } from "./auth-locale-switcher";
 import { Logo } from "@/src/components/layout/logo";
 import { ImageWithFallback } from "@/src/components/shared/image-with-fallback";
-import { asset } from "@/src/lib/asset";
 import { SupportButton } from "./support-button";
 import { mockPhoto } from "@/src/mocks/assets";
 
@@ -36,8 +35,9 @@ export function AuthShell({
             alt=""
             fill
             priority
+            unoptimized
             sizes="50vw"
-            className="object-cover object-bottom shadow-blue-300"
+            className="object-cover object-bottom"
           />
           <div aria-hidden className="absolute inset-0 bg-black/60" />
           <p className="absolute inset-x-6 top-[11%] text-center text-2xl font-extrabold leading-[1.9] text-white drop-shadow-lg lg:text-[28px]">

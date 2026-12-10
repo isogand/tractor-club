@@ -1,22 +1,35 @@
-const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+import { authClient } from "@/src/lib/auth-client";
 
-/**
- * MOCKS. Replace the bodies with the real calls (your Keycloak phone-OTP flow or API); keep the signatures.
- * `phone` is in international format, e.g. "+989013536247".
- */
+/** `phone` is in international format, e.g. "+989*********". */
 export async function requestOtp(phone: string): Promise<void> {
-  void phone;
-  await delay(500);
+  const { error } = await authClient.phoneNumber.sendOtp({
+    phoneNumber: phone,
+  });
+  if (error) throw new Error(error.message ?? "Could not send the code");
 }
 
-/** Mock: the code "12345" is accepted. */
+/** Resolves true when the code is right (and the session cookie is set). */
 export async function verifyOtp(phone: string, code: string): Promise<boolean> {
-  void phone;
-  await delay(500);
-  return code === "12345";
+  const { data, error } = await authClient.phoneNumber.verify({
+    phoneNumber: phone,
+    code,
+  });
+
+  if (error) {
+    console.error("OTP verification failed:", error);
+    return false;
+  }
+
+  return Boolean(data);
 }
 
-/** Mock: not connected yet. Real version: signIn("keycloak", { callbackUrl }, { kc_idp_hint: "google" }) */
+/** Redirects the browser to Google; the profile step comes next. */
+/** Redirects the browser to Google; the profile step comes next. */
 export async function startGoogleSignIn(): Promise<void> {
-  throw new Error("Google sign-in is not connected yet");
+  const { error } = await authClient.signIn.social({
+    provider: "google",
+    callbackURL: "/complete-profile", // the proxy adds the locale; a finished account is sent on from there
+    errorCallbackURL: "/login", // a failed Google login comes back here with ?error=...
+  });
+  if (error) throw new Error(error.message ?? "Google sign-in failed");
 }

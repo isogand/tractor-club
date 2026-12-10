@@ -6,6 +6,7 @@ import { Button } from "@/src/components/ui/button";
 import { AuthHeading } from "./auth-shell";
 import { formatClock } from "@/src/lib/api/phone";
 import { CODE_LENGTH, OtpInput } from "./otp-input";
+import { SubmitButton } from "./submit-button";
 
 const RESEND_SECONDS = 120;
 
@@ -26,15 +27,22 @@ export function CodeStep({
 }: CodeStepProps) {
   const t = useTranslations("auth");
   const locale = useLocale();
+
   const [code, setCode] = useState("");
-  const [attempt, setAttempt] = useState(0); // remounts the boxes to reset the focus
+  const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
   const [left, setLeft] = useState(RESEND_SECONDS);
+  const [verified, setVerified] = useState(false);
 
   useEffect(() => {
     if (left <= 0) return;
-    const id = setTimeout(() => setLeft((seconds) => seconds - 1), 1000);
+
+    const id = setTimeout(() => {
+      setLeft((seconds) => seconds - 1);
+    }, 1000);
+
     return () => clearTimeout(id);
   }, [left]);
 
@@ -45,6 +53,7 @@ export function CodeStep({
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (loading) return;
     if (code.length < CODE_LENGTH) {
       setError(t("codeIncomplete"));
       return;
@@ -53,25 +62,29 @@ export function CodeStep({
     setError(null);
     try {
       const ok = await onVerify(code);
-      if (!ok) {
-        setError(t("errors.wrongCode"));
-        reset();
-      }
+      if (ok) return; // the page is changing: keep the spinner
+      setError(t("errors.wrongCode"));
+      reset();
     } catch {
       setError(t("errors.generic"));
-    } finally {
-      setLoading(false);
     }
+    setLoading(false);
   }
 
   async function resend() {
+    if (resending || left > 0 || verified) return;
+
+    setResending(true);
     setError(null);
-    reset();
+
     try {
       await onResend();
+      reset();
       setLeft(RESEND_SECONDS);
     } catch {
       setError(t("errors.generic"));
+    } finally {
+      setResending(false);
     }
   }
 
@@ -80,7 +93,8 @@ export function CodeStep({
       <AuthHeading
         title={t("codeTitle")}
         subtitle={t.rich("codeSent", {
-          phone: (chunks) => (
+          phone: phoneLabel,
+          phoneNumber: (chunks) => (
             <bdi dir="ltr" className="font-semibold">
               {chunks}
             </bdi>
@@ -104,16 +118,19 @@ export function CodeStep({
         </p>
 
         <div className="mt-6 text-center">
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             onClick={onChangeNumber}
-            className="text-[13px] text-brand hover:underline"
+            disabled={loading || verified}
+            className="h-auto px-2 py-1 text-[13px] text-brand"
           >
             {t("changeNumber")}
-          </button>
+          </Button>
         </div>
 
-        <div className="mt-5 text-center text-[13px]">
+        <div className="mt-5 flex justify-center text-[13px]">
           {left > 0 ? (
             <p>
               {t("resendIn")}{" "}
@@ -126,24 +143,23 @@ export function CodeStep({
               </span>
             </p>
           ) : (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={resend}
-              className="font-semibold text-brand hover:underline"
+              loading={resending}
+              disabled={verified || loading}
+              className="h-auto px-2 py-1 text-brand"
             >
               {t("resend")}
-            </button>
+            </Button>
           )}
         </div>
 
-        <Button
-          type="submit"
-          size="lg"
-          disabled={loading}
-          className="mt-8 w-full rounded-sm"
-        >
+        <SubmitButton loading={loading} className="mt-8">
           {t("verify")}
-        </Button>
+        </SubmitButton>
       </form>
     </>
   );
