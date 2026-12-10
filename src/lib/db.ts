@@ -1,29 +1,23 @@
 import Database from "better-sqlite3";
+import fs from "node:fs";
+import path from "node:path";
 
-const globalForDb = globalThis as unknown as { tractorDb?: Database.Database };
+const globalForDb = globalThis as typeof globalThis & {
+  tractorDb?: Database.Database;
+};
 
-/** One connection shared by Better Auth and the profile routes (also survives hot reload in dev). */
-export const db =
-  globalForDb.tractorDb ??
-  new Database(process.env.DATABASE_PATH ?? "./data/auth.db");
+const databasePath = path.join(process.cwd(), "data", "auth.db");
 
-if (process.env.NODE_ENV !== "production") globalForDb.tractorDb = db;
+fs.mkdirSync(path.dirname(databasePath), {
+  recursive: true,
+});
 
-db.pragma("journal_mode = WAL");
+export const db = globalForDb.tractorDb ?? new Database(databasePath);
 
-/** Things Better Auth does not create. Safe to run many times. */
-function ensureProfileSchema() {
-  db.exec(
-    `CREATE TABLE IF NOT EXISTS tv_link (code TEXT PRIMARY KEY, userId TEXT NOT NULL, createdAt TEXT NOT NULL)`,
-  );
-  try {
-    db.exec(`
-      CREATE UNIQUE INDEX IF NOT EXISTS user_fanNumber ON "user" (fanNumber) WHERE fanNumber IS NOT NULL;
-      CREATE UNIQUE INDEX IF NOT EXISTS user_nationalCode ON "user" (nationalCode) WHERE nationalCode IS NOT NULL;
-    `);
-  } catch {
-    // the user table / new columns do not exist yet: run `npx @better-auth/cli migrate`, then restart
-  }
+if (process.env.NODE_ENV !== "production") {
+  globalForDb.tractorDb = db;
 }
 
-ensureProfileSchema();
+db.pragma("foreign_keys = ON");
+
+db.pragma("journal_mode = WAL");
