@@ -35,13 +35,13 @@ export function FloatingMatchWidget({ match }: { match: Match | null }) {
   return (
     <aside
       aria-label={t("label")}
-      className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] end-4 z-widget w-56 rounded-xl border-2 border-accent bg-card/95 p-4 text-card-foreground shadow-2xl backdrop-blur desktop:bottom-6 desktop:end-6"
+      className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] inset-e-4 z-widget w-56 rounded-xl border-2 border-accent bg-card/95 p-4 text-card-foreground shadow-2xl backdrop-blur desktop:bottom-6 desktop:inset-e-6"
     >
       <button
         type="button"
         onClick={dismiss}
         aria-label={t("close")}
-        className="absolute start-1 top-1 grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
+        className="absolute inset-s-1 top-1 grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
       >
         <X className="size-4" />
       </button>

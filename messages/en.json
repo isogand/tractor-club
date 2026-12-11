@@ -29,7 +29,13 @@
     "about": "About us",
     "search": "Search",
     "profile": "profile",
-    "mainSite": "Main Website"
+    "mainSite": "Main Website",
+    "tvHome": "Home",
+    "tvPrograms": "Programs",
+    "videoHome": "Home",
+    "videoHighlights": "Highlights",
+    "videoFullMatch": "Full matches",
+    "videoExclusive": "Exclusive"
   },
   "social": {
     "instagram": "Instagram",
@@ -93,7 +99,8 @@
     "loginRegister": "loginRegister",
     "sending": "sending ...",
     "signingOut": "Signing out...",
-    "profileLink": "Profile"
+    "profileLink": "Profile",
+    "profile": "profile"
   },
   "ticker": { "label": "Latest news" },
   "widget": {
@@ -406,5 +413,75 @@
     "confirm": "Confirm",
     "cancel": "Cancel",
     "weekdays": ["Sa", "Su", "Mo", "Tu", "We", "Th", "Fr"]
+  },
+  "tv": {
+    "title": "Live TV",
+    "guestTitle": "Log in to watch the live stream and programs",
+    "login": "Log in",
+    "finished": "Match finished",
+    "live": "Live",
+    "upcoming": "Coming soon",
+    "replay": "Replay",
+    "watch": "Watch",
+    "liveBadge": "LIVE",
+    "latestProgram": "Latest program",
+    "upcomingPrograms": "Upcoming programs",
+    "noPrograms": "No programs to show",
+    "sponsors": "Official sponsors of Tractor"
+  },
+  "video": {
+    "title": "Tractor Club video platform",
+    "heroLabel": "Featured videos",
+    "watchVideo": "Watch video",
+    "previous": "Previous",
+    "next": "Next",
+    "viewAll": "View all",
+    "views": "{count} views",
+    "matchSummary": "Match summary",
+    "latest": "Latest videos",
+    "highlightsRow": "Tractor match highlights",
+    "exclusiveRow": "Exclusive shows",
+    "related": "Related videos",
+    "filterLabel": "Video categories",
+    "sortLabel": "Sort",
+    "sort": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "views": "Most viewed"
+    },
+    "showMore": "Show more",
+    "empty": "No videos found",
+    "categories": {
+      "all": "All",
+      "press": "Press conferences",
+      "afc": "AFC Elite",
+      "onfield": "On the pitch",
+      "player": "Player performance",
+      "champions": "Champions",
+      "campaign": "Campaigns",
+      "exclusive": "Exclusive shows",
+      "full-match": "Full matches",
+      "highlights": "Highlights"
+    },
+    "player": {
+      "play": "Play",
+      "pause": "Pause",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "fullscreen": "Fullscreen",
+      "exitFullscreen": "Exit fullscreen",
+      "seek": "Seek",
+      "unavailable": "The video is not available",
+      "moreInfo": "More info"
+    },
+    "actions": {
+      "copyLink": "Copy link",
+      "shareTelegram": "Share on Telegram",
+      "shareX": "Share on X",
+      "download": "Download",
+      "report": "Report a problem",
+      "copied": "Link copied",
+      "copyFailed": "Could not copy"
+    }
   }
 }

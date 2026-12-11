@@ -1,17 +1,21 @@
 "use client";
 
-import { User } from "lucide-react";
+import { LogOut, User } from "lucide-react";
 import { useTranslations } from "next-intl";
+
 import { authClient } from "@/src/lib/auth-client";
 import { Button, type ButtonProps } from "@/src/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/src/components/ui/dropdown-menu";
 import { Link } from "@/src/i18n/navigation";
 
 type Props = Pick<ButtonProps, "variant" | "size" | "className">;
 
-/**
- * Guests: "login | register". Signed in: the avatar, linking to the profile (log-out lives there).
- * An account that has not finished its profile still counts as a guest.
- */
 export function LoginButton({
   variant = "outline",
   size = "md",
@@ -35,18 +39,42 @@ export function LoginButton({
   }
 
   const user = session?.user;
+
   if (user?.profileCompletedAt) {
     const initials = [...(user.firstName ?? "")][0] ?? "";
+
     return (
-      <Link
-        href="/profile"
-        aria-label={t("profileLink")}
-        className="grid size-11 place-items-center rounded-full"
-      >
-        <span className="grid size-10 place-items-center rounded-full border-2 border-white/80 bg-white/15 text-base font-bold text-white">
-          {initials}
-        </span>
-      </Link>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          className="grid size-11 place-items-center rounded-full outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
+          aria-label={t("profileLink")}
+        >
+          <span className="grid size-10 place-items-center rounded-full border-2 border-white/80 bg-white/15 text-base font-bold text-white">
+            {initials}
+          </span>
+        </DropdownMenuTrigger>
+
+        <DropdownMenuContent align="end" side="bottom">
+          <DropdownMenuItem>
+            <Link href="/profile" className="flex w-full items-center gap-2">
+              <User className="size-4" />
+              <span>{t("profile")}</span>
+            </Link>
+          </DropdownMenuItem>
+
+          <DropdownMenuSeparator />
+
+          <DropdownMenuItem
+            variant="destructive"
+            onClick={async () => {
+              await authClient.signOut();
+            }}
+          >
+            <LogOut className="size-4" />
+            <span>{t("logout")}</span>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     );
   }
 

@@ -29,7 +29,13 @@
     "about": "درباره ما",
     "search": "جستجو",
     "profile": "پروفایل",
-    "mainSite": "وب‌سایت اصلی"
+    "mainSite": "وب‌سایت اصلی",
+    "tvHome": "صفحه اصلی",
+    "tvPrograms": "اطلاعات برنامه‌ها",
+    "videoHome": "صفحه اصلی",
+    "videoHighlights": "خلاصه",
+    "videoFullMatch": "بازی کامل",
+    "videoExclusive": "برنامه اختصاصی"
   },
   "social": {
     "instagram": "اینستاگرام",
@@ -93,7 +99,8 @@
     "loginRegister": "ورود/ثبت‌نام",
     "signingOut": "در حال خروج...",
     "sending": "در حال ارسال...",
-    "profileLink": "پروفایل"
+    "profileLink": "پروفایل",
+    "profile": "پروفایل"
   },
   "ticker": {
     "label": "آخرین اخبار"
@@ -420,5 +427,75 @@
     "confirm": "تأیید",
     "cancel": "لغو",
     "weekdays": ["شن", "یک", "دو", "سه", "چهار", "پنج", "جم"]
+  },
+  "tv": {
+    "title": "پخش زنده",
+    "guestTitle": "برای مشاهده ی پخش زنده و برنامه ها وارد شوید",
+    "login": "ورود به حساب",
+    "finished": "اتمام دیدار",
+    "live": "پخش زنده",
+    "upcoming": "به زودی",
+    "replay": "بازپخش",
+    "watch": "مشاهده",
+    "liveBadge": "زنده",
+    "latestProgram": "آخرین برنامه",
+    "upcomingPrograms": "برنامه های آینده",
+    "noPrograms": "برنامه‌ای برای نمایش وجود ندارد",
+    "sponsors": "حامیان رسمی تراکتور"
+  },
+  "video": {
+    "title": "پلتفرم ویدیو باشگاه تراکتور",
+    "heroLabel": "ویدیوهای ویژه",
+    "watchVideo": "مشاهده ویدیو",
+    "previous": "قبلی",
+    "next": "بعدی",
+    "viewAll": "مشاهده همه",
+    "views": "{count} بازدید",
+    "matchSummary": "خلاصه بازی",
+    "latest": "آخرین ویدیوها",
+    "highlightsRow": "خلاصه بازی های تراکتور",
+    "exclusiveRow": "برنامه‌های اختصاصی",
+    "related": "ویدیوهای مرتبط",
+    "filterLabel": "دسته‌بندی ویدیوها",
+    "sortLabel": "مرتب‌سازی",
+    "sort": {
+      "newest": "جدیدترین",
+      "oldest": "قدیمی‌ترین",
+      "views": "پربازدیدترین"
+    },
+    "showMore": "نمایش بیشتر",
+    "empty": "ویدیویی یافت نشد",
+    "categories": {
+      "all": "همه",
+      "press": "نشست خبری",
+      "afc": "نخبگان آسیا",
+      "onfield": "در زمین",
+      "player": "عملکرد بازیکن",
+      "champions": "قهرمانی",
+      "campaign": "کمپین",
+      "exclusive": "برنامه اختصاصی",
+      "full-match": "بازی کامل",
+      "highlights": "خلاصه"
+    },
+    "player": {
+      "play": "پخش",
+      "pause": "توقف",
+      "mute": "قطع صدا",
+      "unmute": "وصل صدا",
+      "fullscreen": "تمام صفحه",
+      "exitFullscreen": "خروج از تمام صفحه",
+      "seek": "جلو و عقب بردن ویدیو",
+      "unavailable": "ویدیو در دسترس نیست",
+      "moreInfo": "اطلاعات بیشتر"
+    },
+    "actions": {
+      "copyLink": "کپی لینک",
+      "shareTelegram": "اشتراک در تلگرام",
+      "shareX": "اشتراک در ایکس",
+      "download": "دانلود",
+      "report": "گزارش خطا",
+      "copied": "لینک کپی شد",
+      "copyFailed": "کپی انجام نشد"
+    }
   }
 }

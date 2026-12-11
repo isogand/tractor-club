@@ -10,7 +10,7 @@ import { cn } from "@/src/lib/utils";
 
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
-import { academyNav, mainNav } from "./nav-config";
+import { academyNav, mainNav, tvNav, videoNav } from "./nav-config";
 import { TopBar } from "./top-bar";
 
 export function SiteHeader() {
@@ -33,12 +33,20 @@ export function SiteHeader() {
     };
   }, []);
 
-  const transparent = pathname === "/" && !scrolled;
+  const transparent = (pathname === "/" || pathname === "/video") && !scrolled;
 
   const isActive = (href: string, match?: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(match ?? href);
+    href === "/" || href === "/video"
+      ? pathname === href
+      : pathname.startsWith(match ?? href);
 
-  const items = pathname.startsWith("/academy") ? academyNav : mainNav;
+  const items = pathname.startsWith("/academy")
+    ? academyNav
+    : pathname.startsWith("/tv")
+      ? tvNav
+      : pathname.startsWith("/video")
+        ? videoNav
+        : mainNav;
 
   return (
     <header className="group/header sticky top-0 z-header">

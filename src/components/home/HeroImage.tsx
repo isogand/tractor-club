@@ -23,7 +23,7 @@ export function HeroImage({
 }: HeroImageProps) {
   return (
     // No overflow-hidden here: the ticker must be allowed to hang below the photo
-    <section className="relative -mt-(--header-h) text-white w-full h-full py-11">
+    <section className="relative -mt-(--extra-h) desktop:-mt-(--header-h) text-white w-full h-full py-11">
       <div className="relative isolate flex min-h-[70svh] items-center justify-center overflow-hidden desktop:min-h-[85svh]">
         <Image
           src={src}

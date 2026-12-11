@@ -71,6 +71,7 @@
   --topbar-h: 4.5rem;
   --main-header-h: 3.5rem;
   --desktop-header-h: 6rem;
+  --extra-h: 7.5rem;
 }
 @media (min-width: 1200px) {
   :root {
