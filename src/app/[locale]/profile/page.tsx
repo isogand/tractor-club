@@ -8,6 +8,8 @@ import { db } from "@/src/lib/db";
 import { parseNotifications } from "@/src/lib/profile/validate";
 import { getSession } from "@/src/lib/session";
 import { ProfileView } from "@/src/components/profile/profile-view";
+import { countOrders, listOrders } from "@/src/lib/shop/orders";
+import type { Locale } from "@/src/types";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -35,6 +37,9 @@ export default async function ProfilePage({ params }: Props) {
     )
     .get(fanNumber) as { count: number };
 
+  const orders = listOrders(user.id, locale as Locale, 3);
+  const ordersTotal = countOrders(user.id);
+
   return (
     <ProfileView
       firstName={user.firstName ?? ""}
@@ -43,6 +48,8 @@ export default async function ProfilePage({ params }: Props) {
       joinedAt={user.profileCompletedAt}
       invited={row.count}
       notifications={parseNotifications(user.notifyPrefs)}
+      orders={orders}
+      ordersTotal={ordersTotal}
     />
   );
 }

@@ -22,6 +22,7 @@ export function HeroVideo({ slogan, poster, videoSrc, children }: HeroVideoProps
   useEffect(() => {
     const wide = window.matchMedia("(min-width: 1200px)").matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+   // eslint-disable-next-line react-hooks/set-state-in-effect
     setShowVideo(wide && !saveData);
   }, []);
 

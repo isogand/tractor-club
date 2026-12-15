@@ -1,4 +1,5 @@
 import { authClient } from "@/src/lib/auth-client";
+import { nextQuery } from "@/src/lib/auth/next";
 
 /** `phone` is in international format, e.g. "+989*********". */
 export async function requestOtp(phone: string): Promise<void> {
@@ -23,13 +24,12 @@ export async function verifyOtp(phone: string, code: string): Promise<boolean> {
   return Boolean(data);
 }
 
-/** Redirects the browser to Google; the profile step comes next. */
-/** Redirects the browser to Google; the profile step comes next. */
-export async function startGoogleSignIn(): Promise<void> {
+/** Redirects the browser to Google; the profile step comes next, then back to `next`. */
+export async function startGoogleSignIn(next?: string | null): Promise<void> {
   const { error } = await authClient.signIn.social({
     provider: "google",
-    callbackURL: "/complete-profile", // the proxy adds the locale; a finished account is sent on from there
-    errorCallbackURL: "/login", // a failed Google login comes back here with ?error=...
+    callbackURL: `/complete-profile${nextQuery(next)}`,
+    errorCallbackURL: "/login",
   });
   if (error) throw new Error(error.message ?? "Google sign-in failed");
 }

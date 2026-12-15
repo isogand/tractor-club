@@ -8,6 +8,7 @@ import { AuthShell } from "./auth-shell";
 import { CodeStep } from "./code-step";
 import { countries, Country } from "@/src/lib/api/phone";
 import { PhoneStep } from "./phone-step";
+import { nextQuery, safeNext } from "@/src/lib/auth/next";
 
 /** Login | register: phone number -> 5-digit code. */
 export function LoginFlow() {
@@ -18,6 +19,11 @@ export function LoginFlow() {
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [country, setCountry] = useState<Country>(countries[0]);
   const [local, setLocal] = useState("");
+  const [next, setNext] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNext(safeNext(new URLSearchParams(window.location.search).get("next")));
+  }, []);
 
   useEffect(() => {
     const ref = new URLSearchParams(window.location.search).get("ref_code");
@@ -53,7 +59,7 @@ export function LoginFlow() {
         phoneLabel={phoneLabel}
         onVerify={async (code) => {
           const ok = await verifyOtp(phone, code);
-          if (ok) router.replace("/complete-profile");
+          if (ok) router.replace(`/complete-profile${nextQuery(next)}`);
           return ok;
         }}
         onResend={() => requestOtp(phone)}

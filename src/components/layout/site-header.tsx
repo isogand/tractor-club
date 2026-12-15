@@ -12,6 +12,7 @@ import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { academyNav, mainNav, tvNav, videoNav } from "./nav-config";
 import { TopBar } from "./top-bar";
+import { CartButton } from "@/src/components/shop/cart-button";
 
 export function SiteHeader() {
   const t = useTranslations("nav");
@@ -120,6 +121,9 @@ export function SiteHeader() {
 
           {/* Actions */}
           <div className="flex items-center justify-center gap-6 px-6">
+            <div className="hidden rounded-full hover:bg-white/10 desktop:grid">
+              <CartButton />
+            </div>
             <Link
               href="/search"
               aria-label={t("search")}

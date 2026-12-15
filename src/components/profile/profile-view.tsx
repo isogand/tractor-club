@@ -36,7 +36,7 @@ import { siteConfig } from "@/config/site";
 import { SupportChat } from "@/src/components/auth/support-chat";
 import { Button } from "@/src/components/ui/button";
 import { TitleMarker } from "@/src/components/ui/section-title";
-import { useRouter } from "@/src/i18n/navigation";
+import { useRouter, Link } from "@/src/i18n/navigation";
 import { asset } from "@/src/lib/asset";
 import { authClient } from "@/src/lib/auth-client";
 import { formatDate, formatNumber } from "@/src/lib/format";
@@ -44,6 +44,9 @@ import type { Notifications } from "@/src/lib/profile/validate";
 import { cn } from "@/src/lib/utils";
 import { FanCard } from "./fan-card";
 import { downloadFanCard } from "./fan-card-image";
+import { Package } from "lucide-react"; // کنار بقیه‌ی آیکون‌هایی که از lucide-react می‌گیری
+import { OrderCard } from "@/src/components/shop/order-card";
+import type { Order } from "@/src/types";
 
 function Card({
   children,
@@ -282,6 +285,8 @@ interface ProfileViewProps {
   /** Successful invites */
   invited: number;
   notifications: Notifications;
+  orders: Order[];
+  ordersTotal: number;
 }
 
 const notificationItems: {
@@ -301,8 +306,11 @@ export function ProfileView({
   joinedAt,
   invited,
   notifications,
+  orders,
+  ordersTotal,
 }: ProfileViewProps) {
   const t = useTranslations("profile");
+  const ts = useTranslations("shop");
   const locale = useLocale();
   const router = useRouter();
   const { copied, copy } = useCopy();
@@ -529,6 +537,52 @@ export function ProfileView({
               </div>
             ))}
           </dl>
+        </Card>
+
+        {/* Orders */}
+        <Card>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Heading
+              icon={<Package className="size-6 text-brand-text" aria-hidden />}
+            >
+              {ts("orders.title")}
+            </Heading>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                asChild
+                variant="outline"
+                className="h-10 rounded-lg px-5"
+              >
+                <Link href="/profile/addresses">{ts("addresses.title")}</Link>
+              </Button>
+              {ordersTotal > orders.length && (
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-10 rounded-lg px-5"
+                >
+                  <Link href="/profile/orders">{ts("orders.viewAll")}</Link>
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {orders.length === 0 ? (
+            <div className="mt-6 rounded-xl border border-dashed border-border p-8 text-center">
+              <p className="text-muted-foreground">{ts("orders.empty")}</p>
+              <Button asChild className="mt-5">
+                <Link href="/shop">{ts("orders.emptyCta")}</Link>
+              </Button>
+            </div>
+          ) : (
+            <ul className="mt-6 space-y-3">
+              {orders.map((order) => (
+                <li key={order.number}>
+                  <OrderCard order={order} />
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
 
         {/* Public profile */}

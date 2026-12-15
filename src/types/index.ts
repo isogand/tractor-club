@@ -8,3 +8,4 @@ export * from "./standing";
 export * from "./ticker";
 export * from "./trophy";
 export * from "./video";
+export * from "./shop";

@@ -27,6 +27,7 @@ import { AuthHeading, AuthShell } from "./auth-shell";
 import { toLatinDigits } from "@/src/lib/api/phone";
 import { SubmitButton } from "./submit-button";
 import { JalaliDatePicker } from "./jalali-date-picker";
+import { nextQuery } from "@/src/lib/auth/next";
 
 const inputClass =
   "h-12 w-full rounded-md border bg-white px-4 text-base outline-none focus:border-brand focus:ring-1 focus:ring-brand";
@@ -238,7 +239,7 @@ function getReferralServerSnapshot() {
   return "";
 }
 
-export function CompleteProfileForm() {
+export function CompleteProfileForm({ next }: { next?: string | null }) {
   const t = useTranslations("completeProfile");
   const ta = useTranslations("auth");
   const locale = useLocale();
@@ -344,7 +345,7 @@ export function CompleteProfileForm() {
 
       localStorage.removeItem("tc_ref");
       void refetch(); // the header updates in the background, no need to wait for it
-      router.replace("/registered");
+      router.replace(`/registered${nextQuery(next)}`);
       // `loading` stays on: the button remains disabled until the next page appears
     } catch {
       setFormError(t("errors.generic"));

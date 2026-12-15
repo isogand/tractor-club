@@ -89,6 +89,7 @@ export function DateRangeFilter() {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFrom(get("from") ?? "");
     setTo(get("to") ?? "");
   }, [get]);

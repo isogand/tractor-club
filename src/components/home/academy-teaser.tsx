@@ -1,7 +1,6 @@
-import { useLocale, useTranslations } from "next-intl";
-import { ImageWithFallback } from "@/src/components/shared/image-with-fallback";
 import { Button } from "@/src/components/ui/button";
 import { Link } from "@/src/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 
 import { useId } from "react";
 

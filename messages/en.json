@@ -483,5 +483,246 @@
       "copied": "Link copied",
       "copyFailed": "Could not copy"
     }
+  },
+  "shop": {
+    "title": "Official Tractor Shop",
+    "subtitle": "Jerseys, apparel and fan gear",
+    "toman": "Toman",
+    "all": "All",
+    "filterLabel": "Product categories",
+    "sortLabel": "Sort",
+    "showMore": "Show more",
+    "empty": "No products found",
+    "soldOut": "Sold out",
+    "discount": "{percent}% off",
+    "previous": "Previous",
+    "next": "Next",
+    "viewAll": "View all",
+    "sort": {
+      "newest": "Newest",
+      "bestSelling": "Best selling",
+      "topRated": "Top rated",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
+    },
+    "categories": {
+      "jersey": "Jerseys",
+      "apparel": "Apparel",
+      "fan": "Fan gear",
+      "accessories": "Accessories"
+    },
+    "card": {
+      "lowStock": "Only {count} left"
+    },
+    "hero": {
+      "eyebrow": "2026 collection",
+      "cta": "View and buy",
+      "all": "All products",
+      "off": "off"
+    },
+    "benefits": {
+      "shipping": {
+        "title": "Nationwide delivery",
+        "text": "Free over {amount} Toman"
+      },
+      "original": {
+        "title": "Authentic products",
+        "text": "Official club merchandise"
+      },
+      "secure": {
+        "title": "Secure payment",
+        "text": "Through the bank gateway"
+      },
+      "support": {
+        "title": "Support",
+        "text": "We answer your questions"
+      }
+    },
+    "sections": {
+      "categories": "Categories",
+      "bestSellers": "Best sellers",
+      "discounts": "Special offers",
+      "all": "All products"
+    },
+    "tiles": {
+      "count": "{count} products"
+    },
+    "recent": {
+      "title": "Recently viewed by you"
+    },
+    "product": {
+      "chooseSize": "Choose a size",
+      "stockEach": "Stock per size",
+      "stockCount": "{count} left",
+      "stockOne": "In stock: {count}",
+      "selectSizeFirst": "Please choose a size first",
+      "quantity": "Quantity",
+      "lowStock": "Only {count} left",
+      "added": "Added to the cart",
+      "viewCart": "View cart",
+      "soldOutButton": "Sold out",
+      "addToCart": "Add to cart",
+      "size": "Size",
+      "decrease": "Decrease",
+      "increase": "Increase",
+      "related": "Similar products",
+      "perkShipping": "Free shipping over {amount} Toman",
+      "perkOriginal": "Authenticity guaranteed",
+      "perkSecure": "Secure payment through the bank gateway",
+      "loginToLike": "Log in to like this product",
+      "login": "Log in",
+      "likeFailed": "Could not save your like",
+      "like": "Like",
+      "liked": "Liked",
+      "views": "{count} views",
+      "sold": "{count} sold",
+      "features": "Features",
+      "allFeatures": "See all features",
+      "description": "Description",
+      "reviews": "Customer reviews",
+      "sections": "Page sections"
+    },
+    "reviews": {
+      "count": "{count} reviews",
+      "stars": "{count} stars",
+      "empty": "No reviews yet. Be the first!",
+      "verified": "Bought this product",
+      "mine": "Your review",
+      "write": "Write your review",
+      "edit": "Edit your review",
+      "yourRating": "Your rating",
+      "yourReview": "Review text",
+      "placeholder": "Tell us about your experience with this product (at least 10 characters)",
+      "submit": "Submit review",
+      "update": "Update review",
+      "thanks": "Your review was saved",
+      "loginToReview": "Log in to write a review.",
+      "errors": {
+        "rating": "Choose a rating from 1 to 5",
+        "short": "The review must be at least 10 characters",
+        "generic": "Could not save the review. Please try again."
+      }
+    },
+    "cart": {
+      "title": "Cart",
+      "cartLabel": "Cart",
+      "countLabel": "Cart, {count} items",
+      "empty": "Your cart is empty",
+      "emptyHint": "Pick a product and add it to your cart.",
+      "continueShopping": "Go to the shop",
+      "error": "The cart could not be loaded. Please try again.",
+      "unavailable": "This item or size is no longer available",
+      "notEnough": "Not enough stock (maximum {count})",
+      "adjust": "Adjust quantity",
+      "remove": "Remove from cart",
+      "summary": "Cart summary",
+      "subtotal": "Items",
+      "shipping": "Shipping",
+      "free": "Free",
+      "total": "Total",
+      "freeShippingLeft": "Spend {amount} Toman more for free shipping.",
+      "freeShippingDone": "Your order ships for free.",
+      "checkout": "Continue to checkout",
+      "fixUnavailable": "Fix or remove the unavailable items first.",
+      "loginToContinue": "Log in and continue",
+      "loginHint": "Your cart stays. After logging in you come back to this step."
+    },
+    "steps": {
+      "label": "Checkout steps",
+      "cart": "Cart",
+      "address": "Address and payment",
+      "payment": "Done"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "address": "Delivery address",
+      "recipient": "Recipient's full name",
+      "phone": "Mobile number",
+      "province": "Province",
+      "provincePlaceholder": "Choose a province",
+      "city": "City",
+      "addressLine": "Full address",
+      "postalCode": "Postal code",
+      "summary": "Order summary",
+      "pay": "Pay online",
+      "paying": "Taking you to the gateway...",
+      "secure": "Payment is made through a secure bank gateway.",
+      "needAddress": "Choose or add an address to pay.",
+      "errors": {
+        "required": "This field is required",
+        "invalid": "This value is not valid",
+        "outOfStock": "\"{item}\" is not available in that quantity. Please check your cart.",
+        "invalidItem": "One of the items is no longer available. Please check your cart.",
+        "unavailable": "Online payment is not available yet.",
+        "paymentFailed": "Could not connect to the gateway. Please try again.",
+        "generic": "Something went wrong. Please try again.",
+        "noAddress": "Choose a delivery address."
+      }
+    },
+    "addresses": {
+      "title": "My addresses",
+      "add": "Add a new address",
+      "edit": "Edit address",
+      "editShort": "Edit",
+      "save": "Save address",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this address?",
+      "deleteYes": "Yes, delete",
+      "default": "Default",
+      "setDefault": "Make default",
+      "limit": "You can save up to 10 addresses.",
+      "failed": "It did not work. Please try again."
+    },
+    "orders": {
+      "title": "My orders",
+      "number": "Order number",
+      "items": "Items",
+      "qty": "Quantity",
+      "address": "Delivery address",
+      "refId": "Payment reference",
+      "paidAt": "Paid at",
+      "tracking": "Post tracking code",
+      "empty": "You have not placed an order yet.",
+      "emptyCta": "Go to the shop",
+      "viewAll": "View all",
+      "backToOrders": "Back to orders",
+      "backToProfile": "Back to profile",
+      "backToCart": "Back to the cart",
+      "checkPayment": "Check the payment again",
+      "checking": "Checking...",
+      "checkFailed": "Could not check. Please try again in a moment.",
+      "status": {
+        "pending": "Awaiting payment",
+        "paid": "Paid",
+        "processing": "Being prepared",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled",
+        "failed": "Payment failed"
+      },
+      "timeline": {
+        "placed": "Placed",
+        "paid": "Paid",
+        "processing": "Preparing",
+        "shipped": "Shipped",
+        "delivered": "Delivered"
+      },
+      "banner": {
+        "paidTitle": "Payment successful",
+        "paidText": "Your order is placed and will be ready to ship soon. Follow it here or under \"My orders\" in your profile.",
+        "failedTitle": "The payment did not go through",
+        "failedText": "If any money left your account, the gateway's rules return it to you. Your cart is still there, so you can try again.",
+        "pendingTitle": "Waiting for the payment to be confirmed",
+        "pendingText": "If you have paid, use the button below to check the status again."
+      }
+    },
+    "mock": {
+      "title": "Test payment gateway",
+      "text": "This page only exists in development and moves no money. Choose the result yourself.",
+      "amount": "Amount",
+      "success": "Successful payment",
+      "fail": "Cancel or failed payment"
+    }
   }
 }

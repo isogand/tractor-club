@@ -7,6 +7,7 @@ import { Button } from "@/src/components/ui/button";
 import { Link, useRouter } from "@/src/i18n/navigation";
 import { localizeDigits } from "@/src/lib/profile/jalali";
 import { AuthShell } from "./auth-shell";
+import { nextQuery } from "@/src/lib/auth/next";
 
 const COLORS = [
   "#ff3b30",
@@ -61,9 +62,11 @@ function Confetti() {
 export function RegisteredView({
   name,
   fanNumber,
+  next,
 }: {
   name: string;
   fanNumber: string;
+  next?: string | null;
 }) {
   const t = useTranslations("registered");
   const locale = useLocale();
@@ -72,7 +75,7 @@ export function RegisteredView({
 
   useEffect(() => {
     if (left <= 0) {
-      router.replace("/");
+      router.replace(`/registered${nextQuery(next)}`);
       return;
     }
     const id = setTimeout(() => setLeft((seconds) => seconds - 1), 1000);
@@ -100,7 +103,7 @@ export function RegisteredView({
 
       <div className="mt-8 grid gap-4">
         <Button asChild size="lg" className="w-full rounded-sm">
-          <Link href="/">
+          <Link href={next ?? "/"}>
             {t("backToSite", { seconds: localizeDigits(String(left), locale) })}
           </Link>
         </Button>
