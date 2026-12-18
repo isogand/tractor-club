@@ -61,6 +61,8 @@ interface PhoneStepProps {
   /** Called with a valid number; throw to show a generic error */
   onSubmit: (country: Country, local: string) => Promise<void>;
   onGoogle: () => Promise<void>;
+  /** The SMS | Email switch, shown under the title */
+  methodTabs?: React.ReactNode;
 }
 
 export function PhoneStep({
@@ -68,6 +70,7 @@ export function PhoneStep({
   initialLocal = "",
   onSubmit,
   onGoogle,
+  methodTabs,
 }: PhoneStepProps) {
   const t = useTranslations("auth");
   const [country, setCountry] = useState(initialCountry);
@@ -87,14 +90,10 @@ export function PhoneStep({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (loading) return;
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (loading) return;
-
-    const normalizedNumber = normalizeLocalNumber(local);
+      const normalizedNumber = normalizeLocalNumber(local);
 
     if (!isValidPhone(country, normalizedNumber)) {
       setError(t("errors.invalidPhone"));
@@ -125,8 +124,9 @@ export function PhoneStep({
   return (
     <>
       <AuthHeading title={t("title")} subtitle={t("subtitle")} />
+      {methodTabs}
 
-      <form onSubmit={submit} noValidate className="mt-16">
+      <form onSubmit={submit} noValidate className="mt-8">
         {/* The number is always typed left to right, with the country picker before it */}
         <div dir="ltr" className="flex gap-2">
           <DropdownMenu>

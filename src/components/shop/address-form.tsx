@@ -1,9 +1,16 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { Button } from "@/src/components/ui/button";
 import { asset } from "@/src/lib/asset";
+import { reverseGeocode } from "@/src/lib/shop/geocode";
 import { provinces } from "@/src/lib/shop/iran";
 import {
   validateAddress,
@@ -11,6 +18,7 @@ import {
   type AddressInput,
 } from "@/src/lib/shop/validate";
 import { cn } from "@/src/lib/utils";
+import { MapPicker, type Pin } from "./map-picker";
 import type { Address } from "@/src/types";
 
 const inputClass =
@@ -63,11 +71,63 @@ export function AddressForm({
     address: initial?.address ?? "",
     postalCode: initial?.postalCode ?? "",
   });
+  const [pin, setPin] = useState<Pin | null>(
+    initial?.lat != null && initial?.lng != null
+      ? { lat: initial.lat, lng: initial.lng }
+      : null,
+  );
+  // street / plaque / unit are typed separately and joined into one address line when saved
+  const [plaque, setPlaque] = useState("");
+  const [unit, setUnit] = useState("");
+  const [geo, setGeo] = useState<
+    "idle" | "loading" | "filled" | "unknown" | "failed"
+  >("idle");
+  const edited = useRef(new Set<string>()); // fields the person typed in: the map never overwrites those
+  const lastPin = useRef(pin ? `${pin.lat},${pin.lng}` : "");
   const [errors, setErrors] = useState<AddressErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // moving the pin fills province, city, street and postal code (once it has stopped moving)
+  useEffect(() => {
+    if (!pin) return;
+    const key = `${pin.lat},${pin.lng}`;
+    if (key === lastPin.current) return;
+    lastPin.current = key;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setGeo("loading");
+      try {
+        const g = await reverseGeocode(pin.lat, pin.lng, controller.signal);
+        if (!g) return setGeo("unknown");
+        setForm((f) => ({
+          ...f,
+          province:
+            edited.current.has("province") || !g.province
+              ? f.province
+              : g.province,
+          city: edited.current.has("city") || !g.city ? f.city : g.city,
+          address:
+            edited.current.has("address") || !g.street ? f.address : g.street,
+          postalCode:
+            edited.current.has("postalCode") || !g.postalCode
+              ? f.postalCode
+              : g.postalCode,
+        }));
+        setErrors({});
+        setGeo("filled");
+      } catch (e) {
+        if ((e as Error).name !== "AbortError") setGeo("failed");
+      }
+    }, 700);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [pin]);
+
   function set(key: keyof AddressInput, value: string) {
+    edited.current.add(key);
     setForm((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
   }
@@ -82,7 +142,19 @@ export function AddressForm({
     event.stopPropagation(); // this form can sit inside the checkout form
     if (busy) return;
 
-    const checked = validateAddress(form);
+    const line = [
+      form.address.trim(),
+      plaque.trim() && `${t("map.plaque")} ${plaque.trim()}`,
+      unit.trim() && `${t("map.unit")} ${unit.trim()}`,
+    ]
+      .filter(Boolean)
+      .join("، ");
+    const checked = validateAddress({
+      ...form,
+      address: line,
+      lat: pin?.lat ?? null,
+      lng: pin?.lng ?? null,
+    });
     if (!checked.ok) {
       setErrors(checked.errors);
       return;
@@ -132,6 +204,14 @@ export function AddressForm({
       <h3 className="text-lg font-black">
         {initial ? t("addresses.edit") : t("addresses.add")}
       </h3>
+
+      <div className="mt-5">
+        <p className="mb-2 text-sm font-medium">{t("map.title")}</p>
+        <MapPicker value={pin} onChange={setPin} />
+        <p className="mt-2 min-h-5 text-xs text-muted-foreground" role="status">
+          {geo !== "idle" && t(`map.geo.${geo}`)}
+        </p>
+      </div>
 
       <div className="mt-5 grid gap-4 tablet:grid-cols-2">
         <Field
@@ -193,20 +273,38 @@ export function AddressForm({
             className={cn(inputClass, border("city"))}
           />
         </Field>
-        <div className="tablet:col-span-2">
+        <div className="grid gap-4 tablet:col-span-2 tablet:grid-cols-[minmax(0,1fr)_8rem_8rem]">
           <Field
             id="a-address"
             label={t("checkout.addressLine")}
             error={message("address")}
           >
-            <textarea
+            <input
               id="a-address"
               value={form.address}
               onChange={(e) => set("address", e.target.value)}
-              rows={3}
+              placeholder={t("map.streetPlaceholder")}
               autoComplete="street-address"
               dir="auto"
-              className={cn(inputClass, "h-auto py-3", border("address"))}
+              className={cn(inputClass, border("address"))}
+            />
+          </Field>
+          <Field id="a-plaque" label={t("map.plaque")}>
+            <input
+              id="a-plaque"
+              value={plaque}
+              onChange={(e) => setPlaque(e.target.value)}
+              inputMode="numeric"
+              className={cn(inputClass, "border-border")}
+            />
+          </Field>
+          <Field id="a-unit" label={t("map.unit")}>
+            <input
+              id="a-unit"
+              value={unit}
+              onChange={(e) => setUnit(e.target.value)}
+              inputMode="numeric"
+              className={cn(inputClass, "border-border")}
             />
           </Field>
         </div>

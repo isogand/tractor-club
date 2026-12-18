@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { formatNumber } from "@/src/lib/format";
 import { cn } from "@/src/lib/utils";
 import type { Player } from "@/src/types";
-import { mockPhoto } from "@/src/mocks/assets";
+import { mockPhoto } from "@/src/lib/images";
 
 export function PlayerCard({
   player,

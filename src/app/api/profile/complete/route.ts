@@ -1,3 +1,4 @@
+import { awardForReferral } from "@/src/lib/fan/points";
 import { auth } from "@/src/lib/auth";
 import { db } from "@/src/lib/db";
 import { validateProfile } from "@/src/lib/profile/validate";
@@ -71,6 +72,7 @@ export async function POST(request: Request) {
         now,
         userId,
       );
+      if (data.referralCode) awardForReferral(data.referralCode, userId);
       return Response.json({ ok: true });
     } catch (error) {
       // a clash of the random fan number: try another one

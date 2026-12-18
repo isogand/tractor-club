@@ -13,6 +13,10 @@ const RESEND_SECONDS = 120;
 interface CodeStepProps {
   /** The number as shown to the user */
   phoneLabel: string;
+  /** "Change number" by default; the email flow says "Change email" */
+  changeLabel?: string;
+  /** Where the code went: changes the sentence "code sent to …" */
+  via?: "sms" | "email";
   /** Resolve true when the code is right */
   onVerify: (code: string) => Promise<boolean>;
   onResend: () => Promise<void>;
@@ -21,6 +25,8 @@ interface CodeStepProps {
 
 export function CodeStep({
   phoneLabel,
+  changeLabel,
+  via = "sms",
   onVerify,
   onResend,
   onChangeNumber,
@@ -92,7 +98,7 @@ export function CodeStep({
     <>
       <AuthHeading
         title={t("codeTitle")}
-        subtitle={t.rich("codeSent", {
+        subtitle={t.rich(via === "email" ? "codeSentEmail" : "codeSent", {
           phone: phoneLabel,
           phoneNumber: (chunks) => (
             <bdi dir="ltr" className="font-semibold">
@@ -126,7 +132,7 @@ export function CodeStep({
             disabled={loading || verified}
             className="h-auto px-2 py-1 text-[13px] text-brand"
           >
-            {t("changeNumber")}
+            {changeLabel ?? t("changeNumber")}
           </Button>
         </div>
 

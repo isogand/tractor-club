@@ -8,6 +8,8 @@ export interface AddressInput {
   city: string;
   address: string;
   postalCode: string;
+  lat?: number | null;
+  lng?: number | null;
 }
 
 export type AddressErrors = Partial<
@@ -62,9 +64,15 @@ export function validateAddress(
   if (!postalCode) errors.postalCode = "required";
   else if (!/^\d{10}$/.test(postalCode)) errors.postalCode = "invalid";
 
+  // optional pin on the map; roughly inside Iran
+  const lat = Number(input.lat);
+  const lng = Number(input.lng);
+  const pin = input.lat === null || input.lat === undefined || input.lat === "" ? null : { lat, lng };
+  if (pin && !(pin.lat >= 24 && pin.lat <= 40 && pin.lng >= 43 && pin.lng <= 64)) errors.address = "invalid";
+
   if (Object.keys(errors).length > 0) return { ok: false, errors };
   return {
     ok: true,
-    data: { recipient, phone, province, city, address, postalCode },
+    data: { recipient, phone, province, city, address, postalCode, lat: pin?.lat ?? null, lng: pin?.lng ?? null },
   };
 }

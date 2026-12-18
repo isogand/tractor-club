@@ -8,6 +8,7 @@ import { db } from "@/src/lib/db";
 import { parseNotifications } from "@/src/lib/profile/validate";
 import { getSession } from "@/src/lib/session";
 import { ProfileView } from "@/src/components/profile/profile-view";
+import { fanLevel, recentPoints } from "@/src/lib/fan/points";
 import { countOrders, listOrders } from "@/src/lib/shop/orders";
 import type { Locale } from "@/src/types";
 
@@ -50,6 +51,7 @@ export default async function ProfilePage({ params }: Props) {
       notifications={parseNotifications(user.notifyPrefs)}
       orders={orders}
       ordersTotal={ordersTotal}
+      fan={{ info: fanLevel(user.id), recent: recentPoints(user.id, 5) }}
     />
   );
 }

@@ -1,4 +1,5 @@
-import { mockHeadToHead, mockLeagues } from "@/src/mocks/leagues";
+import "server-only";
+import { docMap, listDocs } from "@/src/lib/content/docs";
 import type { HeadToHead, LeagueStandings } from "@/src/types";
 
 /** Newest first, "YYYY-YYYY". The Persian label (۱۴۰۵-۱۴۰۶) is derived from it in the UI. */
@@ -12,11 +13,6 @@ export interface StandingsOverview {
   headToHead: Record<string, HeadToHead>;
 }
 
-/**
- * Mock implementation. The site is a static export, so the page cannot read searchParams on the server:
- * it loads everything once and the client picks league/season from the URL.
- * Replace the body with a fetch(); keep the signature.
- */
 export async function getStandingsOverview(): Promise<StandingsOverview> {
-  return { leagues: mockLeagues, seasons, headToHead: mockHeadToHead };
+  return { leagues: listDocs<LeagueStandings>("leagues"), seasons, headToHead: docMap<HeadToHead>("h2h") };
 }

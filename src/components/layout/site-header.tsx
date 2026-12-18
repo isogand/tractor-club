@@ -12,6 +12,7 @@ import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { academyNav, mainNav, tvNav, videoNav } from "./nav-config";
 import { TopBar } from "./top-bar";
+import { NotificationBell } from "@/src/components/notifications/notification-bell";
 import { CartButton } from "@/src/components/shop/cart-button";
 
 export function SiteHeader() {
@@ -124,6 +125,7 @@ export function SiteHeader() {
             <div className="hidden rounded-full hover:bg-white/10 desktop:grid">
               <CartButton />
             </div>
+            <NotificationBell />
             <Link
               href="/search"
               aria-label={t("search")}

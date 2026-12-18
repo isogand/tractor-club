@@ -14,6 +14,7 @@ import {
 import { Button } from "@/src/components/ui/button";
 import { useRouter } from "@/src/i18n/navigation";
 import { asset } from "@/src/lib/asset";
+import { useSignOut } from "@/src/components/auth/use-sign-out";
 import { authClient } from "@/src/lib/auth-client";
 import { countryCodes, countryLabel } from "@/src/lib/profile/countries";
 import { localizeDigits } from "@/src/lib/profile/jalali";
@@ -245,6 +246,7 @@ export function CompleteProfileForm({ next }: { next?: string | null }) {
   const locale = useLocale();
   const router = useRouter();
   const { refetch } = authClient.useSession();
+  const { signOut: doSignOut } = useSignOut("/login");
 
   const [form, setForm] = useState({
     country: "IR",
@@ -355,17 +357,10 @@ export function CompleteProfileForm({ next }: { next?: string | null }) {
 
   async function switchAccount() {
     if (switchingAccount || loading) return;
-
     setSwitchingAccount(true);
     setFormError(null);
-
-    try {
-      const { error } = await authClient.signOut();
-
-      if (error) throw error;
-
-      router.replace("/login");
-    } catch {
+    const ok = await doSignOut();
+    if (!ok) {
       setFormError(t("errors.generic"));
       setSwitchingAccount(false);
     }

@@ -1,23 +1,23 @@
 "use client";
 
-import { Flame, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Check, Flame, ShoppingBag } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/src/components/ui/button";
-import { useRouter } from "@/src/i18n/navigation";
+import { Link } from "@/src/i18n/navigation";
 import { formatNumber } from "@/src/lib/format";
 import { MAX_QTY, ONE_SIZE } from "@/src/lib/shop/constants";
 import { cn } from "@/src/lib/utils";
 import type { Product } from "@/src/types";
 import { useCart } from "./cart-provider";
 import { QtyStepper } from "./qty-stepper";
+import { SizeGuide } from "./size-guide";
 
 /** Size chips (each with how many are left), quantity and the "add to cart" button. */
 export function AddToCart({ product }: { product: Product }) {
   const t = useTranslations("shop");
   const locale = useLocale();
-  const router = useRouter();
   const { add } = useCart();
 
   const oneSize =
@@ -29,6 +29,7 @@ export function AddToCart({ product }: { product: Product }) {
   );
   const [qty, setQty] = useState(1);
   const [needSize, setNeedSize] = useState(false);
+  const [added, setAdded] = useState(false);
 
   const variant = product.variants.find((item) => item.size === size);
   const max = Math.max(1, Math.min(variant?.stock ?? 1, MAX_QTY));
@@ -38,6 +39,7 @@ export function AddToCart({ product }: { product: Product }) {
     const stock =
       product.variants.find((item) => item.size === next)?.stock ?? 1;
     setSize(next);
+    setAdded(false);
     setNeedSize(false);
     setQty((current) =>
       Math.min(current, Math.max(1, Math.min(stock, MAX_QTY))),
@@ -50,12 +52,8 @@ export function AddToCart({ product }: { product: Product }) {
       return;
     }
     add({ productId: product.id, size, qty });
-    toast.success(t("product.added"), {
-      action: {
-        label: t("product.viewCart"),
-        onClick: () => router.push("/cart"),
-      },
-    });
+    setAdded(true);
+    toast.success(t("product.added"));
   }
 
   return (
@@ -68,6 +66,9 @@ export function AddToCart({ product }: { product: Product }) {
               {t("product.stockEach")}
             </span>
           </legend>
+          <div className="-mt-1 mb-3">
+            <SizeGuide current={size} />
+          </div>
           <div className="flex flex-wrap gap-2">
             {product.variants.map((item) => {
               const out = item.stock === 0;
@@ -136,15 +137,37 @@ export function AddToCart({ product }: { product: Product }) {
         </div>
       )}
 
-      <Button
-        size="lg"
-        onClick={submit}
-        disabled={soldOut}
-        className="h-14 w-full rounded-xl text-base"
-      >
-        <ShoppingBag aria-hidden />
-        {soldOut ? t("product.soldOutButton") : t("product.addToCart")}
-      </Button>
+      {added ? (
+        <div className="space-y-3" role="status">
+          <p className="flex items-center gap-2 rounded-xl bg-emerald-500/10 px-4 py-3 text-sm font-bold text-emerald-500">
+            <Check className="size-5" aria-hidden />
+            {t("product.added")}
+          </p>
+          <Button asChild size="lg" className="h-14 w-full rounded-xl text-base">
+            <Link href="/cart">
+              {t("product.goToCart")}
+              <ArrowLeft className="ltr:rotate-180" aria-hidden />
+            </Link>
+          </Button>
+          <button
+            type="button"
+            onClick={() => setAdded(false)}
+            className="h-10 w-full rounded-xl text-sm font-bold text-muted-foreground hover:bg-muted hover:text-foreground"
+          >
+            {t("product.addMore")}
+          </button>
+        </div>
+      ) : (
+        <Button
+          size="lg"
+          onClick={submit}
+          disabled={soldOut}
+          className="h-14 w-full rounded-xl text-base"
+        >
+          <ShoppingBag aria-hidden />
+          {soldOut ? t("product.soldOutButton") : t("product.addToCart")}
+        </Button>
+      )}
     </div>
   );
 }

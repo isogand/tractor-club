@@ -152,9 +152,10 @@ export const recordView = db.transaction(
     const seen = db
       .prepare(
         `SELECT 1 FROM shop_views
-         WHERE productId = ? AND viewedAt > ? AND (visitorId = ? OR (? IS NOT NULL AND userId = ?))`,
+         WHERE productId = ? AND viewedAt > ?
+           AND (CASE WHEN ? IS NULL THEN userId IS NULL AND visitorId = ? ELSE userId = ? END)`,
       )
-      .get(input.productId, since, input.visitorId, input.userId, input.userId);
+      .get(input.productId, since, input.userId, input.visitorId, input.userId);
     if (seen) return;
 
     db.prepare(
@@ -176,29 +177,35 @@ export const recordView = db.transaction(
   },
 );
 
-/** Ids of the products this person opened, latest first, each once. */
+/**
+ * Ids of the products this person opened, latest first, each once.
+ *  - signed in: what THIS ACCOUNT opened (on any browser);
+ *  - signed out: only what this browser opened while it was signed out.
+ * A view recorded while signed in is never shown to a signed-out browser, even though it carries
+ * the same visitor cookie - that was the "I logged out and still saw my last product" bug.
+ */
 export function recentProductIds(input: {
   userId: string | null;
   visitorId: string | null;
   excludeId?: number;
   limit?: number;
 }): number[] {
-  if (!input.userId && !input.visitorId) return [];
+  const where = input.userId
+    ? `v.userId = ?`
+    : input.visitorId
+      ? `v.userId IS NULL AND v.visitorId = ?`
+      : null;
+  if (!where) return [];
+
   return (
     db
       .prepare(
         `SELECT v.productId FROM shop_views v
          JOIN shop_products p ON p.id = v.productId AND p.active = 1
-         WHERE (v.visitorId = ? OR (? IS NOT NULL AND v.userId = ?)) AND v.productId != ?
+         WHERE ${where} AND v.productId != ?
          GROUP BY v.productId ORDER BY MAX(v.viewedAt) DESC LIMIT ?`,
       )
-      .all(
-        input.visitorId ?? "",
-        input.userId,
-        input.userId,
-        input.excludeId ?? 0,
-        input.limit ?? 8,
-      ) as {
+      .all(input.userId ?? input.visitorId, input.excludeId ?? 0, input.limit ?? 8) as {
       productId: number;
     }[]
   ).map((row) => row.productId);

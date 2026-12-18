@@ -1,14 +1,17 @@
 "use client";
 
-import { LogOut, User } from "lucide-react";
+import { Bell, Headset, LogOut, MapPin, Package, User, UserCog } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { authClient } from "@/src/lib/auth-client";
+import { useAuthUser } from "@/src/components/auth/auth-provider";
+import { useSignOut } from "@/src/components/auth/use-sign-out";
 import { Button, type ButtonProps } from "@/src/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/src/components/ui/dropdown-menu";
@@ -16,32 +19,24 @@ import { Link } from "@/src/i18n/navigation";
 
 type Props = Pick<ButtonProps, "variant" | "size" | "className">;
 
-export function LoginButton({
-  variant = "outline",
-  size = "md",
-  className,
-}: Props) {
+export function LoginButton({ variant = "outline", size = "md", className }: Props) {
   const t = useTranslations("auth");
-  const { data: session, isPending } = authClient.useSession();
-
-  if (isPending) {
-    return (
-      <Button
-        variant={variant}
-        size={size}
-        className={className}
-        disabled
-        aria-label="Loading session"
-      >
-        <span className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-      </Button>
-    );
-  }
-
-  const user = session?.user;
+  const tn = useTranslations("account.nav");
+  const user = useAuthUser();
+  const { signOut } = useSignOut("/");
 
   if (user?.profileCompletedAt) {
     const initials = [...(user.firstName ?? "")][0] ?? "";
+    const fullName = [user.firstName, user.lastName].filter(Boolean).join(" ");
+
+    const links = [
+      { href: "/profile", label: t("profile"), icon: User },
+      { href: "/profile/orders", label: tn("orders"), icon: Package },
+      { href: "/profile/addresses", label: tn("addresses"), icon: MapPin },
+      { href: "/profile/notifications", label: tn("notifications"), icon: Bell },
+      { href: "/profile/support", label: tn("support"), icon: Headset },
+      { href: "/profile/account", label: tn("account"), icon: UserCog },
+    ] as const;
 
     return (
       <DropdownMenu>
@@ -54,22 +49,24 @@ export function LoginButton({
           </span>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end" side="bottom">
-          <DropdownMenuItem>
-            <Link href="/profile" className="flex w-full items-center gap-2">
-              <User className="size-4" />
-              <span>{t("profile")}</span>
-            </Link>
-          </DropdownMenuItem>
+        <DropdownMenuContent align="end" side="bottom" className="w-60">
+          {fullName && (
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="truncate text-sm font-bold text-foreground">{fullName}</DropdownMenuLabel>
+            </DropdownMenuGroup>
+          )}
+          {links.map(({ href, label, icon: Icon }) => (
+            <DropdownMenuItem key={href}>
+              <Link href={href} className="flex w-full items-center gap-2">
+                <Icon className="size-4" />
+                <span>{label}</span>
+              </Link>
+            </DropdownMenuItem>
+          ))}
 
           <DropdownMenuSeparator />
 
-          <DropdownMenuItem
-            variant="destructive"
-            onClick={async () => {
-              await authClient.signOut();
-            }}
-          >
+          <DropdownMenuItem variant="destructive" onClick={() => void signOut()}>
             <LogOut className="size-4" />
             <span>{t("logout")}</span>
           </DropdownMenuItem>
@@ -80,7 +77,7 @@ export function LoginButton({
 
   return (
     <Button asChild variant={variant} size={size} className={className}>
-      <Link href="/login">
+      <Link href={user ? "/complete-profile" : "/login"}>
         <User aria-hidden />
         <span className="tablet:hidden">{t("login")}</span>
         <span className="hidden tablet:inline">{t("loginRegister")}</span>

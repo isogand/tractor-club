@@ -8,16 +8,7 @@ import { PlayerGrid } from "@/src/components/team/player-grid";
 import { SquadSelect } from "@/src/components/team/squad-select";
 import { routing } from "@/src/i18n/routing";
 import { getSquad, squadSlugs } from "@/src/lib/api/squads";
-import { mockSquads } from "@/src/mocks/squads";
 
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) =>
-    Object.keys(mockSquads).map((squad) => ({
-      locale,
-      squad,
-    })),
-  );
-}
 const BASE_PATH = "/team-players";
 
 type Props = { params: Promise<{ locale: string; squad: string }> };

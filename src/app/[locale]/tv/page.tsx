@@ -8,7 +8,7 @@ import { TvSponsors } from "@/src/components/tv/tv-sponsors";
 import { routing } from "@/src/i18n/routing";
 import { getResultMatches, getUpcomingMatches } from "@/src/lib/api/matches";
 import { getSession } from "@/src/lib/session";
-import { mockSponsors } from "@/src/mocks/sponsors";
+import { getSponsors } from "@/src/lib/api/home";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -25,13 +25,14 @@ export default async function TvPage({ params }: Props) {
   setRequestLocale(locale);
 
   const session = await getSession();
+  const sponsors = await getSponsors();
   const signedIn = Boolean(session?.user.profileCompletedAt);
 
   if (!signedIn) {
     return (
       <div className="page-container space-y-16 py-8">
         <TvHero guest />
-        <TvSponsors sponsors={mockSponsors} />
+        <TvSponsors sponsors={sponsors} />
       </div>
     );
   }
@@ -75,7 +76,7 @@ export default async function TvPage({ params }: Props) {
         </div>
       </section>
 
-      <TvSponsors sponsors={mockSponsors} />
+      <TvSponsors sponsors={sponsors} />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -12,7 +12,8 @@ import { CategoryTabs } from "@/src/components/shared/category-tabs";
 import { FilterBar } from "@/src/components/shared/filter-bar";
 import { SortSelect } from "@/src/components/ui/sort-select";
 import { Link } from "@/src/i18n/navigation";
-import { getNews, type NewsSort, type NewsResult } from "@/src/lib/api/news";
+import { useNews, type NewsSort } from "@/src/lib/queries/news";
+import { Skeleton } from "@/src/components/ui/skeleton";
 import type { Category } from "@/src/types";
 
 const PAGE_SIZE = 9;
@@ -51,52 +52,10 @@ function NewsContentInner() {
       ? Math.min(Math.floor(requested), MAX_LIMIT)
       : PAGE_SIZE;
 
-  const [result, setResult] = useState<NewsResult>({
-    items: [],
-    total: 0,
-  });
-
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function fetchNews() {
-      try {
-        setLoading(true);
-        setError(false);
-
-        const data = await getNews({
-          locale,
-          category,
-          sort,
-          q,
-          from,
-          to,
-          limit,
-        });
-
-        if (!cancelled) {
-          setResult(data);
-        }
-      } catch {
-        if (!cancelled) {
-          setError(true);
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      }
-    }
-
-    fetchNews();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [locale, category, sort, q, from, to, limit]);
+  const { data, isPending, isError, isFetching } = useNews({ locale, category, sort, q, from, to, limit });
+  const loading = isPending;
+  const error = isError;
+  const result = data ?? { items: [], total: 0 };
 
   const more = new URLSearchParams();
 
@@ -145,7 +104,15 @@ function NewsContentInner() {
         className="page-container py-8 tablet:pb-24"
       >
         {loading ? (
-          <p className="py-24 text-center text-muted-foreground">Loading...</p>
+          <ul className="grid gap-x-4 gap-y-14 tablet:grid-cols-2 desktop:grid-cols-3" aria-busy>
+            {Array.from({ length: 6 }, (_, i) => (
+              <li key={i} className="space-y-3">
+                <Skeleton className="aspect-[16/10] w-full rounded-xl" />
+                <Skeleton className="h-5 w-3/4" />
+                <Skeleton className="h-4 w-full" />
+              </li>
+            ))}
+          </ul>
         ) : error ? (
           <p className="py-24 text-center text-muted-foreground">
             {t("empty")}
@@ -155,7 +122,7 @@ function NewsContentInner() {
             {t("empty")}
           </p>
         ) : (
-          <ul className="grid gap-x-4 gap-y-14 tablet:grid-cols-2 desktop:grid-cols-3">
+          <ul className={`grid gap-x-4 gap-y-14 transition-opacity tablet:grid-cols-2 desktop:grid-cols-3 ${isFetching ? "opacity-60" : ""}`}>
             {items.map((news, index) => (
               <li key={news.id}>
                 <NewsListCard news={news} priority={index < 3} />

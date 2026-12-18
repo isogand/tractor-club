@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
-import { events } from "@/src/mocks/timelineEvent";
+import type { TimelineEvent } from "@/src/lib/api/home";
 
-export function ClubTimeline() {
+export function ClubTimeline({ events }: { events: TimelineEvent[] }) {
   const locale = useLocale();
   const isRTL = locale === "fa";
 

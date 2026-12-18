@@ -1,12 +1,17 @@
 import { randomInt } from "node:crypto";
 import { asset } from "@/src/lib/asset";
 import type { CartItem, Locale, Order, OrderStatus } from "@/src/types";
+import { notify } from "@/src/lib/account/notifications";
+import { awardForOrder } from "@/src/lib/fan/points";
+import "@/src/lib/account/schema"; // adds the discount / delivery columns
 import { shippingFor } from "./constants";
+import { deliveryDays, slotById, type PaymentMethod } from "./delivery";
+import { checkDiscount, useDiscountCode } from "./discount";
 import { shopDb as db } from "./schema";
 
 export class ShopError extends Error {
   constructor(
-    public code: "invalid_item" | "out_of_stock" | "invalid_address",
+    public code: "invalid_item" | "out_of_stock" | "invalid_address" | "invalid_delivery" | "invalid_discount",
     public detail?: string,
   ) {
     super(code);
@@ -51,6 +56,12 @@ interface CreateOrderInput {
   items: CartItem[];
   /** One of the user's saved addresses */
   addressId: number;
+  /** YYYY-MM-DD, one of deliveryDays() */
+  deliveryDate: string;
+  /** "9-17" | "17-23" */
+  deliverySlot: string;
+  paymentMethod: PaymentMethod;
+  discountCode?: string | null;
 }
 
 /**
@@ -59,12 +70,12 @@ interface CreateOrderInput {
  * addresses (copied into the order, so editing it later never changes an old order).
  */
 export const createOrder = db.transaction(
-  ({ userId, locale, items, addressId }: CreateOrderInput) => {
+  ({ userId, locale, items, addressId, deliveryDate, deliverySlot, paymentMethod, discountCode }: CreateOrderInput) => {
     releaseExpiredOrders();
 
     const address = db
       .prepare(
-        `SELECT recipient, phone, province, city, address, postalCode FROM shop_addresses WHERE id = ? AND userId = ?`,
+        `SELECT recipient, phone, province, city, address, postalCode, lat, lng FROM shop_addresses WHERE id = ? AND userId = ?`,
       )
       .get(addressId, userId) as
       | {
@@ -74,6 +85,8 @@ export const createOrder = db.transaction(
           city: string;
           address: string;
           postalCode: string;
+          lat: number | null;
+          lng: number | null;
         }
       | undefined;
     if (!address) throw new ShopError("invalid_address");
@@ -110,8 +123,22 @@ export const createOrder = db.transaction(
       return { ...item, row };
     });
 
-    const shipping = shippingFor(subtotal);
-    const total = subtotal + shipping;
+    // delivery: a real day (not Friday, within the next week) and a real window
+    const slot = slotById(deliverySlot);
+    if (!slot || !deliveryDays().includes(deliveryDate)) throw new ShopError("invalid_delivery");
+    const shipping = shippingFor(subtotal) + slot.fee;
+
+    // discount: priced again here, the number from the browser is never trusted
+    let discount = 0;
+    let appliedCode: string | null = null;
+    if (discountCode) {
+      const checked = checkDiscount(discountCode, subtotal);
+      if (!checked.ok) throw new ShopError("invalid_discount", checked.reason);
+      discount = checked.discount;
+      appliedCode = checked.code;
+      useDiscountCode(checked.code);
+    }
+    const total = subtotal - discount + shipping;
 
     let number = "";
     for (let attempt = 0; attempt < 10; attempt++) {
@@ -130,8 +157,8 @@ export const createOrder = db.transaction(
       .prepare(
         `INSERT INTO shop_orders
            (number, userId, addressId, status, locale, subtotal, shipping, total, recipient, phone, province, city,
-            address, postalCode, createdAt, updatedAt)
-         VALUES (?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            address, postalCode, createdAt, updatedAt, lat, lng, discountCode, discount, deliveryDate, deliverySlot, paymentMethod)
+         VALUES (?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .run(
         number,
@@ -149,6 +176,13 @@ export const createOrder = db.transaction(
         address.postalCode,
         createdAt,
         createdAt,
+        address.lat,
+        address.lng,
+        appliedCode,
+        discount,
+        deliveryDate,
+        deliverySlot,
+        paymentMethod,
       );
 
     const insertItem = db.prepare(
@@ -226,8 +260,30 @@ export const markPaid = db.transaction(
     db.prepare(
       `UPDATE shop_orders SET status = 'paid', paidAt = ?, refId = ?, cardPan = ?, updatedAt = ? WHERE id = ?`,
     ).run(at, refId, cardPan, at, orderId);
+    notifyOrder(orderId, "paid");
+    awardForOrder(orderId);
   },
 );
+
+/** Pay on delivery: nothing to verify, the order goes straight to "processing". */
+export const markCod = db.transaction((orderId: number) => {
+  const at = now();
+  db.prepare(`UPDATE shop_orders SET status = 'processing', updatedAt = ? WHERE id = ? AND status = 'pending'`).run(at, orderId);
+  notifyOrder(orderId, "placed");
+});
+
+/** One message in the person's inbox for the main steps of an order. */
+export function notifyOrder(orderId: number, event: "paid" | "placed" | "shipped" | "delivered") {
+  const o = db.prepare(`SELECT userId, number FROM shop_orders WHERE id = ?`).get(orderId) as { userId: string; number: string } | undefined;
+  if (!o) return;
+  const text = {
+    paid: { fa: `پرداخت سفارش ${o.number} با موفقیت انجام شد`, en: `Payment for order ${o.number} succeeded` },
+    placed: { fa: `سفارش ${o.number} ثبت شد`, en: `Order ${o.number} was placed` },
+    shipped: { fa: `سفارش ${o.number} ارسال شد`, en: `Order ${o.number} is on its way` },
+    delivered: { fa: `سفارش ${o.number} تحویل داده شد`, en: `Order ${o.number} was delivered` },
+  }[event];
+  notify(o.userId, { type: "order", title: text, href: `/shop/orders/${o.number}`, action: { fa: "مشاهده سفارش", en: "View order" } });
+}
 
 export function findOrderByAuthority(authority: string) {
   return db
@@ -254,6 +310,8 @@ interface OrderRow {
   status: OrderStatus;
   subtotal: number;
   shipping: number;
+  discount: number;
+  discountCode: string | null;
   total: number;
   recipient: string;
   phone: string;
@@ -263,12 +321,15 @@ interface OrderRow {
   postalCode: string;
   refId: string | null;
   trackingCode: string | null;
+  deliveryDate: string | null;
+  deliverySlot: string | null;
+  paymentMethod: "online" | "cod" | null;
   createdAt: string;
   paidAt: string | null;
 }
 
-const ORDER_COLUMNS = `id, number, status, subtotal, shipping, total, recipient, phone, province, city,
-  address, postalCode, refId, trackingCode, createdAt, paidAt`;
+const ORDER_COLUMNS = `id, number, status, subtotal, shipping, discount, discountCode, total, recipient, phone, province, city,
+  address, postalCode, refId, trackingCode, deliveryDate, deliverySlot, paymentMethod, createdAt, paidAt`;
 
 function withItems(rows: OrderRow[], locale: Locale): Order[] {
   return rows.map(({ id, ...row }) => {

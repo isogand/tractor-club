@@ -57,12 +57,12 @@
   color-scheme: dark;
 }
 
-/* next/font injects --font-inter and --font-vazirmatn on <html>; the first family wins per language. */
+/* next/font injects --font-inter and --font-estedad on <html>; the first family wins per language. */
 :root {
-  --font-sans: var(--font-inter), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-estedad), ui-sans-serif, system-ui, sans-serif;
 }
 :root:lang(fa) {
-  --font-sans: var(--font-vazirmatn), var(--font-inter), Tahoma, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-estedad), var(--font-inter), Tahoma, ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Header height, used by the hero (-mt), sticky tabs and anchor scrolling */

@@ -1,4 +1,4 @@
-import { BadgeCheck, Eye, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { BadgeCheck, Eye, HeartHandshake, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -18,7 +18,7 @@ import { Link } from "@/src/i18n/navigation";
 import { routing } from "@/src/i18n/routing";
 import { formatNumber } from "@/src/lib/format";
 import { getSession } from "@/src/lib/session";
-import { FREE_SHIPPING_FROM, formatToman } from "@/src/lib/shop/constants";
+import { ACADEMY_SHARE_PERCENT, FREE_SHIPPING_FROM, formatToman } from "@/src/lib/shop/constants";
 import {
   getMyReview,
   getRatingSummary,
@@ -218,6 +218,15 @@ export default async function ProductPage({ params }: Props) {
                 />
                 {t("product.perkSecure")}
               </li>
+              {ACADEMY_SHARE_PERCENT > 0 && (
+                <li className="flex items-center gap-3">
+                  <HeartHandshake
+                    className="size-5 shrink-0 text-brand-text"
+                    aria-hidden
+                  />
+                  {t("product.perkAcademy", { percent: n(ACADEMY_SHARE_PERCENT) })}
+                </li>
+              )}
             </ul>
           </aside>
         </div>

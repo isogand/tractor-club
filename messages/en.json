@@ -81,7 +81,8 @@
       "invalidPhone": "The mobile number is not valid",
       "wrongCode": "The code is not correct",
       "generic": "Something went wrong. Please try again.",
-      "google": "Google sign-in is not available yet"
+      "google": "Google sign-in is not available yet",
+      "invalidEmail": "Enter a valid email"
     },
     "login": "login",
     "chatTitle": "Tractor Club online support",
@@ -100,9 +101,18 @@
     "sending": "sending ...",
     "signingOut": "Signing out...",
     "profileLink": "Profile",
-    "profile": "profile"
+    "profile": "profile",
+    "subtitleEmail": "Enter your email to sign in or register; we will send you a code.",
+    "methodLabel": "Sign-in method",
+    "methodPhone": "SMS",
+    "methodEmail": "Email",
+    "emailLabel": "Email",
+    "codeSentEmail": "We sent a code to <phoneNumber>{phone}</phoneNumber>",
+    "changeEmail": "Change email"
   },
-  "ticker": { "label": "Latest news" },
+  "ticker": {
+    "label": "Latest news"
+  },
   "widget": {
     "label": "Next match",
     "close": "Close",
@@ -125,12 +135,50 @@
     "comingSoon": "Coming soon",
     "watchLive": "Watch live",
     "empty": "No matches to show.",
-    "scoreLabel": "Score: Tractor {club}, {opponent} for the opponent"
+    "scoreLabel": "Score: Tractor {club}, {opponent} for the opponent",
+    "calendar": {
+      "label": "Add this match to your calendar",
+      "add": "Add to calendar",
+      "google": "Google Calendar",
+      "ics": "Calendar file (Apple, Outlook ...)",
+      "alarm": "Match reminder"
+    },
+    "predict": {
+      "title": "Predict the score",
+      "hint": "You can change your mind until kick-off",
+      "guest": "Sign in to predict the score and earn points",
+      "login": "Sign in to predict",
+      "save": "Save prediction",
+      "update": "Save change",
+      "saved": "Prediction saved",
+      "savedToast": "Your prediction is saved",
+      "locked": "Predictions are closed",
+      "yourPick": "Your pick",
+      "earned": "You earned {points} points",
+      "noPoints": "No points this time",
+      "crowd": "{count} fans have predicted",
+      "win": "Tractor win",
+      "draw": "Draw",
+      "loss": "Tractor loss",
+      "inc": "One more goal for {team}",
+      "dec": "One less goal for {team}",
+      "failed": "Could not save, please try again",
+      "closed": "The match has started, no more changes",
+      "leaderboard": "Fans leaderboard"
+    }
   },
   "form": {
     "label": "Recent results",
-    "short": { "W": "W", "D": "D", "L": "L" },
-    "long": { "W": "Win", "D": "Draw", "L": "Loss" }
+    "short": {
+      "W": "W",
+      "D": "D",
+      "L": "L"
+    },
+    "long": {
+      "W": "Win",
+      "D": "Draw",
+      "L": "Loss"
+    }
   },
   "table": {
     "caption": "League table",
@@ -177,7 +225,11 @@
     "filterLabel": "News categories",
     "all": "All",
     "sortLabel": "Sort",
-    "sort": { "newest": "Newest", "oldest": "Oldest", "views": "Most viewed" },
+    "sort": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "views": "Most viewed"
+    },
     "showMore": "Show more",
     "empty": "No news found."
   },
@@ -288,7 +340,8 @@
     "tabs": {
       "upcoming": "Upcoming matches",
       "results": "Results",
-      "tables": "League table"
+      "tables": "League table",
+      "predictions": "Predictions"
     },
     "tableHint": "To see the head-to-head matches against Tractor, select a team",
     "matchInfo": "Match info",
@@ -412,7 +465,15 @@
     "next": "Next month",
     "confirm": "Confirm",
     "cancel": "Cancel",
-    "weekdays": ["Sa", "Su", "Mo", "Tu", "We", "Th", "Fr"]
+    "weekdays": [
+      "Sa",
+      "Su",
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr"
+    ]
   },
   "tv": {
     "title": "Live TV",
@@ -580,7 +641,10 @@
       "allFeatures": "See all features",
       "description": "Description",
       "reviews": "Customer reviews",
-      "sections": "Page sections"
+      "sections": "Page sections",
+      "goToCart": "View cart & continue",
+      "addMore": "Add more",
+      "perkAcademy": "{percent}% of every sale supports the club academy"
     },
     "reviews": {
       "count": "{count} reviews",
@@ -625,13 +689,15 @@
       "checkout": "Continue to checkout",
       "fixUnavailable": "Fix or remove the unavailable items first.",
       "loginToContinue": "Log in and continue",
-      "loginHint": "Your cart stays. After logging in you come back to this step."
+      "loginHint": "Your cart stays. After logging in you come back to this step.",
+      "pieces": "{count} items",
+      "viewCart": "View full cart"
     },
     "steps": {
       "label": "Checkout steps",
       "cart": "Cart",
-      "address": "Address and payment",
-      "payment": "Done"
+      "address": "Address & delivery",
+      "payment": "Payment"
     },
     "checkout": {
       "title": "Checkout",
@@ -656,8 +722,41 @@
         "unavailable": "Online payment is not available yet.",
         "paymentFailed": "Could not connect to the gateway. Please try again.",
         "generic": "Something went wrong. Please try again.",
-        "noAddress": "Choose a delivery address."
-      }
+        "noAddress": "Choose a delivery address.",
+        "invalidDelivery": "That delivery time is not valid; choose again."
+      },
+      "shippingTitle": "Address & delivery",
+      "paymentTitle": "Payment",
+      "itemsPrice": "Items ({count})",
+      "discountCode": "Discount code",
+      "payable": "To pay",
+      "youSave": "You save:",
+      "continue": "Continue to payment",
+      "needDelivery": "Choose an address, a day and a time window.",
+      "method": "Payment method",
+      "methods": {
+        "online": {
+          "title": "Pay online",
+          "text": "With any Iranian bank card (Shetab)"
+        },
+        "cod": {
+          "title": "Pay on delivery",
+          "text": "Pay by card machine or cash when it arrives"
+        }
+      },
+      "discountPlaceholder": "Enter your discount code",
+      "apply": "Apply",
+      "removeDiscount": "Remove discount code",
+      "discountReasons": {
+        "invalid": "This discount code is not valid",
+        "expired": "This code has expired",
+        "used_up": "This code has been used up",
+        "min_subtotal": "The minimum order for this code is not reached"
+      },
+      "orderSummary": "Order summary",
+      "change": "Change",
+      "deliveryOn": "Delivery {date}, {slot}",
+      "placeOrder": "Place order"
     },
     "addresses": {
       "title": "My addresses",
@@ -723,6 +822,338 @@
       "amount": "Amount",
       "success": "Successful payment",
       "fail": "Cancel or failed payment"
+    },
+    "map": {
+      "title": "Location on the map",
+      "label": "Map to choose a location",
+      "search": "Search a place, street or area…",
+      "locate": "My location",
+      "hint": "Move the map so the pin sits on the delivery spot.",
+      "notFound": "Place not found",
+      "searchFailed": "Search failed",
+      "noGeolocation": "Your browser cannot find your location",
+      "locateDenied": "Location permission was denied",
+      "plaque": "No.",
+      "unit": "Unit",
+      "streetPlaceholder": "Area, street, alley",
+      "geo": {
+        "loading": "Getting the address from the map…",
+        "filled": "Address filled from the map; please complete the alley, number and unit.",
+        "unknown": "No address found for this spot; type it in.",
+        "failed": "Could not get the address automatically; type it in."
+      }
+    },
+    "delivery": {
+      "title": "Delivery time",
+      "hint": "Pick a day and a time window (no delivery on Fridays).",
+      "day": "Delivery day",
+      "time": "Time window",
+      "free": "Free",
+      "slot": {
+        "9-17": "9:00 – 17:00",
+        "17-23": "17:00 – 23:00"
+      }
+    },
+    "order": {
+      "deliveryTime": "Delivery time",
+      "discount": "Discount",
+      "payMethod": "Payment method",
+      "cod": "Pay on delivery",
+      "online": "Paid online"
+    },
+    "sizeGuide": {
+      "open": "Size guide",
+      "title": "Size guide",
+      "how": "The table shows the measurements of the shirt itself, in centimetres.",
+      "size": "Size",
+      "chest": "Chest width",
+      "length": "Length",
+      "note": "For the best fit, lay a shirt that fits you well flat and compare it with the table. Between two sizes? Take the larger one."
+    }
+  },
+  "errors": {
+    "notFoundBadge": "Error 404 • Page not found",
+    "notFoundTitle": "This page went out of play!",
+    "notFoundText": "The page you are looking for does not exist or has moved. Try the search or jump to one of the sections below.",
+    "searchPlaceholder": "Search news, videos, players and the shop…",
+    "search": "Search",
+    "home": "Home",
+    "news": "News",
+    "shop": "Shop",
+    "matches": "Match centre",
+    "popular": "Popular sections",
+    "errorBadge": "Server error",
+    "errorTitle": "Something went wrong",
+    "errorText": "An unexpected error happened. Try once more; if it keeps happening, let support know.",
+    "retry": "Try again",
+    "support": "Contact support",
+    "reference": "Error code",
+    "loading": "Loading…"
+  },
+  "account": {
+    "nav": {
+      "label": "Account sections",
+      "overview": "Profile",
+      "orders": "Orders",
+      "addresses": "Addresses",
+      "notifications": "Messages",
+      "support": "Support",
+      "account": "Account details",
+      "rewards": "Rewards"
+    },
+    "notifications": {
+      "title": "Messages",
+      "bellLabel": "Messages",
+      "bellLabelUnread": "{count} unread messages",
+      "close": "Close",
+      "markAll": "Mark all as read",
+      "seeAll": "See all messages",
+      "unreadCount": "{count} unread",
+      "allRead": "You are all caught up",
+      "empty": "No messages yet",
+      "loadFailed": "Could not load messages",
+      "retry": "Try again",
+      "more": "Show more",
+      "delete": "Delete message",
+      "tabs": {
+        "all": "All",
+        "order": "Orders",
+        "support": "Support",
+        "content": "News & media",
+        "match": "Matches & points",
+        "promo": "Offers & notices"
+      }
+    },
+    "support": {
+      "title": "Support",
+      "subtitle": "Every conversation you had with support",
+      "new": "New request",
+      "empty": "You have not talked to support yet.",
+      "loadFailed": "Could not load",
+      "retry": "Try again",
+      "back": "Back to history",
+      "newReply": "New reply",
+      "status": {
+        "open": "Waiting for reply",
+        "answered": "Answered",
+        "closed": "Closed"
+      },
+      "categories": {
+        "general": "General",
+        "account": "Account & login",
+        "order": "Orders & delivery",
+        "payment": "Payment",
+        "ticket": "Tickets",
+        "other": "Other"
+      },
+      "category": "Topic",
+      "subject": "Subject (optional)",
+      "placeholder": "Write your message…",
+      "send": "Send",
+      "sendFailed": "Could not send; try again",
+      "contact": "Phone or email we can answer to",
+      "guestSent": "Your message was received. Reference: {code}. We will answer through the contact you wrote.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "save": "Save",
+      "edited": "Message edited",
+      "editedTag": "edited",
+      "deleted": "This message was deleted",
+      "agent": "Tractor support",
+      "cannot": {
+        "too_old": "You can only change a message within 24 hours of sending it.",
+        "answered": "This message can no longer be changed after support has replied."
+      },
+      "closeTicket": "Close this conversation",
+      "closedNote": "This conversation is closed. Open a new request to continue.",
+      "chatTitle": "Chat with support",
+      "history": "Support history",
+      "loginHint": "Sign in to chat with support and see your history, or leave a message if you cannot sign in."
+    },
+    "form": {
+      "title": "Account details",
+      "subtitle": "The more you tell us, the more personal your experience.",
+      "completeness": "Profile completeness",
+      "personal": "Personal details",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "phone": "Mobile number",
+      "phoneHint": "The sign-in number cannot be changed.",
+      "shirtSize": "Shirt size",
+      "choose": "Choose",
+      "bio": "About me",
+      "bioHint": "Up to 280 characters",
+      "emailTitle": "Email",
+      "emailHint": "With a verified email you can also sign in with an email code.",
+      "verified": "Verified",
+      "addEmail": "Add email",
+      "changeEmail": "Change email",
+      "code": "Verification code",
+      "confirm": "Confirm",
+      "back": "Back",
+      "emailInvalid": "Enter a valid email",
+      "emailTaken": "This email belongs to another account",
+      "codeWrong": "Wrong or expired code",
+      "emailSaved": "Email saved",
+      "aboutYou": "About you",
+      "province": "Province",
+      "city": "City",
+      "job": "Job",
+      "education": "Education",
+      "fanTitle": "Fandom",
+      "favoritePlayer": "Favourite player",
+      "supporterSince": "Supporter since",
+      "yearHint": "A year, e.g. 2010",
+      "interests": "What are you into?",
+      "interestOptions": {
+        "matches": "Matches",
+        "transfers": "Transfers",
+        "history": "Club history",
+        "academy": "Academy",
+        "women": "Women's team",
+        "shop": "Shop",
+        "tickets": "Tickets",
+        "tv": "Live TV"
+      },
+      "save": "Save changes",
+      "saved": "Changes saved",
+      "saveFailed": "Could not save; check the fields",
+      "invalid": "Invalid value",
+      "loadFailed": "Could not load"
+    }
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search news, videos, players and the shop…",
+    "button": "Search",
+    "hint": "Type at least 2 characters.",
+    "noResults": "No results for “{q}”",
+    "noResultsHint": "Check the spelling or try a shorter phrase.",
+    "found": "{count} results for “{q}”",
+    "toman": "Toman",
+    "groups": {
+      "news": "News",
+      "videos": "Videos",
+      "galleries": "Galleries",
+      "players": "Players",
+      "products": "Shop",
+      "toman": "Toman"
+    },
+    "popular": "Popular searches",
+    "suggestions": "Suggestions",
+    "voice": "Search by voice",
+    "stopVoice": "Stop voice search",
+    "listening": "Listening…"
+  },
+  "predictions": {
+    "title": "Prediction League",
+    "subtitle": "Call the score before every match, earn points and climb the fans table.",
+    "week": "This week",
+    "all": "All season",
+    "rangeLabel": "Leaderboard range",
+    "rank": "Rank",
+    "fan": "Fan",
+    "points": "Points",
+    "exact": "Exact scores",
+    "played": "Played",
+    "empty": "Nobody has scored yet. Be the first!",
+    "emptyCta": "Predict the matches",
+    "you": "You",
+    "yourRank": "Your rank",
+    "notRanked": "You have no points yet. Predict a match!",
+    "howTitle": "How do I earn points?",
+    "howExact": "Exact score: {points} points",
+    "howOutcome": "Right winner or draw: {points} points",
+    "howPlaced": "Just for playing: {points} points",
+    "loadFailed": "Could not load the table",
+    "retry": "Try again",
+    "total": "{count} fans on the table"
+  },
+  "fan": {
+    "title": "Fan level",
+    "points": "{points} points",
+    "level": {
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold"
+    },
+    "toNext": "{points} more points to reach {level}",
+    "top": "You reached the top fan level",
+    "earnTitle": "Earn points",
+    "earn": {
+      "order": "Every purchase: 1 point per {amount} Toman",
+      "referral": "Invite a friend: {points} points",
+      "predict": "Right prediction: up to {points} points",
+      "review": "Review a product: {points} points"
+    },
+    "recent": "Latest points",
+    "empty": "No points yet. Start by predicting the next match.",
+    "reason": {
+      "prediction_placed": "Joined a prediction",
+      "prediction_outcome": "Right prediction",
+      "prediction_exact": "Exact score",
+      "order": "Shop purchase",
+      "referral": "Invited a friend",
+      "review": "Product review",
+      "redeem": "Discount code",
+      "draw": "Ticket draw entry"
+    },
+    "predict": "Predict matches",
+    "levelBadge": "Level",
+    "pointsLabel": "points",
+    "spend": "Spend your points"
+  },
+  "push": {
+    "title": "Notifications on this device",
+    "desc": "Get goals, kick-off reminders and deals on your phone, even when the site is closed.",
+    "denied": "Notifications are blocked in your browser settings. Allow them there.",
+    "on": "Notifications are on",
+    "off": "Notifications are off",
+    "failed": "That did not work. Please try again.",
+    "installTitle": "Install the app",
+    "installDesc": "Keep the site on your home screen like an app.",
+    "install": "Install",
+    "iosHint": "In Safari tap the Share button and choose “Add to Home Screen”."
+  },
+  "rewards": {
+    "title": "Rewards",
+    "subtitle": "Spend your points: get a discount code or enter a ticket draw. Spending points never lowers your fan level.",
+    "balance": "Points to spend",
+    "couponsTitle": "Discount codes",
+    "couponTitle": "{value}% off",
+    "couponDesc": "Up to {max} Toman off an order over {min} Toman. Valid for {days} days, single use.",
+    "redeem": "Get it for {cost} points",
+    "missing": "{points} more points needed",
+    "redeemed": "Discount code created: {code}",
+    "myCodes": "My codes",
+    "validUntil": "Valid until {date}",
+    "status": {
+      "used": "Used",
+      "expired": "Expired",
+      "ready": "Ready"
+    },
+    "copy": "Copy code",
+    "useIt": "Cart",
+    "codeHint": "Enter the code in the cart or at checkout.",
+    "drawsTitle": "Ticket draws",
+    "noDraws": "No draw is open right now. You will hear about the next one here and in your messages.",
+    "drawn": "Draw completed",
+    "waitingDraw": "Waiting for the draw",
+    "endsAt": "Until {date}",
+    "winnersCount": "{count} winners",
+    "myEntries": "Your entries: {mine} of {max} ({total} in total)",
+    "youWon": "Congratulations, you won! The club will contact you to arrange your ticket.",
+    "enter": "Enter for {cost} points",
+    "maxReached": "You reached your entry limit",
+    "entered": "You are in the draw",
+    "errors": {
+      "not_enough_points": "You do not have enough points.",
+      "closed": "This draw is closed.",
+      "limit": "You reached the entry limit.",
+      "no_draw": "This draw was not found.",
+      "unknown_reward": "This reward does not exist.",
+      "failed": "That did not work. Please try again."
     }
   }
 }

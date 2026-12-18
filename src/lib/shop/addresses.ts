@@ -1,5 +1,6 @@
 import type { Address } from "@/src/types";
 import { MAX_ADDRESSES } from "./constants";
+import "@/src/lib/account/schema"; // adds the lat / lng columns
 import { shopDb as db } from "./schema";
 import type { AddressInput } from "./validate";
 
@@ -7,7 +8,7 @@ interface Row extends Omit<Address, "isDefault"> {
   isDefault: number;
 }
 
-const COLUMNS = `id, recipient, phone, province, city, address, postalCode, isDefault`;
+const COLUMNS = `id, recipient, phone, province, city, address, postalCode, isDefault, lat, lng`;
 
 const map = (row: Row): Address => ({ ...row, isDefault: row.isDefault === 1 });
 
@@ -42,8 +43,8 @@ export const createAddress = db.transaction(
 
     const { lastInsertRowid } = db
       .prepare(
-        `INSERT INTO shop_addresses (userId, recipient, phone, province, city, address, postalCode, isDefault, createdAt)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO shop_addresses (userId, recipient, phone, province, city, address, postalCode, isDefault, createdAt, lat, lng)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .run(
         userId,
@@ -55,6 +56,8 @@ export const createAddress = db.transaction(
         data.postalCode,
         count === 0 ? 1 : 0,
         new Date().toISOString(),
+        data.lat ?? null,
+        data.lng ?? null,
       );
     return getAddress(userId, Number(lastInsertRowid))!;
   },
@@ -67,7 +70,7 @@ export function updateAddress(
 ): Address | null {
   const { changes } = db
     .prepare(
-      `UPDATE shop_addresses SET recipient = ?, phone = ?, province = ?, city = ?, address = ?, postalCode = ?
+      `UPDATE shop_addresses SET recipient = ?, phone = ?, province = ?, city = ?, address = ?, postalCode = ?, lat = ?, lng = ?
        WHERE id = ? AND userId = ?`,
     )
     .run(
@@ -77,6 +80,8 @@ export function updateAddress(
       data.city,
       data.address,
       data.postalCode,
+      data.lat ?? null,
+      data.lng ?? null,
       id,
       userId,
     );

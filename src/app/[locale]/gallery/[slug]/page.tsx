@@ -9,15 +9,9 @@ import { Link } from "@/src/i18n/navigation";
 import { routing } from "@/src/i18n/routing";
 import { getGallery } from "@/src/lib/api/galleries";
 import { formatDate, formatNumber } from "@/src/lib/format";
-import { mockGalleries } from "@/src/mocks/galleries";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
-export function generateStaticParams() {
-  return mockGalleries.map((gallery) => ({
-    slug: gallery.slug,
-  }));
-}
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const gallery = await getGallery(slug);

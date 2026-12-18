@@ -6,6 +6,7 @@ interface FanCardImage {
   logoUrl: string;
   rtl: boolean;
   labels: { title: string; club: string; fanNumber: string; issuedAt: string };
+  level?: { label: string; value: string };
   fileName: string;
 }
 
@@ -101,6 +102,7 @@ export async function downloadFanCard(card: FanCardImage) {
   ctx.fillStyle = "rgba(255,255,255,0.75)";
   ctx.fillText(card.labels.fanNumber, textX, qrY + 70);
   ctx.fillText(card.labels.issuedAt, textX, qrY + 130);
+  if (card.level) ctx.fillText(card.level.label, textX, qrY + 190);
   ctx.fillStyle = "#fff";
   ctx.font = `700 28px ${font}`;
   const valueX = card.rtl ? textX - 250 : textX + 250;
@@ -108,6 +110,11 @@ export async function downloadFanCard(card: FanCardImage) {
   ctx.textAlign = card.rtl ? "right" : "left";
   ctx.fillText(card.fanNumber, valueX, qrY + 70);
   ctx.fillText(card.issuedAt, valueX, qrY + 130);
+  if (card.level) {
+    ctx.direction = card.rtl ? "rtl" : "ltr";
+    ctx.fillText(card.level.value, valueX, qrY + 190);
+    ctx.direction = "ltr";
+  }
 
   // site name
   ctx.direction = "ltr";

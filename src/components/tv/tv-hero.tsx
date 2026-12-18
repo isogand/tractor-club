@@ -6,7 +6,7 @@ import { TeamLogo } from "@/src/components/match/team-logo";
 import { ImageWithFallback } from "@/src/components/shared/image-with-fallback";
 import { Button } from "@/src/components/ui/button";
 import { Link } from "@/src/i18n/navigation";
-import { mockPhoto } from "@/src/mocks/assets";
+import { mockPhoto } from "@/src/lib/images";
 import { cn } from "@/src/lib/utils";
 import type { Match } from "@/src/types";
 

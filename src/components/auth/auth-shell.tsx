@@ -3,7 +3,7 @@ import { AuthLocaleSwitcher } from "./auth-locale-switcher";
 import { Logo } from "@/src/components/layout/logo";
 import { ImageWithFallback } from "@/src/components/shared/image-with-fallback";
 import { SupportButton } from "./support-button";
-import { mockPhoto } from "@/src/mocks/assets";
+import { mockPhoto } from "@/src/lib/images";
 
 interface AuthShellProps {
   /** Lines of the slogan over the photo */

@@ -10,6 +10,7 @@ const tabs = [
   { key: "upcoming", href: "/match-center/upcoming" },
   { key: "results", href: "/match-center/results" },
   { key: "tables", href: "/match-center/tables" },
+  { key: "predictions", href: "/match-center/predictions" },
 ] as const;
 
 /**

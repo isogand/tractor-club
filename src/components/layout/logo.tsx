@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/src/i18n/navigation";
 import { cn } from "@/src/lib/utils";
-import { mockLogo, tractor_main_logo } from "@/src/mocks/assets";
+import { mockLogo, tractor_main_logo } from "@/src/lib/images";
 
 /**
  * Size it with classes (e.g. `size-14`).

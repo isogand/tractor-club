@@ -8,7 +8,7 @@ import { routing } from "@/src/i18n/routing";
 import { asset } from "@/src/lib/asset";
 import { getResultMatches, getUpcomingMatches } from "@/src/lib/api/matches";
 import { getSession } from "@/src/lib/session";
-import { mockPhoto } from "@/src/mocks/assets";
+import { mockPhoto } from "@/src/lib/images";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
 

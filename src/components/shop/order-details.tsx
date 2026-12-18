@@ -70,6 +70,28 @@ export function OrderDetails({ order }: { order: Order }) {
                 )}
               </dd>
             </div>
+            {order.discount > 0 && (
+              <div className="flex justify-between gap-3 text-emerald-600 dark:text-emerald-400">
+                <dt>{t("order.discount")}{order.discountCode ? ` (${order.discountCode})` : ""}</dt>
+                <dd className="flex gap-1"><span>−</span><Price value={order.discount} /></dd>
+              </div>
+            )}
+            {order.deliveryDate && order.deliverySlot && (
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted-foreground">{t("order.deliveryTime")}</dt>
+                <dd className="text-end">
+                  {formatDate(new Date(`${order.deliveryDate}T12:00:00+03:30`), locale, { weekday: "long", day: "numeric", month: "long" })}
+                  <br />
+                  <span className="text-xs text-muted-foreground">{t(`delivery.slot.${order.deliverySlot}`)}</span>
+                </dd>
+              </div>
+            )}
+            {order.paymentMethod && (
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted-foreground">{t("order.payMethod")}</dt>
+                <dd>{t(`order.${order.paymentMethod}`)}</dd>
+              </div>
+            )}
             <div className="flex justify-between gap-3 border-t border-border pt-4 text-base">
               <dt className="font-bold">{t("cart.total")}</dt>
               <dd>

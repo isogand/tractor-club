@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
-import { phoneNumber } from "better-auth/plugins";
+import { emailOTP, phoneNumber } from "better-auth/plugins";
+import { otpEmail, sendEmail } from "./email";
 import { db } from "./db";
 import { sendSms } from "./sms";
 
@@ -45,6 +46,17 @@ export const auth = betterAuth({
         getTempEmail: (phone) =>
           `${phone.replace("+", "")}@phone.tractor-club.local`,
         getTempName: (phone) => phone,
+      },
+    }),
+    // second way in: a 5-digit code sent to the email. Same code screen, same profile step afterwards.
+    emailOTP({
+      otpLength: 5,
+      expiresIn: 300,
+      sendVerificationOTP: async ({ email, otp }) => {
+        const mail = otpEmail(otp);
+        void sendEmail(email, mail.subject, mail.text, mail.html).catch((error) =>
+          console.error("Email failed", error),
+        );
       },
     }),
     nextCookies(), // keep it last

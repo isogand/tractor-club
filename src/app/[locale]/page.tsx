@@ -6,22 +6,20 @@ import { HeroImage } from "@/src/components/home/HeroImage";
 import { NewsTicker } from "@/src/components/layout/news-ticker";
 import { AcademyTeaser } from "@/src/components/home/academy-teaser";
 import { FeaturedNews } from "@/src/components/home/featured-news";
-import { mockNews } from "@/src/mocks/news";
-import { tickerItems } from "@/src/mocks/tickerItem";
 import { asset } from "@/src/lib/asset";
 import { routing } from "@/src/i18n/routing";
+import { getFeaturedNews } from "@/src/lib/api/news";
+import { getLastMatch, getNextMatch } from "@/src/lib/api/matches";
+import { getPlayers } from "@/src/lib/api/squads";
+import { getGalleries } from "@/src/lib/api/galleries";
+import { getAcademyPhotos } from "@/src/lib/api/academy";
+import { getTickerItems, getTimeline, getTrophies } from "@/src/lib/api/home";
+import { getStandingsOverview } from "@/src/lib/api/standings";
 import { ClubTimeline } from "@/src/components/home/clubTimeline";
 import { MatchesAndTables } from "@/src/components/home/matches-and-tables";
 import { PlayersCarousel } from "@/src/components/home/players-carousel";
 import { GalleryCarousel } from "@/src/components/home/gallery-carousel";
 import { TrophiesGrid } from "@/src/components/home/trophies-grid";
-import { SponsorsStrip } from "@/src/components/home/sponsors-strip";
-import { mockLastMatch, mockNextMatch } from "@/src/mocks/matches";
-import { mockPlayers } from "@/src/mocks/players";
-import { mockGalleries } from "@/src/mocks/galleries";
-import { mockTrophies } from "@/src/mocks/trophies";
-import { mockSponsors } from "@/src/mocks/sponsors";
-import { mockLeagues } from "@/src/mocks/leagues";
 
 export default async function Home({
   params,
@@ -36,6 +34,20 @@ export default async function Home({
 
   setRequestLocale(locale);
 
+  const [news, tickerItems, lastMatch, nextMatch, players, galleries, trophies, timeline, standings, academy] =
+    await Promise.all([
+      getFeaturedNews(),
+      getTickerItems(),
+      getLastMatch(),
+      getNextMatch(),
+      getPlayers(),
+      getGalleries({ limit: 12 }),
+      getTrophies(),
+      getTimeline(),
+      getStandingsOverview(),
+      getAcademyPhotos(),
+    ]);
+
   return (
     <>
       <HeroImage
@@ -46,24 +58,22 @@ export default async function Home({
         <NewsTicker items={tickerItems} />
       </HeroImage>
 
-      <FeaturedNews news={mockNews} />
+      <FeaturedNews news={news} />
 
       <MatchesAndTables
-        lastMatch={mockLastMatch}
-        nextMatch={mockNextMatch}
-        leagues={mockLeagues}
+        lastMatch={lastMatch}
+        nextMatch={nextMatch}
+        leagues={standings.leagues}
         backgroundImage={asset("/images/home/norm.webp")}
       />
-      <PlayersCarousel players={mockPlayers} />
-      <GalleryCarousel galleries={mockGalleries} />
-      <TrophiesGrid trophies={mockTrophies} />
+      <PlayersCarousel players={players} />
+      <GalleryCarousel galleries={galleries.items} />
+      <TrophiesGrid trophies={trophies} />
 
-      <ClubTimeline />
+      <ClubTimeline events={timeline} />
 
       <AcademyTeaser
-        images={Array.from({ length: 40 }, () =>
-          asset("/images/home/norm.webp"),
-        )}
+        images={Array.from({ length: 40 }, (_, i) => academy[i % academy.length] ?? asset("/images/home/norm.webp"))}
       />
     </>
   );

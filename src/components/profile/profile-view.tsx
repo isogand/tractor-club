@@ -38,7 +38,8 @@ import { Button } from "@/src/components/ui/button";
 import { TitleMarker } from "@/src/components/ui/section-title";
 import { useRouter, Link } from "@/src/i18n/navigation";
 import { asset } from "@/src/lib/asset";
-import { authClient } from "@/src/lib/auth-client";
+import { useSignOut } from "@/src/components/auth/use-sign-out";
+import { PushSettings } from "@/src/components/pwa/push-settings";
 import { formatDate, formatNumber } from "@/src/lib/format";
 import type { Notifications } from "@/src/lib/profile/validate";
 import { cn } from "@/src/lib/utils";
@@ -47,6 +48,8 @@ import { downloadFanCard } from "./fan-card-image";
 import { Package } from "lucide-react"; // کنار بقیه‌ی آیکون‌هایی که از lucide-react می‌گیری
 import { OrderCard } from "@/src/components/shop/order-card";
 import type { Order } from "@/src/types";
+import { FanLevelCard, type RecentPoint } from "@/src/components/fan/fan-level-card";
+import type { LevelInfo } from "@/src/lib/fan/levels";
 
 function Card({
   children,
@@ -287,6 +290,8 @@ interface ProfileViewProps {
   notifications: Notifications;
   orders: Order[];
   ordersTotal: number;
+  /** fan level and the latest points; left out = the card is not shown */
+  fan?: { info: LevelInfo; recent: RecentPoint[] };
 }
 
 const notificationItems: {
@@ -308,8 +313,10 @@ export function ProfileView({
   notifications,
   orders,
   ordersTotal,
+  fan,
 }: ProfileViewProps) {
   const t = useTranslations("profile");
+  const tf = useTranslations("fan");
   const ts = useTranslations("shop");
   const locale = useLocale();
   const router = useRouter();
@@ -361,6 +368,7 @@ export function ProfileView({
 
   const [downloading, setDownloading] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const { signOut: doSignOut } = useSignOut("/");
 
   const [chatOpen, setChatOpen] = useState(false);
   const [tvOpen, setTvOpen] = useState(false);
@@ -390,22 +398,10 @@ export function ProfileView({
 
   async function signOut() {
     if (signingOut) return;
-
     setSigningOut(true);
-
-    try {
-      const { error } = await authClient.signOut();
-
-      if (error) {
-        toast.error(t("saveFailed"));
-        return;
-      }
-
-      router.replace("/");
-      router.refresh();
-    } catch {
+    const ok = await doSignOut();
+    if (!ok) {
       toast.error(t("saveFailed"));
-    } finally {
       setSigningOut(false);
     }
   }
@@ -429,6 +425,7 @@ export function ProfileView({
           fanNumber: t("card.fanNumber"),
           issuedAt: t("card.issuedAt"),
         },
+        level: fan ? { label: tf("levelBadge"), value: tf(`level.${fan.info.level}`) } : undefined,
         fileName: `tractor-fan-card-${fanNumber}.png`,
       });
     } catch {
@@ -503,9 +500,12 @@ export function ProfileView({
               fanNumber={fanNumber}
               issuedAt={issueDate}
               qr={qr}
+              level={fan?.info.level}
             />
           </div>
         </Card>
+
+        {fan && <FanLevelCard info={fan.info} recent={fan.recent} />}
 
         {/* Summary */}
         <Card className="p-0 tablet:p-0">
@@ -702,6 +702,8 @@ export function ProfileView({
               </div>
             ))}
           </div>
+
+          <PushSettings />
 
           <div className="justify-end flex w-full">
             <Button

@@ -82,6 +82,9 @@ export interface Address {
   address: string;
   postalCode: string;
   isDefault: boolean;
+  /** Pin on the map (optional) */
+  lat: number | null;
+  lng: number | null;
 }
 
 export interface Review {
@@ -130,6 +133,9 @@ export interface Order {
   status: OrderStatus;
   subtotal: number;
   shipping: number;
+  /** Discount code amount, already taken off the total */
+  discount: number;
+  discountCode: string | null;
   total: number;
   recipient: string;
   phone: string;
@@ -140,6 +146,10 @@ export interface Order {
   /** Gateway reference number, after a successful payment */
   refId: string | null;
   trackingCode: string | null;
+  /** YYYY-MM-DD and "9-17" | "17-23" */
+  deliveryDate: string | null;
+  deliverySlot: string | null;
+  paymentMethod: "online" | "cod" | null;
   /** ISO 8601 */
   createdAt: string;
   paidAt: string | null;

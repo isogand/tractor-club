@@ -1,4 +1,5 @@
 import { auth } from "@/src/lib/auth";
+import { awardForReview } from "@/src/lib/fan/points";
 import { saveReview } from "@/src/lib/shop/engagement";
 
 /** { "productId": 3, "rating": 4, "body": "..." }: writes or replaces the review of the signed-in user */
@@ -29,6 +30,7 @@ export async function POST(request: Request) {
 
   try {
     saveReview({ userId: session.user.id, productId, rating, body: text });
+    awardForReview(session.user.id, productId);
     return Response.json({ ok: true });
   } catch {
     return Response.json({ error: "not_found" }, { status: 404 });

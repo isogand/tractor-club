@@ -1,19 +1,23 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { tractor_main_logo } from "@/src/mocks/assets";
+import { tractor_main_logo } from "@/src/lib/images";
+import type { FanLevelKey } from "@/src/lib/fan/levels";
 
 export function FanCard({
   name,
   fanNumber,
   issuedAt,
   qr,
+  level,
 }: {
   name: string;
   fanNumber: string;
   issuedAt: string;
   qr?: string;
+  level?: FanLevelKey;
 }) {
   const t = useTranslations("profile.card");
+  const tf = useTranslations("fan");
 
   return (
     <div className="relative isolate aspect-[1.62/1] h-auto w-full min-w-0 overflow-hidden rounded-xl bg-linear-to-br from-[#d40000] via-[#b50000] to-[#6d0000] text-white shadow-xl sm:rounded-2xl">
@@ -144,6 +148,14 @@ export function FanCard({
 
                 <dd className="font-semibold tabular-nums">{issuedAt}</dd>
               </div>
+
+              {level && (
+                <div className="flex min-w-0 flex-wrap items-center gap-x-2">
+                  <dt className="shrink-0 text-white/70">{tf("levelBadge")}</dt>
+
+                  <dd className="font-semibold">{tf(`level.${level}`)}</dd>
+                </div>
+              )}
             </dl>
 
             {/* QR code */}

@@ -17,3 +17,9 @@ export const shippingFor = (subtotal: number) =>
 /** 1850000 -> "۱٬۸۵۰٬۰۰۰" (fa) or "1,850,000" */
 export const formatToman = (value: number, locale: string) =>
   new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-GB").format(value);
+
+/**
+ * Share of every sale (in percent) that goes to the academy. It is shown to customers on the
+ * product page, so put the REAL number here. 0 = the line is hidden.
+ */
+export const ACADEMY_SHARE_PERCENT = 0;

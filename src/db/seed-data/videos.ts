@@ -1,7 +1,7 @@
 import { asset } from "@/src/lib/asset";
 import { mockPhoto } from "./assets";
 import { mockTeams } from "./teams";
-import { Team, Video, VideoCategory, VideoMatch } from "../types";
+import { Team, Video, VideoCategory, VideoMatch } from "@/src/types";
 
 const daysAgo = (n: number) =>
   new Date(Date.now() - n * 86_400_000).toISOString();

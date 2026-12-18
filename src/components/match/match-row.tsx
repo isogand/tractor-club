@@ -15,7 +15,7 @@ const actionBase =
  * One fixture/result in the Match Center. Stacks on mobile, 3 columns from tablet up:
  * time + venue | home team, score, away team | action. The home team comes first (right in RTL).
  */
-export function MatchRow({ match }: { match: Match }) {
+export function MatchRow({ match, footer }: { match: Match; footer?: ReactNode }) {
   const t = useTranslations("match");
   const locale = useLocale();
 
@@ -119,6 +119,8 @@ export function MatchRow({ match }: { match: Match }) {
       </div>
 
       {action}
+
+      {footer && <div className="border-t border-border bg-muted/40 p-4 tablet:col-span-3 tablet:px-5">{footer}</div>}
     </article>
   );
 }

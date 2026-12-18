@@ -14,6 +14,11 @@ export function NewsSearch() {
   const [open, setOpen] = useState(current !== "");
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // the address changed from outside (back button, "clear filters"): show it in the box
+  useEffect(() => {
+    setValue((v) => (v.trim() === current ? v : current));
+  }, [current]);
+
   useEffect(() => {
     if (value.trim() === current) return;
     const id = setTimeout(() => set({ q: value.trim() }), 400);
@@ -49,6 +54,9 @@ export function NewsSearch() {
         placeholder={t("searchPlaceholder")}
         value={value}
         onChange={(event) => setValue(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") set({ q: value.trim() });
+        }}
         onBlur={() => {
           if (value.trim() === "") setOpen(false);
         }}

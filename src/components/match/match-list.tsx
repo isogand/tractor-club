@@ -7,6 +7,8 @@ import { TitleMarker } from "@/src/components/ui/section-title";
 import { formatMonthYear } from "@/src/lib/format";
 import { cn } from "@/src/lib/utils";
 import type { Match } from "@/src/types";
+import { MatchExtras } from "@/src/components/predictions/match-extras";
+import { usePredictions } from "@/src/lib/queries/predictions";
 import { MatchRow } from "./match-row";
 
 function MonthGroup({
@@ -66,6 +68,9 @@ export function MatchList({ matches }: { matches: Match[] }) {
     return [...map];
   }, [matches, locale]);
 
+  const upcomingIds = useMemo(() => matches.filter((m) => m.status === "upcoming").map((m) => m.id), [matches]);
+  const predictions = usePredictions(upcomingIds);
+
   if (groups.length === 0) {
     return (
       <p className="py-16 text-center text-muted-foreground">{t("empty")}</p>
@@ -79,7 +84,10 @@ export function MatchList({ matches }: { matches: Match[] }) {
           <ul className="space-y-4 pb-8">
             {items.map((match) => (
               <li key={match.id}>
-                <MatchRow match={match} />
+                <MatchRow
+                  match={match}
+                  footer={match.status === "upcoming" ? <MatchExtras match={match} data={predictions.data} /> : undefined}
+                />
               </li>
             ))}
           </ul>
